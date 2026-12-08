@@ -92,7 +92,7 @@ npm run build
 
 As demandas seguem Spec Driven Development em 10 etapas, com documentos em `docs/demandas/<ID>/`: entendimento, história, critérios, exploração, impacto, plano, execução, validação, review e entrega.
 
-- Uma etapa por vez, com parada para o OK do dono depois da 03, depois da 06 e em qualquer decisão pendente.
+- Uma etapa por vez. Cada etapa é revisada e aprovada pelo dono e ganha um commit próprio antes da seguinte.
 - Quem revisa (09) não é quem executou (07).
 
 Papéis, modelos e leituras de cada etapa estão no `CLAUDE.md`. Os subagentes e skills `sdd-*`, que definem o formato de cada documento, ficam na configuração do usuário, fora deste repositório.

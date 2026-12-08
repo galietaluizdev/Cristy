@@ -26,7 +26,7 @@ As personas ficam em [`docs/personas/`](docs/personas/README.md); `aspnet-core` 
 
 Regras do orquestrador:
 
-- Uma etapa por vez, na ordem. Parar e pedir meu OK depois da 03, da 06 e de cada revisão da 07, e sempre que houver decisão pendente.
+- Uma etapa por vez, na ordem, sempre neste ciclo: etapa → eu reviso → eu respondo → ajuste, se necessário → commit separado da etapa → próxima. Na 07, o ciclo vale para cada passo do plano, depois da revisão.
 - Indicar a cada subagente a persona a ler. A persona não amplia permissões.
 - Passar a cada subagente a raiz do projeto, o ID da demanda e a etapa. Não colar o conteúdo de outras etapas no pedido.
 - O revisor da 09 nunca é o executor da 07: sempre um agente novo, sem retomar o anterior.
