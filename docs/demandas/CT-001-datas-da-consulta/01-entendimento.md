@@ -62,7 +62,7 @@ Agendamento; datas de nascimento de paciente e dentista; correção em massa; de
 
 ## Lacunas e decisões necessárias
 
-D1 a D4 encerram as pendências anteriores (P1 a P4); D5 e D6 encerram as lacunas L1 e L2. Os detalhes que D6 deixa em aberto estão nas dúvidas da etapa 02.
+D1 a D4 encerram as pendências anteriores (P1 a P4); D5 e D6 encerram as lacunas L1 e L2. Os detalhes que D6 deixava em aberto foram respondidos e estão registrados na etapa 02.
 
 ## Não verificado
 
