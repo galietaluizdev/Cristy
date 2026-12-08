@@ -1,0 +1,8 @@
+Mensagens do console do navegador durante T2 (dados fictícios "Teste CT001"; texto truncado em 200 caracteres)
+log: 1
+log: undefined
+log: 1    1
+log: {dataConsulta: 2026-12-08, pacienteId: 1, dentistaId: 1, descricao: Teste CT001 tela xxxx…xxxx}
+log: [Object, Object, Object]
+log: [Object, Object, Object]
+Observação: a tela escreve os dados da consulta no console (BK-06, fora do escopo da CT-001).

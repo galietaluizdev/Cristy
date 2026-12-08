@@ -1,0 +1,6 @@
+tabela linhas modificada
+------ ------ ----------
+__EFMigrationsHistory 2 2026-12-08 02:29:22.830
+Consultas 0 2026-12-08 02:29:22.933
+Dentista 0 2026-12-08 02:29:22.950
+Paciente 0 2026-12-08 02:29:22.920

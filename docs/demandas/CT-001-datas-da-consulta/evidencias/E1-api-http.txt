@@ -1,0 +1,32 @@
+>>> POST /Paciente/Cadastrar
+{"nome":"Teste CT001 Paciente","email":"teste.ct001.paciente@example.com","telefone":"11900000001","dataDeNascimento":"1990-01-01"}
+Id cadastrado: 1
+<<< HTTP 200
+
+>>> POST /Dentista/Cadastrar
+{"nome":"Teste CT001 Dentista","email":"teste.ct001.dentista@example.com","telefone":"11900000002","dataDeNascimento":"1985-01-01","cro":"CT001-CRO","especialidade":"Teste CT001"}
+Id cadastrado: 1
+<<< HTTP 200
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 consulta de referencia"}
+Id cadastrado: 1
+<<< HTTP 200
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-02","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 descricao longa xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+Id cadastrado: 2
+<<< HTTP 200
+
+>>> GET /Consulta/Obter/1
+{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","descricao":"Teste CT001 consulta de referencia","historicoProcessado":null,"informacoesRelevantes":null,"status":"Pendente","ativo":true}
+<<< HTTP 200
+
+>>> GET /Consulta/Obter/2
+{"id":2,"dataConsulta":"2026-12-02","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","descricao":"Teste CT001 descricao longa xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","historicoProcessado":null,"informacoesRelevantes":null,"status":"Pendente","ativo":true}
+<<< HTTP 200
+
+>>> GET /Consulta/Listar?Ativo=true
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"}]
+<<< HTTP 200
+

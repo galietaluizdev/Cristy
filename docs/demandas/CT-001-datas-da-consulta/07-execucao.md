@@ -1,0 +1,117 @@
+# 07 — Execução · CT-001 Datas da consulta
+
+## Execução — E1: ponto de partida
+
+> 08/12/2026 · Passagem 7A · Passo do [plano](06-plan.md) sem alteração de código · Base de comparação para CA-18
+
+### O que mudou
+
+- Criado o banco de teste `Cristy_CT001` com as duas migrations existentes (`20261101051042_Initial` e `20261101161832_ValidacaoCRO`).
+- Gravados nele, pela API, um paciente, um dentista e duas consultas fictícias.
+- Nenhum arquivo de código foi alterado. No repositório, entraram apenas este registro e os arquivos `E1-*` em `evidencias/`. Os builds regeraram saídas locais (`bin/`, `obj/`, `dist/`).
+- A API foi iniciada temporariamente em `http://localhost:5219` e encerrada; não ficou processo escutando na porta.
+
+### Massa deixada no banco de teste
+
+| Registro | Id | Conteúdo |
+|---|---|---|
+| Paciente | 1 | "Teste CT001 Paciente" |
+| Dentista | 1 | "Teste CT001 Dentista" (CRO `CT001-CRO`) |
+| Consulta de referência | 1 | **01/12/2026**, descrição "Teste CT001 consulta de referencia" |
+| Consulta de descrição longa | 2 | 02/12/2026, descrição com 1000 caracteres |
+
+### Comandos e resultados
+
+A conexão com o banco de teste foi definida em `ConnectionStrings__Default`, apenas no ambiente do processo, sem registro em arquivo.
+
+| Comando ou ação | Resultado | Evidência |
+|---|---|---|
+| `dotnet build "- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos** (8 NU1902/NU1903, 5 CS8632, 1 CS0108) | [build](evidencias/E1-dotnet-build.txt) |
+| `npm run lint` | Saída 0, **9 avisos** | [lint](evidencias/E1-web-lint.txt) |
+| `npm run build` | Êxito, 432 módulos | [build web](evidencias/E1-web-build.txt) |
+| `dotnet ef dbcontext info --startup-project ../Cristy.API --no-build`, antes de criar | Destino `Cristy_CT001` | [destino](evidencias/E1-ef-destino.txt) |
+| `dotnet ef database update --startup-project ../Cristy.API --no-build` | `Done`, saída 0 | [update](evidencias/E1-ef-database-update.txt), [esquema](evidencias/E1-banco-teste-esquema.txt) |
+| Sessões SQL do processo da API, antes de gravar | Somente `Cristy_CT001` | [destino da API](evidencias/E1-api-destino.txt) |
+| Cadastro de paciente, dentista e consulta pela API | HTTP 200 | [HTTP](evidencias/E1-api-http.txt) |
+| `GET /Consulta/Obter/{1,2}` e `Listar` | `"dataConsulta":"2026-12-01"` e `"2026-12-02"`: formato **`AAAA-MM-DD`**, sem hora | [HTTP](evidencias/E1-api-http.txt) |
+| `POST /Consulta/Cadastrar` com descrição de **1000 caracteres** | **Aceito** (HTTP 200); gravados os 1000 caracteres | [HTTP](evidencias/E1-api-http.txt), [dados](evidencias/E1-banco-teste-dados.txt) |
+| Contagem de linhas e data de modificação das tabelas de `Cristy`, antes e depois | Idênticas (tabelas de cadastro com 0 linhas) | [antes](evidencias/E1-banco-principal-antes.txt), [depois](evidencias/E1-banco-principal-depois.txt) |
+
+### A conferir pelo dono (tela)
+
+A API deve ser iniciada apontando para `Cristy_CT001`. Antes de salvar qualquer coisa, confirmar que aparecem os registros "Teste CT001"; o banco `Cristy` está sem cadastros.
+
+| Nº | Observação | Anotar | Situação |
+|---|---|---|---|
+| T1 | Consulta de referência: data na lista e no detalhe | As duas datas exibidas. Pela leitura do código, espera-se 01/12/2026 na lista e 30/11/2026 no detalhe (não observado) | A conferir pelo dono |
+| T2 | Cadastro pela tela com data de hoje e descrição de 1000 caracteres ou mais | Se salva, volta à lista ou mostra algo. Pela leitura do código, `isFormValid` é assíncrono e não deve barrar (não observado) | A conferir pelo dono |
+
+Para gerar o texto de T2, no console do navegador: `copy("Teste CT001 " + "x".repeat(1000))`.
+
+### Critérios cobertos
+
+Nenhum CA é dado como atendido. E1 fornece a base de **CA-18** pela API; a parte de tela depende de T2.
+
+### Desvios
+
+Nenhum em relação ao plano. Além do previsto, foi criada a consulta 2 (descrição longa), exigida pela própria observação de E1.
+
+### Limitações
+
+- A solução não tem projeto de testes e a web não tem script de teste; a validação de E1 se limita a build, lint, HTTP e SQL.
+- Os pedidos HTTP usaram `Content-Type: application/json`. A tela envia `application/json:charset=UTF-8` (`services/client.js`), o que não foi reproduzido; T2 cobre esse caminho.
+- Nenhuma tela foi aberta.
+
+**Situação:** E1 segue para a revisão 7B. T1 e T2 permanecem pendentes.
+
+---
+
+## Revisão — E1: ponto de partida
+
+> 08/12/2026 · Passagem 7B · Persona: Tech Lead · Nada foi executado nesta revisão além de leitura e Git de leitura
+
+| Arquivos | Propósito | Conferência |
+|---|---|---|
+| `07-execucao.md` | Registro do passo | Números compatíveis com as evidências |
+| `E1-dotnet-build`, `E1-web-lint`, `E1-web-build` | Base de comparação | Confirmado |
+| `E1-ef-*`, `E1-banco-teste-*` | Banco de teste | Confirmado; **A1** em `E1-ef-destino.txt` |
+| `E1-api-*` | Destino e comportamento da API | Confirmado |
+| `E1-banco-principal-*` | Preservação de `Cristy` | Antes e depois idênticos |
+| `docs/backlog.md` | Alheio ao passo | Sem diferença ao ignorar o fim de linha; deixar fora do commit |
+
+**Intenção e mudança.** O [plano](06-plan.md) previa, sem código, criar o banco de teste e registrar build, lint e o comportamento atual. O `git status` mostra somente o registro, as onze evidências e o `backlog.md`; não há código alterado. A consulta adicional de descrição longa atende à própria validação de E1. A parte do agente foi cumprida; a do dono, não.
+
+**Evidência.** Confirmam-se 0 erros e 14 avisos no build (8 NU, 5 CS8632, 1 CS0108), 9 avisos de lint, 432 módulos, as duas migrations em `Cristy_CT001`, HTTP 200, datas em `AAAA-MM-DD` e descrição de 1000 caracteres gravada. As evidências de SQL e de destino da API trazem resultados sem as consultas que os geraram. A igualdade em `Cristy` sustenta que as contagens não mudaram; a coluna "modificada", se vier de `sys.tables` (hipótese), só registra mudança de esquema.
+
+**Achados**
+
+- **A1 (corrigir antes do commit):** a linha `Data source` de `E1-ef-destino.txt` expõe o nome do servidor SQL, que inclui o nome da máquina e do dono. Basta substituir o valor por `<omitido>`; o nome do banco, que é a prova, permanece. O mesmo nome já está versionado nos dois `appsettings*.json`.
+- Não foram encontrados senha, connection string ou usuário do Windows nas evidências. E-mails e telefones são fictícios. Há caminhos locais do projeto, sem pasta de usuário.
+- Nenhum arquivo é grande: o maior tem cerca de 8 KB.
+
+**Pendências:** T1 (data na lista e no detalhe) e T2 (cadastro pela tela com descrição de 1000 caracteres ou mais) **não foram observadas**. As expectativas registradas vêm de leitura de código.
+
+**Recomendação: corrigir.** Redigir A1 e então registrar o commit de E1. O avanço a E2 é tecnicamente seguro mesmo com T1 e T2 abertas, pois E2 não altera as telas; T2 deve ocorrer antes de E4, e T1 antes de E6. A decisão é do dono.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Autoriza redigir o servidor em `E1-ef-destino.txt`? | Sim |
+| L2 | T1 e T2 agora ou depois de E2? | Agora, com o código ainda intacto |
+| L3 | O nome do servidor nos `appsettings*.json` deve ser tratado? | Fora da CT-001; registrar no backlog |
+| L4 | As tabelas de `Cristy` datam de 08/12, 02:29, antes das evidências de E1 e sem cadastros. Isso era esperado? | Confirmar; não há registro da origem no 07 |
+
+### Ajustes após a revisão do E1
+
+- Achado A1 corrigido: o nome do servidor foi omitido em `evidencias/E1-ef-destino.txt`.
+- A data das tabelas do banco `Cristy` (08/12/2026) é esperada: ele foi apagado e recriado a pedido do dono, antes do E1.
+
+### Observação de tela — E1 (rodada 01, 08/12/2026)
+
+Conduzida pela sessão principal com o Playwright MCP, no horário de Brasília, com a API no banco de teste `Cristy_CT001`. Relatório: [rodada 01](evidencias/navegacao/2026-12-08-rodada-01/relatorio.md).
+
+| ID | Observado | Situação |
+|---|---|---|
+| T1 | Lista **01/12/2026**; detalhe **30/11/2026** | BK-10 reproduzido; deixa de ser hipótese |
+| T2 | Cadastro pela tela com 1018 caracteres: 1 `POST` com 200, volta à lista, gravado inteiro no banco | Linha de base do CA-18 confirmada também pela tela |
+
+O cabeçalho `Content-Type` malformado enviado pela tela foi aceito pela API. O banco `Cristy` continua com zero registros. T1 e T2 deixam de estar pendentes.

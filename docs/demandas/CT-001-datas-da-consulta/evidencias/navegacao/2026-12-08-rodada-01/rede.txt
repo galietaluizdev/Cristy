@@ -1,0 +1,14 @@
+Rodada 01 — 08/12/2026 — CT-001, passo E1 (comportamento atual, antes de alterar código)
+API: http://localhost:5219, banco de teste Cristy_CT001
+Navegador: Chromium (Playwright MCP), fuso America/Sao_Paulo, locale pt-BR, janela 1366x800
+
+T2 — cadastro pela tela, data 2026-12-08, descrição com 1018 caracteres
+  POST /Consulta/Cadastrar -> 200 (1 chamada; nenhum outro POST/PUT)
+  Content-Type enviado pela tela: application/json:charset=UTF-8 (com ":" no lugar de ";"); a API aceitou
+  Corpo da requisição: 1092 caracteres
+
+Conferência no banco Cristy_CT001 depois de T2:
+  Id 1  2026-12-01  descrição 34 caracteres
+  Id 2  2026-12-02  descrição 1000 caracteres (criada no E1 pela API)
+  Id 3  2026-12-08  descrição 1018 caracteres (criada em T2 pela tela)
+Banco principal Cristy: Consultas 0, Paciente 0, Dentista 0

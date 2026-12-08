@@ -1,0 +1,16 @@
+
+> cristy@0.0.0 build
+> vite build
+
+[36mvite v8.2.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 432 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.45 kB │ gzip:   0.29 kB
+dist/assets/background-Bvj8KygN.png  1,604.03 kB
+dist/assets/index-CpHd41HZ.css         246.68 kB │ gzip:  33.56 kB
+dist/assets/index-DZ_ps9C9.js          369.41 kB │ gzip: 115.70 kB
+
+[32m✓ built in 1.15s[39m
+exit=0
