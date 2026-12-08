@@ -143,7 +143,7 @@ Agrupadas pela fase que cada uma bloqueia.
 
 **Fase A (documentação)**
 
-1. Qual será o padrão de ID e de pasta das demandas? O dono ainda vai definir, montando histórias e agrupando problemas relacionados em uma só demanda ([AGENTS.md](../AGENTS.md#Demandas)).
+1. ~~Qual será o padrão de ID e de pasta das demandas?~~ Respondida: `CT-NNN-problema-a-resolver` ([AGENTS.md](../AGENTS.md#Demandas)).
 2. A distribuição dos itens do [backlog](backlog.md) pelas fases e as prioridades estão corretas?
 
 **Fase B (defeitos)**

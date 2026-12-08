@@ -98,7 +98,8 @@ Papéis, modelos e leituras de cada etapa estão no `CLAUDE.md`. Os subagentes e
 
 ### ID e agrupamento
 
-- **ID da demanda e nome da pasta: a definir pelo dono.** Não crie pasta de demanda antes disso.
+- **ID e pasta:** `CT-NNN-problema-a-resolver`, numerado em sequência. Exemplo: `docs/demandas/CT-001-datas-da-consulta/`.
+- A história da demanda fica na própria pasta e é aprovada pelo dono antes da etapa 01.
 - Uma demanda pode agrupar vários itens BK relacionados, citados na etapa 01.
 
 ### Como abrir

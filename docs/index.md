@@ -86,7 +86,7 @@ flowchart LR
 - [ ] Responder as [perguntas em aberto](product.md#Perguntas%20em%20aberto)
 - [ ] Conferir fases e prioridades do [backlog](backlog.md)
 - [ ] Montar histórias, agrupando itens BK relacionados em uma demanda
-- [ ] Definir o padrão de ID das demandas
+- [x] Definir o padrão de ID das demandas (`CT-NNN-problema-a-resolver`)
 
 **Documentos**
 
