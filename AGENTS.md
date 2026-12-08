@@ -23,6 +23,7 @@ Orientações para agentes de código (e pessoas) que forem modificar o Cristy, 
 | Cores, telas e padrões de componente | `docs/ui.md` |
 | Defeitos conhecidos e pendências, por fase | `docs/backlog.md` |
 | Orquestração SDD (papéis e modelos) | `CLAUDE.md` |
+| Personas dos subagentes SDD | `docs/personas/` |
 
 O código prevalece sobre a documentação. Os READMEs dentro de `- Cristy Back` e `- Cristy web` só apontam para a raiz.
 

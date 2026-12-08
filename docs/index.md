@@ -42,6 +42,8 @@ flowchart TD
 | [Visual e usabilidade](ui.md) | Como são as telas |
 | [Arquitetura](architecture.md) | Como é construído |
 | [AGENTS.md](../AGENTS.md) | Como se trabalha no projeto |
+| [Personas](personas/README.md) | Que perfil cada etapa SDD adota |
+| [Prompts por etapa](prompts-CP-001-por-etapas.md) | Referência de como pedir cada etapa (exemplo de outro projeto) |
 | [README](../README.md) | Como instalar e rodar |
 
 ## Ordem sugerida de leitura
