@@ -1,2 +1,5 @@
 # Configuração local do Obsidian
 .obsidian/
+
+# Saídas do Playwright MCP
+.playwright-mcp/
