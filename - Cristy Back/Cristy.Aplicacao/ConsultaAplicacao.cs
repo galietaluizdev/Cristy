@@ -1,3 +1,4 @@
+using System.Globalization;
 using Cristy.Aplicacao.Interfaces;
 using Cristy.Aplicacao.Models.Consulta.Requisicao;
 using Cristy.Aplicacao.Models.Consulta.Resposta;
@@ -10,11 +11,14 @@ namespace Cristy.Aplicacao;
 public class ConsultaAplicacao(
     IConsultaRepositorio consultaRepositorio,
     IDentistaRepositorio dentistaRepositorio,
-    IPacienteRepositorio pacienteRepositorio) : IConsultaAplicacao
+    IPacienteRepositorio pacienteRepositorio,
+    TimeProvider timeProvider) : IConsultaAplicacao
 {
     readonly IConsultaRepositorio _consultaRepositorio = consultaRepositorio;
     readonly IDentistaRepositorio _dentistaRepositorio = dentistaRepositorio;
     readonly IPacienteRepositorio _pacienteRepositorio = pacienteRepositorio;
+    readonly TimeProvider _timeProvider = timeProvider;
+    static readonly TimeZoneInfo _fusoBrasilia = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
 
     #region Regras
     public async Task<IEnumerable<ConsultaResumoDTO>> ListarResumoAsync(bool ativo)
@@ -35,15 +39,17 @@ public class ConsultaAplicacao(
     }
     public async Task AtualizarAsync(ConsultaAtualizarDTO d)
     {
+        ValidarId(d.Id);
+
+        var banco = await _consultaRepositorio.ObterAsync(d.Id) ?? throw new Exception("Consulta não encontrado");
+
         var validado = new Consulta() // conversao para validação
         {
             Id = d.Id,
             DataConsulta = d.DataConsulta,
             Descricao = d.Descricao
         };
-        await ValidarAtualizar(validado); // se nenhuma excessão for lançada, ele faz a busca no banco
-
-        var banco = await _consultaRepositorio.ObterAsync(d.Id) ?? throw new Exception("Consulta não encontrado");
+        await ValidacaoGeral(validado, banco.DataConsulta); // valida antes de sobrescrever a data gravada
 
         banco.Id = d.Id;
         banco.DataConsulta = d.DataConsulta;
@@ -109,18 +115,14 @@ public class ConsultaAplicacao(
         if (!await _pacienteRepositorio.ExisteAsync(PacienteId))
             throw new Exception("Paciente não encontrado");
     }
-    private static async Task ValidacaoGeral(Consulta c)
+    private async Task ValidacaoGeral(Consulta c, DateOnly? dataGravada = null)
     {
-        int anoMinimo = DateOnly.FromDateTime(DateTime.Now).Year;
-
         if (c == null)
         {
             throw new Exception("Consulta não pode ser vazio");
         }
-        if (c.DataConsulta.Year < anoMinimo)
-        {
-            throw new Exception($"Data invalida, deve ser do ano vigente: {anoMinimo} , o ano informado foi: {c.DataConsulta.Year}");
-        }
+        ValidarData(c.DataConsulta, dataGravada);
+
         if (c.PacienteId < 0)
         {
             throw new Exception("Id do Paciente não pode ser vazio");
@@ -134,14 +136,25 @@ public class ConsultaAplicacao(
             throw new Exception("Descrição invalida não pode ser vazio");
         }
     }
-    private static async Task ValidarAtualizar(Consulta c)
+    private void ValidarData(DateOnly data, DateOnly? dataGravada)
     {
-        await ValidacaoGeral(c);
-        if (c.Id <= 0)
+        var agora = TimeZoneInfo.ConvertTime(_timeProvider.GetUtcNow(), _fusoBrasilia);
+        var hoje = DateOnly.FromDateTime(agora.DateTime);
+        var limite = hoje.AddYears(-5);
+
+        // data futura é sempre recusada; anterior ao limite só passa se for a já gravada
+        if (data > hoje || (data < limite && data != dataGravada))
+        {
+            var limiteTexto = limite.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+            throw new Exception($"A data da consulta deve estar entre {limiteTexto} e hoje.");
+        }
+    }
+    private static void ValidarId(int Id)
+    {
+        if (Id <= 0)
         {
             throw new Exception("ID invalido");
         }
-        
     }
 
     #endregion

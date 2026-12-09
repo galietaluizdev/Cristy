@@ -115,3 +115,82 @@ Conduzida pela sessão principal com o Playwright MCP, no horário de Brasília,
 | T2 | Cadastro pela tela com 1018 caracteres: 1 `POST` com 200, volta à lista, gravado inteiro no banco | Linha de base do CA-18 confirmada também pela tela |
 
 O cabeçalho `Content-Type` malformado enviado pela tela foi aceito pela API. O banco `Cristy` continua com zero registros. T1 e T2 deixam de estar pendentes.
+
+---
+
+## Execução — E2: regra da data na API
+
+> 08/12/2026 · Passagem 7A · Persona de apoio: ASP.NET Core · Passo do [plano](06-plan.md)
+
+Por instrução do dono, a etapa 07 se limita a implementar e conferir a aderência ao plano. **O comportamento não foi exercitado**: a validação fica para a etapa 08; review, testes e navegação, para a 09.
+
+### O que mudou
+
+| Arquivo | Alteração |
+|---|---|
+| `Cristy.Aplicacao/ConsultaAplicacao.cs` | A regra do ano vigente deu lugar a `ValidarData`: "hoje" obtido de `TimeProvider` em `America/Sao_Paulo`, limite de 5 anos (`AddYears(-5)`) e mensagem única com `dd/MM/yyyy` em cultura invariante |
+| `Cristy.Aplicacao/ConsultaAplicacao.cs` | Na edição: confere o ID (`ValidarId`, que substitui `ValidarAtualizar`), busca o registro e valida com a data gravada, antes de sobrescrevê-la |
+| `Cristy.API/Program.cs` | Registro de `TimeProvider.System`, como `Scoped`, conforme a convenção do projeto |
+
+Data futura é recusada mesmo se igual à gravada; data anterior ao limite só é aceita quando igual à gravada. As validações de paciente, dentista e descrição não mudaram. Não há migration, rota nem mudança de contrato de dados.
+
+**Efeito colateral do reordenamento:** na edição, um ID inexistente com outro campo inválido passa a responder "Consulta não encontrado", e não mais o erro do campo.
+
+### Critérios
+
+O código trata a parte de API de CA-01, 05–11, 14 e 15. **Nenhum é dado como atendido.** CA-20 depende de E3.
+
+### Comandos e resultados
+
+| Comando | Resultado | Evidência |
+|---|---|---|
+| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E2-dotnet-build.txt) |
+
+As mensagens do compilador saíram em inglês e, em E1, parte delas em português; a comparação foi por arquivo, linha e código.
+
+### Desvios
+
+A verificação prevista no plano para E2 (HTTP no banco de teste e programa temporário) foi adiada para a etapa 08, por instrução do dono. Não houve teste antes do código.
+
+### Pendente para a etapa 08
+
+- Subida da API: resolução de `TimeProvider` na injeção de dependência e do fuso `America/Sao_Paulo` em execução.
+- HTTP em `Cristy_CT001`, cadastro e edição: CA-01, 05, 09–11, 14 e 15, com datas antigas e futuras preparadas por `UPDATE`.
+- Programa temporário fora do repositório, com relógio e repositórios falsos: CA-06 a 08.
+
+**Situação:** E2 segue para a revisão 7B.
+
+---
+
+## Revisão — E2: regra da data na API
+
+> 08/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do [plano](06-plan.md), dos [critérios](03-criterios-de-aceite.md) e dos registros de build
+
+Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nada foi executado.
+
+| Arquivo | Propósito da mudança |
+|---|---|
+| `Cristy.Aplicacao/ConsultaAplicacao.cs` | Nova regra de data e nova ordem na edição |
+| `Cristy.API/Program.cs` | Fornecer o relógio (`TimeProvider.System`) à aplicação |
+| `07-execucao.md` e `evidencias/E2-dotnet-build.txt` | Registro da 7A |
+
+**Intenção e mudança.** O código corresponde ao previsto para E2. A regra do ano vigente foi substituída pelo intervalo de 5 anos até hoje em `America/Sao_Paulo`; a edição confere o ID, busca o registro e só então valida, antes de sobrescrever a data gravada. Trocar `ValidarAtualizar` por `ValidarId` e tirar o `static` de `ValidacaoGeral` decorrem disso. Não há mudança fora do passo: paciente, dentista, descrição, DTOs, rotas, esquema e web permanecem iguais. `docs/backlog.md` aparece no `git status`, mas sem diferença de conteúdo.
+
+| Ponto conferido (leitura do código) | Resultado |
+|---|---|
+| Data futura | `data > hoje` recusa sempre, inclusive se igual à gravada (CA-14) |
+| Manter a data original | Só dispensa o limite inferior; no cadastro não há data gravada (CA-05, 10, 11) |
+| 29/02 | `AddYears(-5)` leva 29/02/2028 a 28/02/2023: aceita 28/02 e recusa 27/02 (CA-06) |
+| Virada do dia | "Hoje" vem do instante UTC convertido para Brasília (CA-07) |
+| Mensagem | Texto igual ao do CA-05, com `dd/MM/yyyy` em `InvariantCulture` |
+
+**Evidência.** O [build de E2](evidencias/E2-dotnet-build.txt) registra 0 erros e 14 avisos; os arquivos, linhas e códigos coincidem com os de [E1](evidencias/E1-dotnet-build.txt). Isso prova só a compilação. Os comportamentos da tabela são conclusões de leitura, e **nenhum CA está validado**. A verificação que o plano previa para E2 foi adiada para a etapa 08, com a lista de pendências da 7A, que está adequada. Continuam sem prova a resolução do fuso e a injeção do relógio em execução.
+
+**Observações, sem correção pedida.** Na edição, o ID passa a ser avaliado antes dos campos: além do caso já registrado na 7A (ID inexistente), um ID zero ou negativo com data inválida agora responde "ID invalido". A exceção compara apenas valores: uma data omitida só passaria na edição se o registro já tivesse a data mínima (01/01/0001), que a regra não permite criar pela aplicação.
+
+**Recomendação: avançar.** O passo adere ao plano e não há achado que exija correção. A recomendação não equivale a validação: um defeito de execução só aparecerá na etapa 08, ainda antes da entrega.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Aceitar a mudança de precedência das mensagens na edição? | Sim; decorre de buscar o registro antes de validar |
+| L2 | Aprovar o commit de E2 com os dois arquivos de código, o `07-execucao.md` e a evidência, sem o `backlog.md`? | Sim |
