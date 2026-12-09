@@ -194,3 +194,92 @@ Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nad
 |---|---|---|
 | L1 | Aceitar a mudança de precedência das mensagens na edição? | Sim; decorre de buscar o registro antes de validar |
 | L2 | Aprovar o commit de E2 com os dois arquivos de código, o `07-execucao.md` e a evidência, sem o `backlog.md`? | Sim |
+
+---
+
+## Execução — E3: data vazia ou incompleta
+
+> 08/12/2026 · Passagem 7A · Persona de apoio: ASP.NET Core · Passo do [plano](06-plan.md)
+
+Por instrução do dono, o passo se limita a implementar, compilar e conferir a aderência ao plano. **O comportamento não foi exercitado.**
+
+### O que mudou
+
+| Arquivo | Alteração |
+|---|---|
+| `Cristy.Aplicacao/Models/Consulta/DataConsultaConversorJson.cs` (novo) | Conversor JSON de `DateOnly`: aceita texto `AAAA-MM-DD`; qualquer outro valor, inclusive `null`, vira `DateOnly.MinValue` |
+| `Models/Consulta/Requisicao/ConsultaCadastrarDTO.cs` | `[JsonConverter]` somente em `DataConsulta` |
+| `Models/Consulta/Requisicao/ConsultaAtualizarDTO.cs` | `[JsonConverter]` somente em `DataConsulta` |
+
+| Entrada (leitura do código) | Caminho até a regra de E2 |
+|---|---|
+| Campo omitido | O conversor não é chamado; o valor padrão já é `DateOnly.MinValue` |
+| `null` | `HandleNull` leva ao conversor, que devolve `MinValue` |
+| `""`, texto incompleto ou inválido | Falha na leitura exata; devolve `MinValue` |
+| Número, booleano, objeto ou lista | Mesmo destino; o valor é consumido por inteiro |
+
+`MinValue` é anterior ao limite, e `ValidarData` responde com "A data da consulta deve estar entre DD/MM/AAAA e hoje.". `ConsultaAplicacao`, controller, DTOs de resposta, rotas, esquema e web não mudaram.
+
+A ordem das validações permanece: no cadastro, paciente ou dentista inexistente é informado antes da data; na edição, ID inválido ou inexistente também.
+
+### Critérios
+
+O código trata **CA-20**. **Não é dado como atendido.**
+
+### Comandos e resultados
+
+| Comando | Resultado | Evidência |
+|---|---|---|
+| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E3-dotnet-build.txt) |
+
+### Desvios
+
+As verificações previstas no plano para E3 (HTTP nas quatro formas e Swagger) foram adiadas para a etapa 08, por instrução do dono. Não houve teste antes do código.
+
+### Pendente para a etapa 08
+
+- HTTP em `Cristy_CT001`, cadastro e edição: campo omitido, `""`, `null` e data incompleta; conferir a mensagem e que nada foi gravado.
+- Data válida em `AAAA-MM-DD` continua aceita.
+- Swagger (`/swagger`) ainda indica `dataConsulta` como `date` nos dois pedidos.
+- `/openapi/v1.json` (`MapOpenApi`): conferir o mesmo campo. **Hipótese não verificada:** com conversor próprio, esse gerador pode deixar de informar o tipo.
+- Permanecem as pendências de E2.
+
+**Situação:** E3 segue para a revisão 7B.
+
+---
+
+## Revisão — E3: data vazia ou incompleta
+
+> 08/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do [plano](06-plan.md), do CA-20 e dos registros de build
+
+Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nada foi executado.
+
+| Arquivo | Propósito da mudança |
+|---|---|
+| `Cristy.Aplicacao/Models/Consulta/DataConsultaConversorJson.cs` (novo) | Levar data ausente ou ilegível até a regra de E2 |
+| `ConsultaCadastrarDTO.cs` e `ConsultaAtualizarDTO.cs` | Aplicar o conversor a `DataConsulta` |
+| `07-execucao.md` e `evidencias/E3-dotnet-build.txt` | Registro da 7A |
+
+**Intenção e mudança.** O código corresponde ao previsto para E3. O conversor está somente nos dois campos de entrada, sem registro global; DTOs de resposta, aplicação, controller e web não mudaram. `docs/backlog.md` ficou fora da revisão (só quebra de linha).
+
+| Entrada (leitura do código) | Resultado |
+|---|---|
+| Omitida | Fica no padrão de `DateOnly`, igual a `MinValue` |
+| `null` | `HandleNull` entrega o token ao `Read`, que devolve `MinValue` |
+| `""`, incompleta ou inexistente (30/02) | `TryParseExact` falha; `MinValue` |
+| Número ou booleano | Token único; `MinValue` |
+| Objeto ou lista | `TrySkip` avança até o fechamento; `MinValue` |
+| Data válida `AAAA-MM-DD` | Aceita; é o formato do campo `date` da web |
+
+O `Write` usa o mesmo `yyyy-MM-dd` com `InvariantCulture`. Pelos usos encontrados, ele não participa das respostas, que têm DTOs próprios. O retorno de `TrySkip` é ignorado; isso depende de o serializador carregar o valor inteiro antes de chamar o conversor, premissa do framework a confirmar na etapa 08 com objeto e lista.
+
+**Evidência.** O [build de E3](evidencias/E3-dotnet-build.txt) registra 0 erros e 14 avisos, nos mesmos arquivos, linhas e códigos de [E1](evidencias/E1-dotnet-build.txt). Isso prova só a compilação. A tabela é conclusão de leitura e **o CA-20 não está validado**. As pendências listadas pela 7A são adequadas; convém incluir objeto e lista.
+
+**Observações, sem correção pedida.** A mensagem do CA-20 só aparece se o restante do pedido for válido: JSON malformado continua com a resposta automática, e a ordem das validações segue a descrita na 7A. Permanece a ressalva da revisão de E2: na edição, um registro gravado com 01/01/0001 (só possível fora da aplicação) aceitaria data omitida. A perda do tipo em `/openapi/v1.json` continua hipótese; o plano cita o Swagger.
+
+**Recomendação: avançar.** O passo adere ao plano e não há achado que exija correção. A recomendação não equivale a validação.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Se a etapa 08 mostrar que `/openapi/v1.json` perdeu o tipo `date`, mas o Swagger não, aceitar? | Sim; a web não consome esse documento e ele só é exposto em desenvolvimento |
+| L2 | Aprovar o commit de E3 com os três arquivos de código, o `07-execucao.md` e a evidência, sem o `backlog.md`? | Sim |
