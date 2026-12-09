@@ -283,3 +283,100 @@ O `Write` usa o mesmo `yyyy-MM-dd` com `InvariantCulture`. Pelos usos encontrado
 |---|---|---|
 | L1 | Se a etapa 08 mostrar que `/openapi/v1.json` perdeu o tipo `date`, mas o Swagger não, aceitar? | Sim; a web não consome esse documento e ele só é exposto em desenvolvimento |
 | L2 | Aprovar o commit de E3 com os três arquivos de código, o `07-execucao.md` e a evidência, sem o `backlog.md`? | Sim |
+
+---
+
+## Execução — E4: data no cadastro
+
+> 08/12/2026 · Passagem 7A · Persona de apoio: React · Passo do [plano](06-plan.md)
+
+Por instrução do dono, o passo se limita a implementar, rodar lint e build e conferir a aderência ao plano. **Nenhuma tela foi aberta e o comportamento não foi exercitado.**
+
+### O que mudou
+
+| Arquivo (em `- Cristy web/src/pages/Consultas`) | Alteração |
+|---|---|
+| `dataConsulta.js` (novo) | "Hoje" de Brasília a partir de `new Date()`, limite de 5 anos com o caso de 29/02, texto de ajuda e mensagens de erro |
+| `ConsultaNovo/ConsultaNovo.jsx` | Valida a data ao sair do campo, ao clicar em "Salvar" e antes do envio; mensagem abaixo do campo; data sem `required`, `min` ou `max`; novo texto de ajuda |
+
+| Situação (leitura do código) | Texto exibido |
+|---|---|
+| Ajuda, sempre | "Informe uma data entre DD/MM/AAAA e hoje." |
+| Vazia ou incompleta | "Informe a data da consulta." |
+| Posterior a hoje, inclusive ano com mais de 4 dígitos | "A data da consulta não pode ser futura." |
+| Anterior ao limite | "A data da consulta não pode ser anterior a DD/MM/AAAA." |
+
+A mensagem só é reavaliada ao sair do campo ou ao tentar salvar (CA-19). O `isFormValid` assíncrono, a regra de descrição, os `required` dos outros campos, os `console.log` existentes e o tratamento de erro da API não mudaram (CA-18, BK-03, BK-04). A exceção da data original não está na função: pertence a E5.
+
+### Critérios
+
+O código trata a parte de cadastro, na tela, de CA-01–04, 06, 07, 17 e 19, e preserva CA-18. **Nenhum é dado como atendido.**
+
+### Comandos e resultados
+
+| Comando (em `- Cristy web`) | Resultado | Comparação com E1 | Evidência |
+|---|---|---|---|
+| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; em `ConsultaNovo.jsx`, um aviso passou da linha 53 para a 55 | [lint](evidencias/E4-web-lint.txt) |
+| `npm run build` | Êxito, **433 módulos** | Um módulo a mais (`dataConsulta.js`) | [build](evidencias/E4-web-build.txt) |
+
+### Desvios
+
+Nenhum em relação à alteração prevista. Não houve teste antes do código. Além do texto do plano, a data é avaliada também no clique (risco 5 do [05](05-analise-de-impacto.md)) e o campo recebeu `aria-invalid`, `aria-describedby` e `role="alert"` na mensagem.
+
+### Pendente para as etapas 08 e 09 (tela, API em `Cristy_CT001`)
+
+Datas reais equivalentes a hoje, amanhã, limite e véspera do limite (decisão L1 do plano).
+
+- CA-01: cadastrar com hoje e com o limite.
+- CA-02 a 04: mensagem ao sair do campo e ao salvar, com nenhum `POST`; repetir com os outros campos vazios.
+- CA-04: data parcialmente preenchida. O navegador pode somar o próprio aviso à mensagem (hipótese).
+- CA-06 e 07: data simulada no console, substituindo `Date`; a ajuda só se atualiza quando a tela é redesenhada.
+- CA-17 e 19: texto de ajuda e desaparecimento da mensagem.
+- CA-18: descrição com 1000 caracteres ou mais, comparada à observação T2 de E1.
+- Ano com mais de 4 dígitos aparece como futuro.
+- **Hipótese a observar:** ao clicar em "Salvar" com o foco ainda no campo de data, a mensagem que surge ou some desloca o botão e o primeiro clique pode se perder.
+
+**Situação:** E4 segue para a revisão 7B.
+
+---
+
+## Revisão — E4: data no cadastro
+
+> 08/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do [plano](06-plan.md), dos [critérios](03-criterios-de-aceite.md) e dos registros de lint e build
+
+Por instrução do dono, esta revisão confere a aderência ao plano e aos critérios. Nada foi executado.
+
+| Arquivo | Propósito da mudança |
+|---|---|
+| `src/pages/Consultas/dataConsulta.js` (novo) | "Hoje", limite, ajuda e mensagens |
+| `ConsultaNovo/ConsultaNovo.jsx` | Validar a data e exibir a mensagem |
+| `07-execucao.md` e `evidencias/E4-web-*.txt` | Registro da 7A |
+
+**Intenção e mudança.** O código corresponde ao previsto para E4. Os acréscimos (avaliação no clique e atributos de acessibilidade) estão declarados e ligados ao passo. `docs/backlog.md` fica fora: ignorando o fim de linha, não há diferença.
+
+| Ponto de atenção (leitura do código) | Resultado |
+|---|---|
+| Limite de descrição (CA-18) | Não ativado: `isFormValid` segue assíncrono e inalterado |
+| Recursos nativos | Data sem `required`, `min` ou `max`; envio inválido é barrado antes do `POST` |
+| Textos (CA-02–04, 17) | Idênticos aos critérios, com data em `DD/MM/AAAA` |
+| "Hoje" (CA-07) | `new Date()` formatado em `America/Sao_Paulo` |
+| 29/02 (CA-06) | Limite em 28/02, como na API |
+| Mensagem some (CA-19) | Reavaliada ao sair do campo |
+| Uso em E5 | Reutilizável, mas falta receber a data original |
+
+**Evidência.** O [lint](evidencias/E4-web-lint.txt) mantém os 9 avisos de [E1](evidencias/E1-web-lint.txt), com um deslocado da linha 53 para a 55. O [build](evidencias/E4-web-build.txt) conclui com 433 módulos. Isso não prova comportamento: a tabela é conclusão de leitura e **nenhum CA está validado**. A conferência de tela prevista no plano fica para as etapas 08 e 09.
+
+**Riscos e observações, sem correção pedida.**
+
+- Data parcialmente digitada pode acionar o aviso nativo do navegador mesmo sem `required`, possivelmente sobre a mensagem (hipótese). `noValidate` não é recomendado: liberaria o envio com os outros campos vazios.
+- A data continua em `isFormValid`, usado no `disabled` de "Salvar". Hoje não tem efeito; ao corrigir BK-03, o botão desabilitado impediria o "tentar salvar" do CA-04.
+- O deslocamento de botões apontado pela 7A pode atingir também "Cancelar", quando o foco está na data (hipótese).
+- Em E5, `obterErroData` precisará de um parâmetro opcional que dispense somente o limite inferior; a recusa de data futura deve permanecer. Isso inclui `dataConsulta.js` no E5, não listado no plano.
+
+**Recomendação: avançar.** O passo adere ao plano e não há achado que exija correção. A recomendação não equivale a validação.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | E5 pode alterar `dataConsulta.js` para receber a data original? | Sim; mantém a regra em um só lugar |
+| L2 | Registrar no BK-03, em E7, o cuidado com o `disabled` e a data? | Sim, apenas a anotação |
+| L3 | Aprovar o commit de E4 com os dois arquivos de código, o `07-execucao.md` e as duas evidências, sem o `backlog.md`? | Sim |

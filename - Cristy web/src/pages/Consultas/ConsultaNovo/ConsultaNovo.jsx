@@ -7,9 +7,11 @@ import { Button, Form } from "react-bootstrap";
 import DentistaAPI from "../../../services/DentistaAPI";
 import ConsultaAPI from "../../../services/ConsultaAPI";
 import PacienteAPI from "../../../services/PacienteAPI";
+import { obterAjudaData, obterErroData } from "../dataConsulta";
 
 export function ConsultaNovo() {
   const [dataDaConsulta, setDataDaConsulta] = useState(``);
+  const [erroData, setErroData] = useState(``);
   const [descricao, setDescricao] = useState(``);
 
   const [pacientes, setPacientes] = useState([]);
@@ -52,7 +54,18 @@ useEffect(() => {
     console.log(paciente)
     console.log(dentista)
 }, [paciente])
+  const validarData = () => {
+    const erro = obterErroData(dataDaConsulta);
+    setErroData(erro);
+    return !erro;
+  };
+
   const handleSubmit = async (e) => {
+    if (!validarData()) {
+      e.preventDefault();
+      return;
+    }
+
     try {
       setSalvando(true);
       console.log(paciente, "  ",dentista)
@@ -92,10 +105,20 @@ useEffect(() => {
                   value={dataDaConsulta}
                   disabled={salvando}
                   onChange={(e) => setDataDaConsulta(e.target.value)}
-                  required
+                  onBlur={validarData}
+                  isInvalid={!!erroData}
+                  aria-invalid={!!erroData}
+                  aria-describedby={erroData ? "erroDataConsulta" : undefined}
                 />
+                <Form.Control.Feedback
+                  type="invalid"
+                  id="erroDataConsulta"
+                  role="alert"
+                >
+                  {erroData}
+                </Form.Control.Feedback>
                 <Form.Text className={style.orientacao}>
-                  Insira data de nascimento do dentista
+                  {obterAjudaData()}
                 </Form.Text>
               </Form.Group>
 
@@ -178,6 +201,8 @@ useEffect(() => {
                   className={style.botao_salvar}
                   variant="primary"
                   type="submit"
+                  // No clique: com outro campo obrigatório vazio, o envio não acontece.
+                  onClick={validarData}
                   disabled={!isFormValid()}
                 >
                   {salvando ? "Salvando tarefa" : "Salvar"}
