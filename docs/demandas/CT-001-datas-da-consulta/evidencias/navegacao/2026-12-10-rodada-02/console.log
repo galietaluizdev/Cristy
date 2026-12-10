@@ -1,0 +1,20 @@
+Total messages: 186 (Errors: 7, Warnings: 0)
+Returning 7 messages for level "error"
+
+[ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `select`.  It was passed a child from ConsultaNovo. @ http://localhost:5173/@vite/client:533
+[ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `select`.  It was passed a child from ConsultaNovo. @ http://localhost:5173/@vite/client:533
+[ERROR] Expected `%s` listener to be a function, instead got a value of `%s` type. onClick string @ http://localhost:5173/@vite/client:533
+[ERROR] Expected `%s` listener to be a function, instead got a value of `%s` type. onClick string @ http://localhost:5173/@vite/client:533
+[ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `select`.  It was passed a child from ConsultaNovo. @ http://localhost:5173/@vite/client:533
+[ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `select`.  It was passed a child from ConsultaNovo. @ http://localhost:5173/@vite/client:533
+[ERROR] Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
+
+Check the render method of `select`.  It was passed a child from ConsultaNovo. @ http://localhost:5173/@vite/client:533
