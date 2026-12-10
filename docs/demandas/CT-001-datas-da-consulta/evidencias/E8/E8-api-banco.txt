@@ -1,0 +1,37 @@
+ASPNETCORE_ENVIRONMENT=Production (contorno: em Development a API nao sobe; ver E8-api-subida.txt)
+Inicio: 09/12/2026 23:31:51 (Brasilia, UTC-03) = 10/12/2026 02:31 UTC
+hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+
+PID da API=24444 ; bancos das sessoes da API=Cristy_CT001
+GET /Consulta/Listar e /Paciente/Listar mostraram registros 'Teste CT001' antes de qualquer escrita.
+
+Consulta usada para o estado (antes e depois de cada pedido):
+SELECT Id, CONVERT(varchar(10),[Data Consulta],23), PacienteId, DentistaId, Ativo, Status, LEN(Descricao), CONVERT(varchar(16),HASHBYTES('SHA2_256',Descricao),2) FROM Cristy_CT001.dbo.Consultas ORDER BY Id
+
+Estado inicial (Id|Data|Paciente|Dentista|Ativo|Status|tam|hash):
+1|2026-12-01|1|1|1|Pendente|34|66C1C25D562ECB00
+2|2026-12-02|1|1|1|Pendente|1000|451C64BA34D38F80
+3|2026-12-08|1|1|1|Pendente|1018|453F78CF367FC4D3
+
+UPDATE Cristy_CT001.dbo.Consultas SET [Data Consulta]='2020-03-10' WHERE Id=7 AND Descricao LIKE N'Teste CT001 E8-api%'; SELECT @@ROWCOUNT
+linhas afetadas: 1
+resultado: 7|2020-03-10|25|Teste CT001 E8-api antiga
+UPDATE Cristy_CT001.dbo.Consultas SET [Data Consulta]='2027-01-15' WHERE Id=8 AND Descricao LIKE N'Teste CT001 E8-api%'; SELECT @@ROWCOUNT
+linhas afetadas: 1
+resultado: 8|2027-01-15|25|Teste CT001 E8-api futura
+
+Estado final (Id|Data|Paciente|Dentista|Ativo|Status|tam|hash):
+1|2026-12-01|1|1|1|Pendente|34|66C1C25D562ECB00
+2|2026-12-02|1|1|1|Pendente|1000|451C64BA34D38F80
+3|2026-12-08|1|1|1|Pendente|1018|453F78CF367FC4D3
+4|2026-12-09|1|1|1|Pendente|23|C0F93033B25B1928
+5|2021-12-09|1|1|1|Pendente|25|5DD93C6AA592E43F
+6|2025-03-12|1|1|1|Pendente|32|7E39A6A61E637314
+7|2020-03-10|1|1|1|Pendente|33|BC79900C4BA5DC0A
+8|2026-12-09|1|1|1|Pendente|35|6E1DA1C50321BC39
+9|2026-12-09|1|1|1|Pendente|1125|3614C29649578C4B
+
+Registros usados na edicao: base=4 2025=6 antiga=7 futura=8
+Sessoes ao final: Cristy_CT001
+
+Processo da API (PID 24444) encerrado; porta 5219 livre.

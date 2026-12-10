@@ -1,0 +1,18 @@
+ATENCAO: obtido de uma COPIA do back-end (fora do repositorio), com uma unica linha alterada em Program.cs, porque o codigo sob teste nao sobe em Development.
+  de:   builder.Services.AddScoped(_ => TimeProvider.System);
+  para: builder.Services.AddSingleton(TimeProvider.System);
+A copia subiu em Development. O resultado nao valida o codigo do repositorio; repetir depois da correcao.
+
+GET /swagger/v1/swagger.json -> HTTP 200
+  ConsultaCadastrarDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaAtualizarDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaRespostaDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaResumoDTO: ausente no documento
+
+GET /openapi/v1.json -> HTTP 200
+  ConsultaCadastrarDTO.dataConsulta = {"format": "date"}
+  ConsultaAtualizarDTO.dataConsulta = {"format": "date"}
+  ConsultaRespostaDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaResumoDTO: ausente no documento
+
+Processo (PID 30924) encerrado; porta 5219 livre.

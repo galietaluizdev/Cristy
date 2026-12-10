@@ -1,0 +1,285 @@
+ASPNETCORE_ENVIRONMENT=Production (contorno: em Development a API nao sobe; ver E8-api-subida.txt)
+Inicio: 09/12/2026 23:31:51 (Brasilia, UTC-03) = 10/12/2026 02:31 UTC
+hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+
+>>> GET /Consulta/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02",...<490 caracteres>...,"dentistaNome":"Teste CT001 Dentista","status":"Pendente"}]
+>>> GET /Paciente/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"nome":"Teste CT001 Paciente","email":"teste.ct001.paciente@example.com","telefone":"11900000001","dataDeNascimento":"1990-01-01","ativo":true}]
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api hoje"}
+<<< HTTP 200
+Id cadastrado: 4
+=== H01 cadastro hoje [CA-01] APROVADO | 200; banco: 2026-12-09, 1 linha nova, descricao 23 car.
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2021-12-09","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api limite"}
+<<< HTTP 200
+Id cadastrado: 5
+=== H02 cadastro no limite [CA-01] APROVADO | 200; banco: 2021-12-09, 1 linha nova, descricao 25 car.
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-10","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H03 cadastro amanha [CA-05 (CA-02)] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2021-12-08","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H04 cadastro vespera do limite [CA-05 (CA-03)] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"2026-12-10","descricao":"Teste CT001 E8-api recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H05 edicao para amanha [CA-05 (CA-02)] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"2021-12-08","descricao":"Teste CT001 E8-api recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H06 edicao para vespera [CA-05 (CA-03)] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2025-03-10","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api 2025"}
+<<< HTTP 200
+Id cadastrado: 6
+=== H07 massa de 10/03/2025 [CA-09 (preparo)] APROVADO | 200; banco: 2025-03-10, 1 linha nova, descricao 23 car.
+
+>>> PUT /Consulta/Atualizar
+{"id":6,"dataConsulta":"2025-03-12","descricao":"Teste CT001 E8-api 2025 alterada"}
+<<< HTTP 200
+Consulta atualizado com sucesso
+=== H08 muda data e descricao [CA-09] APROVADO | 200; banco: 2025-03-12, 'Teste CT001 E8-api 2025 alterada'
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api antiga"}
+<<< HTTP 200
+Id cadastrado: 7
+=== H09 massa antiga [preparo CA-10/11] APROVADO | 200; banco: 2026-12-09, 1 linha nova, descricao 25 car.
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api futura"}
+<<< HTTP 200
+Id cadastrado: 8
+=== H10 massa futura [preparo CA-12..15] APROVADO | 200; banco: 2026-12-09, 1 linha nova, descricao 25 car.
+
+>>> PUT /Consulta/Atualizar
+{"id":7,"dataConsulta":"2020-03-10","descricao":"Teste CT001 E8-api antiga editada"}
+<<< HTTP 200
+Consulta atualizado com sucesso
+=== H11 antiga, so descricao [CA-10] APROVADO | 200; banco: 2020-03-10, 'Teste CT001 E8-api antiga editada'
+
+>>> PUT /Consulta/Atualizar
+{"id":7,"dataConsulta":"2020-03-11","descricao":"Teste CT001 E8-api recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H12 antiga, outra data antiga [CA-11] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> GET /Consulta/Obter/8
+<<< HTTP 200
+{"id":8,"dataConsulta":"2027-01-15","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","descricao":"Teste CT001 E8-api futura","historicoProcessado":null,"informacoesRelevantes":null,"status":"Pendente","ativo":true}
+>>> GET /Consulta/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02",...<1305 caracteres>...,"dentistaNome":"Teste CT001 Dentista","status":"Pendente"}]
+=== H13 futura visivel em Obter e Listar [CA-12 (API)] APROVADO | 200/200; Obter 2027-01-15; Listar 2027-01-15
+
+>>> PUT /Consulta/Atualizar
+{"id":8,"dataConsulta":"2027-01-15","descricao":"Teste CT001 E8-api futura editada"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== H14 futura, so descricao [CA-14] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":8,"dataConsulta":"2026-12-09","descricao":"Teste CT001 E8-api futura corrigida"}
+<<< HTTP 200
+Consulta atualizado com sucesso
+=== H15 futura trocada para hoje [CA-15] APROVADO | 200; banco: 2026-12-09, 'Teste CT001 E8-api futura corrigida'
+
+>>> GET /Consulta/Obter/1
+<<< HTTP 200
+{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","descricao":"Teste CT001 consulta de referencia","historicoProcessado":null,"informacoesRelevantes":null,"status":"Pendente","ativo":true}
+>>> GET /Consulta/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02",...<1305 caracteres>...,"dentistaNome":"Teste CT001 Dentista","status":"Pendente"}]
+=== H16 formato da data de 01/12/2026 [CA-16 (so API)] APROVADO | Obter 2026-12-01; Listar 2026-12-01
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api longa xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...<1199 caracteres>...xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+<<< HTTP 200
+Id cadastrado: 9
+=== H17 descricao de 1125 caracteres [CA-18] APROVADO | 200; banco: 2026-12-09, 1 linha nova, descricao 1125 car.
+
+>>> POST /Consulta/Cadastrar
+{"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V01c cadastro, omitida [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V01e edicao, omitida [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V02c cadastro, string vazia [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"","descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V02e edicao, string vazia [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":null,"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V03c cadastro, null [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":null,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V03e edicao, null [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V04c cadastro, incompleta AAAA-MM [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"2026-12","descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V04e edicao, incompleta AAAA-MM [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V05c cadastro, incompleta AAAA-MM- [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"2026-12-","descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V05e edicao, incompleta AAAA-MM- [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-02-30","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V06c cadastro, inexistente 30/02 [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"2026-02-30","descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V06e edicao, inexistente 30/02 [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"09/12/2026","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V07c cadastro, formato DD/MM/AAAA [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":"09/12/2026","descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V07e edicao, formato DD/MM/AAAA [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":20261209,"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V08c cadastro, numero [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":20261209,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V08e edicao, numero [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":true,"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V09c cadastro, booleano [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":true,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V09e edicao, booleano [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":{},"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V10c cadastro, objeto vazio [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":{},"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V10e edicao, objeto vazio [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":{"ano":2026,"mes":{"n":12,"dias":[9,10]},"descricao":"x"},"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V11c cadastro, objeto aninhado [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":{"ano":2026,"mes":{"n":12,"dias":[9,10]},"descricao":"x"},"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V11e edicao, objeto aninhado [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":[],"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V12c cadastro, lista vazia [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":[],"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V12e edicao, lista vazia [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":["2026-12-09"],"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V13c cadastro, lista [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":["2026-12-09"],"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V13e edicao, lista [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":[[1,2],{"dataConsulta":"2026-12-09"}],"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V14c cadastro, lista aninhada [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":4,"dataConsulta":[[1,2],{"dataConsulta":"2026-12-09"}],"descricao":"Teste CT001 E8-api CA-20"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== V14e edicao, lista aninhada [CA-20] APROVADO | 400 'A data da consulta deve estar entre 09/12/2021 e hoje.'; banco inalterado
+
+Fim: 09/12/2026 23:32:05 (Brasilia)
