@@ -3,7 +3,7 @@
 Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir o que fica. Voltar ao [início da revisão](index.md).
 
 > [!IMPORTANT]
-> Nada aqui é requisito. O sistema foi montado sem regras fechadas e **toda regra está aberta a correção**. "Hoje" significa apenas o que o código aplica, lido em 08/12/2026, sem build nem execução. RN-11, RN-27 e RN-30 foram relidas em 09/12/2026, após a implementação da [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md), **ainda não validada**.
+> Nada aqui é requisito. O sistema foi montado sem regras fechadas e **toda regra está aberta a correção**. "Hoje" significa apenas o que o código aplica, lido em 08/12/2026, sem build nem execução. RN-11, RN-27 e RN-30 foram relidas em 09/12/2026, após a implementação da [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md), depois validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
 
 > [!TIP]
 > Em cada regra, marque **Manter**, **Mudar** ou **Remover** e escreva em **Anotação**. Marcar uma decisão não altera o código: ela vira insumo para uma demanda.
@@ -25,7 +25,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ## Painel
 
 > [!CAUTION]
-> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** O prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)) já tem correção implementada, **em validação**. Hoje é 09/12/2026: faltam **23 dias**.
+> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** O prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)) já tem correção implementada, **em validação** até a entrega (etapa 10). Hoje é 10/12/2026: faltam **22 dias**.
 
 | ID | Regra | Atenção |
 |---|---|---|
@@ -245,7 +245,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ### RN-11 Data da consulta
 
 > [!CAUTION]
-> **Prazo: 01/01/2027, daqui a 23 dias.** A correção do [BK-02](backlog.md#BK-02) está implementada, mas **em validação** (etapas 08 e 09 da CT-001).
+> **Prazo: 01/01/2027, daqui a 22 dias.** A correção do [BK-02](backlog.md#BK-02) está implementada, validada na etapa 08 (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie; fica **em validação** até a etapa 10 da CT-001.
 
 🟠 ⏰ **Hoje:** a data da consulta vai de 5 anos atrás até hoje, no horário de Brasília, no cadastro **e** na edição. Na edição, a data já gravada pode ser mantida mesmo que seja anterior ao limite. Data futura é sempre recusada.
 
@@ -283,11 +283,11 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 | Camada | O que aplica | Onde |
 |---|---|---|
-| API | confere existência e situação no cadastro | `ConsultaAplicacao.cs:57,104-111`; `BaseRepositorio.cs:13-17` |
+| API | confere existência e situação no cadastro | `ConsultaAplicacao.cs:63,110-117`; `BaseRepositorio.cs:13-17` |
 | Banco | chaves estrangeiras com `Restrict` | `ConsultaConfigurations.cs:19-27` |
-| Web | lista só ativos; escolha obrigatória | `ConsultaNovo.jsx:37,41,128,153` |
+| Web | lista só ativos; escolha obrigatória | `ConsultaNovo.jsx:39,43,151,176` |
 
-**Observação:** há ainda uma checagem de id negativo sem efeito prático (`ConsultaAplicacao.cs:124-131`).
+**Observação:** há ainda uma checagem de id negativo sem efeito prático (`ConsultaAplicacao.cs:126-133`).
 
 - [ ] Manter
 - [ ] Mudar
@@ -298,7 +298,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 ⚪ **Hoje:** depois de registrada, a consulta não muda de paciente nem de dentista; só data e descrição.
 
-- **Onde:** `ConsultaAtualizarDTO.cs:4-9`; `ConsultaAplicacao.cs:48-50`; `ConsultaEditar.jsx:53`
+- **Onde:** `ConsultaAtualizarDTO.cs:4-13`; `ConsultaAplicacao.cs:54-56`; `ConsultaEditar.jsx:52`
 - **Observação:** para corrigir uma escolha errada, o caminho é excluir e registrar de novo.
 
 - [ ] Manter
@@ -312,12 +312,12 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 | Camada | O que aplica | Onde |
 |---|---|---|
-| API | não pode ser vazia; só espaços passa | `ConsultaAplicacao.cs:132-135` |
+| API | não pode ser vazia; só espaços passa | `ConsultaAplicacao.cs:134-137` |
 | Banco | obrigatória, sem limite | `ConsultaConfigurations.cs:14`; `Initial.cs:59` |
-| Web, cadastro | menos de 1000, que não funciona | `ConsultaNovo.jsx:30,112` |
-| Web, edição | não aceita só espaços; sem limite | `ConsultaEditar.jsx:35,124` |
+| Web, cadastro | menos de 1000, que não funciona | `ConsultaNovo.jsx:32,135` |
+| Web, edição | não aceita só espaços; sem limite | `ConsultaEditar.jsx:27,137` |
 
-**Observação:** o texto clínico é digitado em campo de uma linha (`ConsultaNovo.jsx:105`; `ConsultaEditar.jsx:117`) ([BK-03](backlog.md#BK-03), [BK-15](backlog.md#BK-15), [BK-22](backlog.md#BK-22)).
+**Observação:** o texto clínico é digitado em campo de uma linha (`ConsultaNovo.jsx:128`; `ConsultaEditar.jsx:130`) ([BK-03](backlog.md#BK-03), [BK-15](backlog.md#BK-15), [BK-22](backlog.md#BK-22)).
 
 - [ ] Manter
 - [ ] Mudar
@@ -340,7 +340,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🟡 **Hoje:** os dois campos nunca são preenchidos. O detalhe mostra "Ainda não processado".
 
-- **Onde:** mapeamento com limite 5000 em `ConsultaConfigurations.cs:15-16`; colunas `nvarchar(max)` em `Initial.cs:60-61`; exibição em `ConsultaDetalhada.jsx:21-22,100-111`
+- **Onde:** mapeamento com limite 5000 em `ConsultaConfigurations.cs:15-16`; colunas `nvarchar(max)` em `Initial.cs:60-61`; exibição em `ConsultaDetalhada.jsx:21-22,103-114`
 - **Observação:** o banco não impõe os 5000 declarados. A tela só mostra a análise se houver resumo e lê um item relevante por linha ([BK-17](backlog.md#BK-17)).
 
 - [ ] Manter
@@ -352,7 +352,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 ⚪ **Hoje:** editar data ou descrição não altera o status nem limpa o resumo.
 
-- **Onde:** `ConsultaAplicacao.cs:48-52`
+- **Onde:** `ConsultaAplicacao.cs:54-58`
 - **Observação:** sem efeito enquanto não houver IA (pergunta 14 das [perguntas em aberto](product.md#Perguntas%20em%20aberto)).
 
 - [ ] Manter
@@ -378,7 +378,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🔴 **Hoje:** qualquer pessoa que alcance o sistema vê e altera tudo. "Entrar" não pede usuário nem senha, e "Sair" só volta à tela inicial.
 
-- **Onde:** API `Program.cs:53` (sem autenticação); web `Login.jsx:10-19`, `App.jsx:20-32`, `TopBar.jsx:11`
+- **Onde:** API `Program.cs:54` (sem autenticação); web `Login.jsx:10-19`, `App.jsx:20-32`, `TopBar.jsx:11`
 - **Observação:** envolve dados pessoais e clínicos ([BK-01](backlog.md#BK-01)).
 
 - [ ] Manter
@@ -390,7 +390,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🟡 **Hoje:** "excluir" só marca o registro como inativo. Nada é apagado e não há `DELETE`.
 
-- **Onde:** API `EntidadeBase.cs:6-14`, `PacienteAplicacao.cs:87-94`, `DentistaAplicacao.cs:98-105`, `ConsultaAplicacao.cs:93-100`; web `Pacientes.jsx:26`, `Dentistas.jsx:26`, `Consultas.jsx:28`
+- **Onde:** API `EntidadeBase.cs:6-14`, `PacienteAplicacao.cs:87-94`, `DentistaAplicacao.cs:98-105`, `ConsultaAplicacao.cs:99-106`; web `Pacientes.jsx:26`, `Dentistas.jsx:26`, `Consultas.jsx:28`
 - **Observação:** ver reativação em [BK-19](backlog.md#BK-19). Há também a dúvida sobre exclusão definitiva e LGPD (pergunta 9 das [perguntas em aberto](product.md#Perguntas%20em%20aberto)).
 
 - [ ] Manter
@@ -438,7 +438,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 ⚪ **Hoje:** pela API é possível obter e alterar um registro inativo.
 
-- **Onde:** `BaseRepositorio.cs:43-49`; `ConsultaRepositorio.cs:20-27`; `PacienteAplicacao.cs:77`; `DentistaAplicacao.cs:28`; `ConsultaAplicacao.cs:46`
+- **Onde:** `BaseRepositorio.cs:43-49`; `ConsultaRepositorio.cs:20-27`; `PacienteAplicacao.cs:77`; `DentistaAplicacao.cs:28`; `ConsultaAplicacao.cs:44`
 - **Observação:** sem item de backlog.
 
 - [ ] Manter
@@ -462,7 +462,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🟡 **Hoje:** a API recusa edição com id menor ou igual a zero. Para id que não existe, dentista e consulta devolvem mensagem; paciente gera erro técnico.
 
-- **Onde:** `PacienteAplicacao.cs:77-79,127-130`; `DentistaAplicacao.cs:28,152-155`; `ConsultaAplicacao.cs:46,140-143`
+- **Onde:** `PacienteAplicacao.cs:77-79,127-130`; `DentistaAplicacao.cs:28,152-155`; `ConsultaAplicacao.cs:44,154-157`
 - **Observação:** [BK-13](backlog.md#BK-13).
 
 - [ ] Manter
@@ -522,7 +522,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🟡 **Hoje:** a web chama sempre `http://localhost:5219`, e a API só aceita o navegador vindo de `http://localhost:5173`.
 
-- **Onde:** `client.js:4`; `Program.cs:25-33`
+- **Onde:** `client.js:4`; `Program.cs:26-34`
 - **Observação:** é configuração, não regra de negócio, mas limita onde o sistema roda ([BK-23](backlog.md#BK-23)).
 
 - [ ] Manter

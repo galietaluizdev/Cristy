@@ -9,7 +9,7 @@ tags:
 Página inicial para revisar a documentação e as regras do sistema.
 
 > [!CAUTION]
-> **Urgente:** prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)). A nova regra da [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) está implementada, mas **em validação**. Hoje é 09/12/2026: faltam **23 dias**.
+> **Urgente:** prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)). A nova regra da [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) está implementada, validada (etapa 08) e revisada (9.1), mas segue **em validação** até a entrega (etapa 10). Hoje é 10/12/2026: faltam **22 dias**.
 
 > [!IMPORTANT]
 > O que a documentação descreve é o comportamento **atual**, não requisito. Toda regra está aberta a correção.
@@ -64,7 +64,7 @@ flowchart LR
 | Fase | Itens | Atenção |
 |---|---|---|
 | [A](backlog.md#Fase%20A,%20documentação%20base) | BK-07, BK-31 | ✅ resolvidos; falta sua revisão |
-| [B](backlog.md#Fase%20B,%20defeitos) | 16 defeitos e lacunas | 🟠 inclui BK-02, com prazo ⏰ |
+| [B](backlog.md#Fase%20B,%20defeitos) | 20 defeitos e lacunas | 🟠 inclui BK-02, com prazo ⏰ |
 | [C](backlog.md#Fase%20C,%20segurança) | BK-01, BK-05, BK-06 | 🔴 sem autenticação |
 | [D](backlog.md#Fase%20D,%20IA) | BK-17, BK-18 | 🟡 planejado |
 | [Depois](backlog.md#Depois,%20outros%20aprimoramentos) | 8 itens | 🟡 🟢 |

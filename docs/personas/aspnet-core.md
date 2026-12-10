@@ -39,7 +39,7 @@ Análise ou alteração mínima, conforme o pedido: contrato, validações, resp
 - Migration só com o OK do dono, revisada; migrations existentes não são editadas.
 - Compilar não é validar: `dotnet build Cristy.API` e o comportamento exercitado no Swagger, com resultado registrado.
 
-**Exemplo (data da consulta, RN-11/BK-02):** a validação é aplicada no cadastro **e** na edição. Antes de mudar, ler os dois caminhos em `ConsultaAplicacao` e confirmar a decisão de negócio ([pergunta em aberto](../product.md#Perguntas%20em%20aberto)). Sem decisão registrada, é pergunta ao PO, não ajuste no código.
+**Exemplo (data da consulta, [RN-11](../regras.md#RN-11%20Data%20da%20consulta)):** `ConsultaAplicacao.ValidarData` vale no cadastro **e** na edição, com o relógio recebido por `TimeProvider` (registrado como `Singleton`) e o fuso de Brasília. Na edição, a data gravada é lida antes de ser sobrescrita, para poder ser mantida. Antes de mudar, ler os dois caminhos; caso sem decisão registrada é pergunta ao PO, não ajuste no código.
 
 ## Limites
 

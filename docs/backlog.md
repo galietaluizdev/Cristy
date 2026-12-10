@@ -5,14 +5,14 @@ Itens levantados no código e na visão do produto, organizados pelas fases do [
 **Sumário:** [Como ler](backlog.md#Como%20ler) · [Fase A](backlog.md#Fase%20A,%20documentação%20base) · [Fase B](backlog.md#Fase%20B,%20defeitos) · [Fase C](backlog.md#Fase%20C,%20segurança) · [Fase D](backlog.md#Fase%20D,%20IA) · [Depois](backlog.md#Depois,%20outros%20aprimoramentos)
 
 > [!CAUTION]
-> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 09/12/2026: faltam **23 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação**: ainda não foi exercitada.
+> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 10/12/2026: faltam **22 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação** até a entrega (etapa 10): já foi validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
 
 ## Como ler
 
 **Prioridade:** 🔴 crítica · 🟠 alta · 🟡 média · 🟢 baixa · ⏰ com prazo · ✅ resolvido
 
 > [!WARNING]
-> **Os itens vêm de leitura estática,** sem build nem execução. As exceções, observadas pela tela antes da correção, são o BK-10 e parte do BK-03: o cadastro de consulta aceitou 1018 caracteres na descrição.
+> **Os itens vêm de leitura estática,** sem build nem execução. As exceções, observadas pela tela antes da correção, são o BK-10 e parte do BK-03: o cadastro de consulta aceitou 1018 caracteres na descrição. O BK-32 foi observado no esquema publicado pela API.
 
 **Base** de cada item:
 
@@ -63,6 +63,10 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 | [BK-26](backlog.md#BK-26) | 🟢 | Textos e atributos errados | Aberto |
 | [BK-27](backlog.md#BK-27) | 🟢 | Mensagens e tipos errados na API | Aberto |
 | [BK-28](backlog.md#BK-28) | 🟢 | CSS do login | Aberto |
+| [BK-32](backlog.md#BK-32) | 🟢 | Data sem tipo no `/openapi/v1.json` | Aberto |
+| [BK-33](backlog.md#BK-33) | 🟢 | Recusa da data pela API sem aviso na tela | Aberto |
+| [BK-34](backlog.md#BK-34) | 🟢 | Botões se deslocam com a mensagem da data | Aberto |
+| [BK-35](backlog.md#BK-35) | 🟢 | Avisos de console nas telas de consulta | Aberto |
 
 ### BK-02
 
@@ -70,7 +74,7 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 
 **Defeito original:** a API exigia data do ano vigente no cadastro e na edição, o que a partir de 01/01/2027 impediria registrar consulta de 2026 ou editá-la mantendo a data. A tela de edição usava outra regra, de um ano atrás até hoje.
 
-**Implementado na CT-001:** a API e as telas de cadastro e edição aceitam datas dos últimos 5 anos até hoje, no horário de Brasília. Na edição, a data já gravada pode ser mantida mesmo que seja mais antiga; data futura é sempre recusada. Excluir não confere a data. **Ainda não validado** (etapas 08 e 09).
+**Implementado na CT-001:** a API e as telas de cadastro e edição aceitam datas dos últimos 5 anos até hoje, no horário de Brasília. Na edição, a data já gravada pode ser mantida mesmo que seja mais antiga; data futura é sempre recusada. Excluir não confere a data. **Situação:** validada na etapa 08 (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie; segue em validação até a etapa 10.
 
 - **Evidência:** `Cristy.Aplicacao/ConsultaAplicacao.cs:139-151`; `pages/Consultas/dataConsulta.js`
 - **Regra:** [RN-11](regras.md#RN-11%20Data%20da%20consulta)
@@ -92,6 +96,7 @@ Validação inoperante nos três cadastros: `isFormValid` é `async` e a Promise
 Erros não aparecem para o usuário (salvar, excluir, carregar); lista com falha parece vazia.
 
 - **Evidência:** `pages/Pacientes/PacienteNovo/PacienteNovo.jsx:31-32`; `pages/Pacientes/Pacientes.jsx:28-31,51-54`
+- **Relacionados:** [BK-33](backlog.md#BK-33) e [BK-34](backlog.md#BK-34), para uma demanda só de interface
 
 ### BK-08
 
@@ -115,7 +120,7 @@ Telefone incoerente: API exige 11 no paciente, mas o cadastro na web aceita 15 e
 
 **Defeito original:** a data no detalhe da consulta aparecia um dia antes em fuso negativo (faltava `timeZone: "UTC"`). Reproduzido antes da correção, na [rodada 01](demandas/CT-001-datas-da-consulta/evidencias/navegacao/2026-12-08-rodada-01/relatorio.md).
 
-**Implementado na CT-001:** o detalhe formata a data em UTC, como a lista. **Ainda não validado** (etapas 08 e 09).
+**Implementado na CT-001:** o detalhe formata a data em UTC, como a lista. **Situação:** CA-12 e CA-16 atendidos na etapa 08 e 9.1 sem achado que bloqueie; segue em validação até a etapa 10.
 
 - **Evidência:** `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:70-75`
 
@@ -157,7 +162,7 @@ Edição de dentista confere o CRO com `Trim` e grava sem; um espaço no início
 
 Validações ausentes na API: formato do e-mail, nascimento futuro, texto só com espaços, especialidade acima de 50, tamanho da descrição (a web prevê menos de 1000).
 
-- **Evidência:** `PacienteAplicacao.cs:107-122`; `DentistaAplicacao.cs:122-145`; `ConsultaAplicacao.cs:132`; `ConsultaNovo.jsx:30`
+- **Evidência:** `PacienteAplicacao.cs:107-122`; `DentistaAplicacao.cs:122-145`; `ConsultaAplicacao.cs:134`; `ConsultaNovo.jsx:32`
 
 ### BK-16
 
@@ -189,7 +194,7 @@ Textos errados ("Salvando tarefa", "especiladade", "Nenhum consulta") e atributo
 
 API: "Paciente não encontrado" para dentista e consulta; tipos de retorno declarados diferem do devolvido.
 
-- **Evidência:** `DentistaAplicacao.cs:100`; `ConsultaAplicacao.cs:95`; `Controllers/PacienteController.cs:21,26`; `Controllers/ConsultaController.cs:96-100`
+- **Evidência:** `DentistaAplicacao.cs:100`; `ConsultaAplicacao.cs:101`; `Controllers/PacienteController.cs:21,26`; `Controllers/ConsultaController.cs:96-100`
 
 ### BK-28
 
@@ -198,6 +203,39 @@ API: "Paciente não encontrado" para dentista e consulta; tipos de retorno decla
 CSS do login com bloco do botão dentro de outra classe.
 
 - **Evidência:** `components/Login/_login.module.css:36-59`
+
+### BK-32
+
+🟢 Baixa · defeito · base C · Aberto
+
+O `/openapi/v1.json` não informa `type: string` em `dataConsulta` nos pedidos de cadastro e edição, por causa do conversor criado na CT-001. Um cliente gerado a partir dele pode tipar mal a data; o Swagger continua correto. Aceito pelo dono na CT-001.
+
+- **Evidência:** `Cristy.Aplicacao/Models/Consulta/DataConsultaConversorJson.cs`; [esquema](demandas/CT-001-datas-da-consulta/evidencias/E2/E2c-api-schema.txt); [review, A1](demandas/CT-001-datas-da-consulta/09-review-e-testes.md)
+
+### BK-33
+
+🟢 Baixa · defeito · base H · Aberto (só interface)
+
+Com o relógio do computador errado, a tela pode aceitar uma data que a API recusa, e o aviso fica só no console. É um caso do [BK-04](backlog.md#BK-04). Fica para uma demanda só de interface.
+
+- **Evidência:** `pages/Consultas/dataConsulta.js:6-17`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:77-78`; `pages/Consultas/ConsultaEditar/ConsultaEditar.jsx:55-56`; [review, A3](demandas/CT-001-datas-da-consulta/09-review-e-testes.md)
+
+### BK-34
+
+🟢 Baixa · defeito · base H · Aberto (só interface)
+
+A mensagem da data aparece ou some ao sair do campo e desloca os botões: um clique em Salvar ou Cancelar pode se perder, sem gravar dado errado. Fica para a mesma demanda de interface do [BK-33](backlog.md#BK-33), relacionada ao [BK-04](backlog.md#BK-04).
+
+- **Evidência:** `pages/Consultas/ConsultaEditar/ConsultaEditar.jsx:110-125,144-163`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:108-119`; [review, A2](demandas/CT-001-datas-da-consulta/09-review-e-testes.md)
+
+### BK-35
+
+🟢 Baixa · defeito · base C · Aberto
+
+Avisos de console anteriores à CT-001: as listas de paciente e dentista do cadastro de consulta usam `key={paciente.Id}` e `key={dentista.Id}`, mas o campo é `id`; no detalhe, o botão "Solicitar processamento" recebe `onClick={""}`, que não é uma função.
+
+- **Solução sugerida:** usar `.id` nas duas chaves e retirar o `onClick` até a ação existir ([BK-17](backlog.md#BK-17)).
+- **Evidência:** `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:156,180`; `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:46`
 
 ## Fase C, segurança
 
@@ -216,7 +254,7 @@ CSS do login com bloco do botão dentro de outra classe.
 
 Sem autenticação nem autorização: dados pessoais e clínicos abertos na API e na web; o login é só um botão.
 
-- **Evidência:** `Cristy.API/Program.cs:53`; `Controllers/PacienteController.cs:12-14`; `components/Login/Login.jsx:10-19`; `App.jsx:20-32`
+- **Evidência:** `Cristy.API/Program.cs:54`; `Controllers/PacienteController.cs:12-14`; `components/Login/Login.jsx:10-19`; `App.jsx:20-32`
 
 ### BK-05
 
@@ -232,7 +270,7 @@ API devolve a mensagem interna da exceção (inclusive do banco), sem log nem tr
 
 Dados pessoais e clínicos escritos no console do navegador.
 
-- **Evidência:** `pages/Pacientes/Pacientes.jsx:50`; `pages/Pacientes/PacienteEditar/PacienteEditar.jsx:55`; `pages/Dentistas/DentistaEditar/DentistaEditar.jsx:67`; `services/ConsultaAPI.js:12`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:39` (exemplos; há outros, buscar `console.` em `src`)
+- **Evidência:** `pages/Pacientes/Pacientes.jsx:50`; `pages/Pacientes/PacienteEditar/PacienteEditar.jsx:55`; `pages/Dentistas/DentistaEditar/DentistaEditar.jsx:67`; `services/ConsultaAPI.js:12`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:41` (exemplos; há outros, buscar `console.` em `src`)
 
 ## Fase D, IA
 
@@ -255,7 +293,7 @@ IA: processar a consulta em segundo plano, resumir e classificar o importante, m
 
 Histórico do paciente: no retorno, trazer as informações relevantes das consultas anteriores.
 
-- **Evidência:** [objetivos](product.md#Visão); `ConsultaAplicacao.cs:20` (listagem só filtra por ativo)
+- **Evidência:** [objetivos](product.md#Visão); `ConsultaAplicacao.cs:24` (listagem só filtra por ativo)
 
 ## Depois, outros aprimoramentos
 
@@ -300,7 +338,7 @@ Sem testes automatizados no back e na web.
 
 Descrição clínica em campo de uma linha.
 
-- **Evidência:** `ConsultaNovo.jsx:104-113`; `ConsultaEditar.jsx:116-125`
+- **Evidência:** `ConsultaNovo.jsx:127-136`; `ConsultaEditar.jsx:129-138`
 
 ### BK-23
 
@@ -332,4 +370,4 @@ Sem rota 404, favicon inexistente, imagem de fundo pesada, logos sem uso.
 
 Limpeza: código e dependência sem uso, duplicações, OpenAPI duplicado, `.http` obsoleto.
 
-- **Evidência:** `Cristy.API/Program.cs:13,36`; `Cristy.API/Cristy.API.http:3`; `- Cristy web/package.json` (`lucide-react`)
+- **Evidência:** `Cristy.API/Program.cs:13,37`; `Cristy.API/Cristy.API.http:3`; `- Cristy web/package.json` (`lucide-react`)

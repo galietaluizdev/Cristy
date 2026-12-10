@@ -115,7 +115,7 @@ Sem prefixo `/api` e sem autenticação. `{Recurso}` é `Paciente`, `Dentista` o
 
 Os erros tratados pelos controllers vêm como texto puro com a mensagem da exceção; corpo malformado gera o `ProblemDetails` padrão do ASP.NET.
 
-`dataConsulta` usa o formato `AAAA-MM-DD`. Vale de 5 anos atrás até hoje, em `America/Sao_Paulo` (relógio injetado por `TimeProvider`); em `Atualizar`, a data já gravada pode ser mantida se for mais antiga. Fora disso, a resposta é 400 com "A data da consulta deve estar entre DD/MM/AAAA e hoje.". Nos dois DTOs de entrada, o `DataConsultaConversorJson` leva campo `null`, vazio ou ilegível a essa mesma mensagem; o campo omitido chega a ela pelo valor padrão. Implementado na CT-001 e **ainda não validado**.
+`dataConsulta` usa o formato `AAAA-MM-DD`. Vale de 5 anos atrás até hoje, em `America/Sao_Paulo` (relógio injetado por `TimeProvider`); em `Atualizar`, a data já gravada pode ser mantida se for mais antiga. Fora disso, a resposta é 400 com "A data da consulta deve estar entre DD/MM/AAAA e hoje.". Nos dois DTOs de entrada, o `DataConsultaConversorJson` leva campo `null`, vazio ou ilegível a essa mesma mensagem; o campo omitido chega a ela pelo valor padrão. Implementado na CT-001, validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
 
 | Recurso | Cadastro | Atualização (além de `id`) | Campos devolvidos |
 |---|---|---|---|

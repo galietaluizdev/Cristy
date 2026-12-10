@@ -3,7 +3,7 @@
 > 10/12/2026 · Persona: QA · Branch `demanda/CT-001-datas-da-consulta` · `HEAD` `2a8aabc`
 > O QA não executou nada: leu os registros e o Git e abriu as capturas. A [rodada 02 de telas](evidencias/navegacao/2026-12-10-rodada-02/relatorio.md) foi executada pela sessão principal (Playwright MCP).
 
-**Resultado:** 17 critérios atendidos, 3 parciais (CA-06 a 08), nenhum não verificado e nenhum não atendido. Falta pouco, mas **a demanda ainda não está validada por completo**.
+**Resultado:** 17 critérios atendidos, 3 parciais (CA-06 a 08), nenhum não verificado e nenhum não atendido. Falta pouco, mas **a demanda ainda não está validada por completo**. Os parciais foram aceitos por enquanto pelo dono ([decisões](08-validacao.md#Decisões%20do%20dono)).
 
 ## Recorte
 
@@ -23,13 +23,26 @@
 | Nº | Gravidade | Pendência | Recomendação |
 |---|---|---|---|
 | L2 | Média | CA-06 a 08: na tela, CA-06 e 07 só no cadastro e sem envio; CA-08 só com equivalente na edição. A API não teve o relógio simulado por HTTP | Aceitar a simulação na aplicação; decisão do dono |
-| L3 | Média | A rodada 02 não está commitada | Incluir no commit da 08 |
+| L3 | Média | Resolvida: a rodada 02 entrou no commit `6ecee90` | Nada |
 | L4 | Baixa | O HTTP do E8 rodou em `Production`; a tela gravou em `Development` só casos aceitos | Aceitar: o único código alterado depois foi o registro do relógio |
 | L5 | Baixa | Registro da rodada 02: banco transcrito sem SQL, roteiro não salvo, balão nativo não capturado; as linhas da consulta futura e da consulta 17 não aparecem nas capturas da lista | Aceitar |
-| L7 | Baixa | Defeitos anteriores à demanda: `key={paciente.Id}` e `key={dentista.Id}` ([Novo 156, 180](../../../-%20Cristy%20web/src/pages/Consultas/ConsultaNovo/ConsultaNovo.jsx)) e `onClick={""}` ([Detalhada 46](../../../-%20Cristy%20web/src/pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx)); o `git blame` os data de antes da demanda | Não corrigir aqui; registrar no backlog |
+| L7 | Baixa | Defeitos anteriores à demanda: `key={paciente.Id}` e `key={dentista.Id}` ([Novo 156, 180](../../../-%20Cristy%20web/src/pages/Consultas/ConsultaNovo/ConsultaNovo.jsx)) e `onClick={""}` ([Detalhada 46](../../../-%20Cristy%20web/src/pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx)); o `git blame` os data de antes da demanda | Não corrigir aqui; anotada como [BK-35](../../backlog.md#BK-35) |
 | L8 | Baixa | [Relatório E8](evidencias/E8/E8-api-relatorio.md) desatualizado; roteiro HTTP não salvo e log do banco só com estado inicial e final | Ler junto com os arquivos `E2c-*` |
 | L9 | Baixa | `/openapi/v1.json` perdeu `type: string` em `dataConsulta` nos pedidos ([esquema](evidencias/E2/E2c-api-schema.txt)); nenhum CA cobre | Aceitar, como sugeriu a 7B do E3; decisão do dono |
-| L10 | Baixa | Referências de linha deslocadas e `personas/aspnet-core.md` desatualizada | Tratar na etapa 10 |
+| L10 | Baixa | Resolvida em 10/12/2026: referências de linha e `personas/aspnet-core.md` atualizadas | Nada |
+
+## Decisões do dono
+
+Registradas em 10/12/2026, depois da 9.1.
+
+| Pendência | Decisão |
+|---|---|
+| L2: CA-06 a 08 parciais | Aceitos por enquanto. Os três seguem marcados como parciais |
+| L4: HTTP do E8 em `Production` | Aceito sem repetir: depois do E8 o único código alterado foi o registro do relógio, que não muda a regra, e a API foi exercitada em `Development` depois (E2c e navegação) |
+| L9: `/openapi/v1.json` sem `type` em `dataConsulta` | Aceito; anotado como [BK-32](../../backlog.md#BK-32) |
+| A2 e A3 da [09](09-review-e-testes.md): botões que se deslocam e recusa sem aviso | Outra demanda, só de interface: [BK-34](../../backlog.md#BK-34) e [BK-33](../../backlog.md#BK-33), relacionados ao [BK-04](../../backlog.md#BK-04) |
+| Marcas no checklist do [index.md](../../index.md) | Mantidas |
+| L7: avisos de console anteriores à demanda | Registrar sem corrigir: [BK-35](../../backlog.md#BK-35), prioridade baixa |
 
 ---
 
@@ -96,4 +109,4 @@ API e telas concordam nos casos observados: o que a tela recusa não é enviado,
 
 ## O que falta validar
 
-Os três parciais dependem de datas ou horários que as telas só puderam simular: a simulação mostra a regra, mas não o caminho inteiro até o banco com a API no mesmo "hoje". A aceitação desse limite é do dono.
+Os três parciais dependem de datas ou horários que as telas só puderam simular: a simulação mostra a regra, mas não o caminho inteiro até o banco com a API no mesmo "hoje". A aceitação desse limite é do dono, que o aceitou por enquanto em 10/12/2026.

@@ -117,7 +117,7 @@ Editar e detalhes recebem o id por `location.state`, não pela URL. Não há rot
 
 Afetam a interface, com detalhes em [`backlog.md`](backlog.md):
 
-- **Defeitos:** BK-02 ⏰, BK-03, BK-04, BK-09, BK-10, BK-11, BK-16, BK-24, BK-26 e BK-28. BK-02 e BK-10 estão em validação.
+- **Defeitos:** BK-02 ⏰, BK-03, BK-04, BK-09, BK-10, BK-11, BK-16, BK-24, BK-26, BK-28, BK-33 e BK-34. BK-02 e BK-10 estão em validação.
 - **Segurança:** BK-01 (sem autenticação) e BK-06 (dados no console).
 - **Aprimoramentos:** BK-20, BK-22, BK-25 e BK-29.
 
