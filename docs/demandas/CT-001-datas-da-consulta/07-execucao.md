@@ -473,3 +473,70 @@ Datas antigas e futuras preparadas por `UPDATE`; datas reais equivalentes às do
 | Nº | Pergunta | Recomendação |
 |---|---|---|
 | L1 | Aprovar o commit de E5 com os dois arquivos de código, o `07-execucao.md` e as duas evidências, sem o `backlog.md`? | Sim |
+
+---
+
+## Execução — E6: mesma data nas telas
+
+> 09/12/2026 · Passagem 7A · Persona de apoio: React · Passo do [plano](06-plan.md)
+
+Por instrução do dono, o passo se limita a implementar, rodar lint e build e conferir a aderência ao plano. **Nenhuma tela foi aberta e o comportamento não foi exercitado.**
+
+### O que mudou
+
+| Arquivo (em `- Cristy web/src/pages/Consultas`) | Alteração |
+|---|---|
+| `ConsultaDetalhada/ConsultaDetalhada.jsx` | A data é formatada em `pt-BR` com `timeZone: "UTC"`, como já faz a lista (`Consultas.jsx`) |
+
+São três linhas acrescentadas. Lista, edição, cadastro, serviços e API não mudaram.
+
+| Tela (leitura do código) | Como a data chega à exibição |
+|---|---|
+| Lista | `toLocaleDateString` com `timeZone: "UTC"`, sem alteração |
+| Detalhe | Agora igual à lista; corrige a causa do dia anterior observado em T1 (BK-10) |
+| Edição | Texto `AAAA-MM-DD` direto no campo `date`; o formato visível segue o navegador |
+
+### Critérios
+
+O código trata a exibição de CA-12 e CA-16. **Nenhum é dado como atendido.**
+
+### Comandos e resultados
+
+| Comando (em `- Cristy web`) | Resultado | Comparação com E1 | Evidência |
+|---|---|---|---|
+| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; as linhas deslocadas em `ConsultaEditar.jsx` e `ConsultaNovo.jsx` vêm de E4 e E5; em `ConsultaDetalhada.jsx`, nada mudou | [lint](evidencias/E6-web-lint.txt) |
+| `npm run build` | Êxito, saída 0, **433 módulos** | Um a mais que E1 (`dataConsulta.js`, de E4); igual a E5 | [build](evidencias/E6-web-build.txt) |
+
+### Desvios
+
+Nenhum em relação à alteração prevista. Não houve teste antes do código. A conferência de tela do plano fica para as etapas 08 e 09.
+
+### Pendente para as etapas 08 e 09 (tela, API em `Cristy_CT001`, navegador em `pt-BR` e fuso de Brasília)
+
+- CA-16: consulta de 01/12/2026 (massa de E1) mostra 01/12/2026 na lista, no detalhe e na edição; comparar com T1 de E1, em que o detalhe mostrava 30/11/2026.
+- CA-12: consulta com 15/01/2027, preparada por `UPDATE`, aparece na lista e no detalhe com a data inalterada.
+
+**Situação:** E6 segue para a revisão 7B.
+
+---
+
+## Revisão — E6: mesma data nas telas
+
+> 09/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do código de exibição, do [plano](06-plan.md), dos [critérios](03-criterios-de-aceite.md) e dos registros de lint e build
+
+| Arquivo | Propósito da mudança |
+|---|---|
+| `ConsultaDetalhada/ConsultaDetalhada.jsx` | Formatar a data da consulta em UTC |
+| `07-execucao.md` e `evidencias/E6-web-*.txt` | Registro da 7A |
+
+**Intenção e mudança.** O plano previa para E6 uma única alteração, `timeZone: "UTC"` no detalhe, e o diff contém somente isso, em três linhas. A formatação fica igual à de `Consultas.jsx`, com o mesmo local `pt-BR` e a mesma opção. Como a API devolve a data como `AAAA-MM-DD` ([registro de E1](evidencias/E1-api-http.txt)), `new Date` a interpreta como meia-noite UTC, e formatar em UTC preserva o dia. A mudança trata a causa observada em T1 de E1 (detalhe em 30/11 e lista em 01/12), descrita no BK-10, sem filtrar datas futuras nem mexer em outras telas, serviços ou API.
+
+**Evidência.** O [lint](evidencias/E6-web-lint.txt) termina com saída 0 e 9 avisos, com os mesmos arquivos e mensagens de [E1](evidencias/E1-web-lint.txt); os dois de `ConsultaDetalhada.jsx` seguem nas linhas 13 e 33. O [build](evidencias/E6-web-build.txt) conclui com 433 módulos e saída 0. Esses registros mostram que nada novo apareceu na verificação estática, não que a tela exibe o dia certo. **CA-12 e CA-16 continuam não validados.** Na edição, a leitura indica que o texto vai direto ao campo `date`, sem conversão de fuso; também falta observar.
+
+**Riscos e validações pendentes.** A lista da 7A cobre os dois critérios. A validação precisa ocorrer em fuso negativo, como o de Brasília: em UTC ou em fuso positivo, o código antigo também mostraria o dia correto, e o teste não detectaria uma regressão. No CA-16, o formato visível do campo de edição depende do idioma do navegador, o que reforça usá-lo em `pt-BR`. A situação do BK-10 permanece "Aberto" até E7, conforme a decisão L2 do plano.
+
+**Recomendação: avançar.** O passo adere ao plano e, na leitura do código, aos critérios CA-12 e CA-16, sem desvio nem achado que exija correção. A recomendação não equivale a validação, que fica para as etapas 08 e 09. O `docs/backlog.md` aparece como modificado, mas o diff não mostra alteração de conteúdo, apenas o aviso de fim de linha; não pertence a este passo. A decisão é do dono.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Aprovar o commit de E6 com `ConsultaDetalhada.jsx`, `07-execucao.md` e as duas evidências, sem o `backlog.md`? | Sim |
