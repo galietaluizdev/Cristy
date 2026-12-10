@@ -5,14 +5,14 @@ Itens levantados no código e na visão do produto, organizados pelas fases do [
 **Sumário:** [Como ler](backlog.md#Como%20ler) · [Fase A](backlog.md#Fase%20A,%20documentação%20base) · [Fase B](backlog.md#Fase%20B,%20defeitos) · [Fase C](backlog.md#Fase%20C,%20segurança) · [Fase D](backlog.md#Fase%20D,%20IA) · [Depois](backlog.md#Depois,%20outros%20aprimoramentos)
 
 > [!CAUTION]
-> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 08/12/2026: faltam **24 dias**. Depende da resposta sobre a [regra de data](product.md#Perguntas%20em%20aberto).
+> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 09/12/2026: faltam **23 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação**: ainda não foi exercitada.
 
 ## Como ler
 
 **Prioridade:** 🔴 crítica · 🟠 alta · 🟡 média · 🟢 baixa · ⏰ com prazo · ✅ resolvido
 
 > [!WARNING]
-> **Nenhum defeito foi reproduzido:** tudo vem de leitura estática, sem build nem execução.
+> **Os itens vêm de leitura estática,** sem build nem execução. As exceções, observadas pela tela antes da correção, são o BK-10 e parte do BK-03: o cadastro de consulta aceitou 1018 caracteres na descrição.
 
 **Base** de cada item:
 
@@ -47,12 +47,12 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 
 | ID | Prior. | Resumo | Situação |
 |---|---|---|---|
-| [BK-02](backlog.md#BK-02) | 🟠 ⏰ | Data da consulta presa ao ano vigente | A decidir |
+| [BK-02](backlog.md#BK-02) | 🟠 ⏰ | Data da consulta presa ao ano vigente | Em validação |
 | [BK-03](backlog.md#BK-03) | 🟠 | Validação inoperante nos cadastros | Aberto |
 | [BK-04](backlog.md#BK-04) | 🟠 | Erros invisíveis ao usuário | Aberto |
 | [BK-08](backlog.md#BK-08) | 🟠 | Banco sem limites em dados pessoais | Aberto |
 | [BK-09](backlog.md#BK-09) | 🟠 | Telefone incoerente | A decidir |
-| [BK-10](backlog.md#BK-10) | 🟠 | Data um dia antes no detalhe | Aberto |
+| [BK-10](backlog.md#BK-10) | 🟠 | Data um dia antes no detalhe | Em validação |
 | [BK-11](backlog.md#BK-11) | 🟠 | Exclusão não identifica a consulta | Aberto |
 | [BK-12](backlog.md#BK-12) | 🟡 | `Ativo` omitido vale `false` | Aberto |
 | [BK-13](backlog.md#BK-13) | 🟡 | Erro de referência nula | Aberto |
@@ -66,12 +66,15 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 
 ### BK-02
 
-🟠 **Alta, com prazo** ⏰ · defeito · base C · A decidir (regra de data)
+🟠 **Alta, com prazo** ⏰ · defeito · base C · Em validação
 
-A API exige data do ano vigente no cadastro e na edição: a partir de 01/01/2027, consulta de 2026 não pode ser registrada nem editada mantendo a data, mesmo que só a descrição mude. A web edita de um ano atrás até hoje, então também recusa consulta futura já cadastrada. O mesmo efeito deve aparecer antes do prazo com data de 2025: a tela de edição aceita e a API recusa. `ValidacaoGeral` serve ao cadastro e à edição; excluir não passa por ela.
+**Defeito original:** a API exigia data do ano vigente no cadastro e na edição, o que a partir de 01/01/2027 impediria registrar consulta de 2026 ou editá-la mantendo a data. A tela de edição usava outra regra, de um ano atrás até hoje.
 
-- **Evidência:** `Cristy.Aplicacao/ConsultaAplicacao.cs:114-123,139`; `pages/Consultas/ConsultaEditar/ConsultaEditar.jsx:22-37` (regra) e `:109-112` (texto de ajuda)
+**Implementado na CT-001:** a API e as telas de cadastro e edição aceitam datas dos últimos 5 anos até hoje, no horário de Brasília. Na edição, a data já gravada pode ser mantida mesmo que seja mais antiga; data futura é sempre recusada. Excluir não confere a data. **Ainda não validado** (etapas 08 e 09).
+
+- **Evidência:** `Cristy.Aplicacao/ConsultaAplicacao.cs:139-151`; `pages/Consultas/dataConsulta.js`
 - **Regra:** [RN-11](regras.md#RN-11%20Data%20da%20consulta)
+- **Demanda:** [critérios](demandas/CT-001-datas-da-consulta/03-criterios-de-aceite.md) e [execução](demandas/CT-001-datas-da-consulta/07-execucao.md)
 
 ### BK-03
 
@@ -79,7 +82,8 @@ A API exige data do ano vigente no cadastro e na edição: a partir de 01/01/202
 
 Validação inoperante nos três cadastros: `isFormValid` é `async` e a Promise é sempre verdadeira (CRO inválido passa; Salvar não bloqueia durante o envio).
 
-- **Evidência:** `pages/Pacientes/PacienteNovo/PacienteNovo.jsx:19,27,138`; `pages/Dentistas/DentistaNovo/DentistaNovo.jsx:21,34,207`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:25,60,181`
+- **Evidência:** `pages/Pacientes/PacienteNovo/PacienteNovo.jsx:19,27,138`; `pages/Dentistas/DentistaNovo/DentistaNovo.jsx:21,34,207`; `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:27,73,206`
+- **Cuidado ao corrigir (CT-001):** o botão "Salvar" do cadastro de consulta não pode passar a depender da data, para a mensagem dela continuar aparecendo ao tentar salvar.
 
 ### BK-04
 
@@ -107,11 +111,13 @@ Telefone incoerente: API exige 11 no paciente, mas o cadastro na web aceita 15 e
 
 ### BK-10
 
-🟠 Alta · defeito · base H · Aberto
+🟠 Alta · defeito · base H · Em validação
 
-Data no detalhe da consulta aparece um dia antes em fuso negativo (falta `timeZone: "UTC"`).
+**Defeito original:** a data no detalhe da consulta aparecia um dia antes em fuso negativo (faltava `timeZone: "UTC"`). Reproduzido antes da correção, na [rodada 01](demandas/CT-001-datas-da-consulta/evidencias/navegacao/2026-12-08-rodada-01/relatorio.md).
 
-- **Evidência:** `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:70-72`
+**Implementado na CT-001:** o detalhe formata a data em UTC, como a lista. **Ainda não validado** (etapas 08 e 09).
+
+- **Evidência:** `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:70-75`
 
 ### BK-11
 
@@ -173,9 +179,9 @@ Responsividade: grid do detalhe inválido no celular e formulários sem media qu
 
 🟢 Baixa · defeito · base C · Aberto
 
-Textos errados ("Salvando tarefa", "especiladade", "Nenhum consulta", ajuda da data da consulta) e atributos `name` trocados.
+Textos errados ("Salvando tarefa", "especiladade", "Nenhum consulta") e atributos `name` trocados. O texto de ajuda da data da consulta foi trocado na CT-001 (em validação).
 
-- **Evidência:** `ConsultaNovo.jsx:98,147,183`; `DentistaNovo.jsx:130,189`; `Consultas.jsx:144`; `PacienteNovo.jsx:97`
+- **Evidência:** `ConsultaNovo.jsx:170,208`; `DentistaNovo.jsx:130,189`; `Consultas.jsx:144`; `PacienteNovo.jsx:97`
 
 ### BK-27
 

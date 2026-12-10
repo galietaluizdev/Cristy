@@ -3,7 +3,7 @@
 Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir o que fica. Voltar ao [início da revisão](index.md).
 
 > [!IMPORTANT]
-> Nada aqui é requisito. O sistema foi montado sem regras fechadas e **toda regra está aberta a correção**. "Hoje" significa apenas o que o código aplica, lido em 08/12/2026, sem build nem execução.
+> Nada aqui é requisito. O sistema foi montado sem regras fechadas e **toda regra está aberta a correção**. "Hoje" significa apenas o que o código aplica, lido em 08/12/2026, sem build nem execução. RN-11, RN-27 e RN-30 foram relidas em 09/12/2026, após a implementação da [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md), **ainda não validada**.
 
 > [!TIP]
 > Em cada regra, marque **Manter**, **Mudar** ou **Remover** e escreva em **Anotação**. Marcar uma decisão não altera o código: ela vira insumo para uma demanda.
@@ -25,7 +25,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ## Painel
 
 > [!CAUTION]
-> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** Em **01/01/2027** a API passa a recusar o registro e a edição de consultas de 2026 ([BK-02](backlog.md#BK-02)). Hoje é 08/12/2026: faltam **24 dias**.
+> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** O prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)) já tem correção implementada, **em validação**. Hoje é 09/12/2026: faltam **23 dias**.
 
 | ID | Regra | Atenção |
 |---|---|---|
@@ -245,25 +245,32 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ### RN-11 Data da consulta
 
 > [!CAUTION]
-> **Prazo: 01/01/2027, daqui a 24 dias.** A partir dessa data, consulta de 2026 não pode ser registrada nem salva na edição, mesmo que só a descrição mude ([BK-02](backlog.md#BK-02)).
+> **Prazo: 01/01/2027, daqui a 23 dias.** A correção do [BK-02](backlog.md#BK-02) está implementada, mas **em validação** (etapas 08 e 09 da CT-001).
 
-🟠 ⏰ **Hoje:** a API exige data do ano atual ou posterior, no cadastro **e** na edição. A tela de edição usa outra regra: de um ano atrás até hoje.
+🟠 ⏰ **Hoje:** a data da consulta vai de 5 anos atrás até hoje, no horário de Brasília, no cadastro **e** na edição. Na edição, a data já gravada pode ser mantida mesmo que seja anterior ao limite. Data futura é sempre recusada.
 
 | Camada | O que aplica | Onde |
 |---|---|---|
-| API, cadastro e edição | ano atual ou posterior; futuro aceito | `ConsultaAplicacao.cs:67,114,120-123,139` |
-| API, excluir | não confere a data | `ConsultaAplicacao.cs:93-100` |
-| Web, cadastro | qualquer data, só obrigatória | `ConsultaNovo.jsx:27,87-96` |
-| Web, edição | de um ano atrás até hoje | `ConsultaEditar.jsx:22-37,109-112` |
+| API, cadastro e edição | intervalo acima; mensagem "A data da consulta deve estar entre DD/MM/AAAA e hoje." | `ConsultaAplicacao.cs:52,73,139-151` |
+| API, data ausente, `null`, vazia ou incompleta | recusada com a mesma mensagem | `DataConsultaConversorJson.cs`; `ConsultaCadastrarDTO.cs`; `ConsultaAtualizarDTO.cs` |
+| API, excluir | não confere a data | `ConsultaAplicacao.cs:99-106` |
+| Web, cadastro | mesmo intervalo, conferido ao sair do campo e ao salvar | `dataConsulta.js`; `ConsultaNovo.jsx:57-67,100-122` |
+| Web, edição | idem, com a data original mantida; data futura gravada é avisada ao abrir | `dataConsulta.js`; `ConsultaEditar.jsx:30-34,69-74,98-125` |
+
+**Mensagens nas telas**
+
+| Situação | Texto |
+|---|---|
+| Ajuda, abaixo do campo | "Informe uma data entre DD/MM/AAAA e hoje." |
+| Vazia ou incompleta | "Informe a data da consulta." |
+| Futura | "A data da consulta não pode ser futura." |
+| Anterior ao limite | "A data da consulta não pode ser anterior a DD/MM/AAAA." |
 
 **Observações**
 
-- Já hoje, uma data do fim de 2025 deve passar na tela de edição e ser recusada pela API.
-- Uma consulta futura já cadastrada não pode ser salva pela tela de edição.
-- O texto de ajuda do cadastro fala em "data de nascimento do dentista" (`ConsultaNovo.jsx:98`, [BK-26](backlog.md#BK-26)).
-
-> [!IMPORTANT]
-> Para decidir: pode registrar ou corrigir consulta de anos anteriores? Até quando? Data futura é agendamento ou erro? (pergunta 3 das [perguntas em aberto](product.md#Perguntas%20em%20aberto))
+- Em 29/02, o limite é 28/02 de cinco anos antes.
+- Na edição, "Salvar" depende da descrição, não da data: a data inválida mostra a mensagem e nada é enviado.
+- A [CT-001](demandas/CT-001-datas-da-consulta/03-criterios-de-aceite.md) decidiu: consulta de anos anteriores pode ser registrada ou corrigida dentro do limite; data futura é erro. Agendamento ficou fora.
 
 - [ ] Manter
 - [ ] Mudar
@@ -465,9 +472,9 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 ### RN-27 Validação dos cadastros novos
 
-🟠 **Hoje:** nos três cadastros, a checagem própria da tela **não barra nada**. Valem só os atributos do HTML (`required`, `maxLength`) e a API.
+🟠 **Hoje:** nos três cadastros, a checagem `isFormValid` da tela **não barra nada**. Valem os atributos do HTML (`required`, `maxLength`) e a API. A exceção é a data da consulta, que tem checagem própria ([RN-11](regras.md#RN-11%20Data%20da%20consulta)).
 
-- **Onde:** `PacienteNovo.jsx:19,27,138`; `DentistaNovo.jsx:21,34,207`; `ConsultaNovo.jsx:25,60,181`
+- **Onde:** `PacienteNovo.jsx:19,27,138`; `DentistaNovo.jsx:21,34,207`; `ConsultaNovo.jsx:27,73,206`
 - **Observação:** `isFormValid` é `async`, e o resultado é sempre considerado verdadeiro. As telas de edição não têm esse problema ([BK-03](backlog.md#BK-03)).
 
 - [ ] Manter
@@ -503,8 +510,8 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 
 🟠 **Hoje:** datas em `pt-BR`; telefone de 11 dígitos como `(XX) XXXXX-XXXX`; nome e e-mail cortados em 30 caracteres nas listas.
 
-- **Onde:** `Pacientes.jsx:68-69,99-116`; `Dentistas.jsx:70-71,101-118`; `Consultas.jsx:98-113`; `ConsultaDetalhada.jsx:70-72`
-- **Observação:** o detalhe não usa `timeZone: "UTC"` e deve mostrar um dia antes ([BK-10](backlog.md#BK-10), hipótese não reproduzida).
+- **Onde:** `Pacientes.jsx:68-69,99-116`; `Dentistas.jsx:70-71,101-118`; `Consultas.jsx:98-113`; `ConsultaDetalhada.jsx:70-75`
+- **Observação:** a data da consulta é formatada com `timeZone: "UTC"` na lista e no detalhe. O detalhe mostrava um dia antes; a correção está em validação ([BK-10](backlog.md#BK-10)).
 
 - [ ] Manter
 - [ ] Mudar

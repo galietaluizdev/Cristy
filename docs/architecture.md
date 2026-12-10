@@ -115,6 +115,8 @@ Sem prefixo `/api` e sem autenticação. `{Recurso}` é `Paciente`, `Dentista` o
 
 Os erros tratados pelos controllers vêm como texto puro com a mensagem da exceção; corpo malformado gera o `ProblemDetails` padrão do ASP.NET.
 
+`dataConsulta` usa o formato `AAAA-MM-DD`. Vale de 5 anos atrás até hoje, em `America/Sao_Paulo` (relógio injetado por `TimeProvider`); em `Atualizar`, a data já gravada pode ser mantida se for mais antiga. Fora disso, a resposta é 400 com "A data da consulta deve estar entre DD/MM/AAAA e hoje.". Nos dois DTOs de entrada, o `DataConsultaConversorJson` leva campo `null`, vazio ou ilegível a essa mesma mensagem; o campo omitido chega a ela pelo valor padrão. Implementado na CT-001 e **ainda não validado**.
+
 | Recurso | Cadastro | Atualização (além de `id`) | Campos devolvidos |
 |---|---|---|---|
 | Paciente | nome, email, telefone, dataDeNascimento | os mesmos | id, os do cadastro, ativo |
@@ -141,10 +143,11 @@ sequenceDiagram
   W->>P: GET Paciente/Listar e Dentista/Listar (Ativo=true)
   P-->>W: pacientes e dentistas ativos
   D->>W: data, descrição, paciente, dentista
+  W->>W: confere a data (se inválida, mostra a mensagem e não envia)
   W->>A: POST Consulta/Cadastrar
   A->>S: CadastrarAsync(dto)
   S->>R: ExisteAsync (dentista e paciente ativos)
-  S->>S: ValidacaoGeral (ano, descrição)
+  S->>S: ValidacaoGeral (data, descrição)
   alt válido
     S->>R: CadastrarAsync(consulta)
     R->>B: INSERT com status Pendente
@@ -174,13 +177,20 @@ sequenceDiagram
   D->>W: na lista, abrir a edição
   W->>A: GET Consulta/Obter/id
   A-->>W: data e descrição atuais
+  W->>W: guarda a data original e avisa se ela for futura
   D->>W: editar data e descrição
-  W->>W: data entre um ano atrás e hoje
+  W->>W: confere a data (se inválida, mostra a mensagem e não envia)
   W->>A: PUT Consulta/Atualizar
   A->>S: AtualizarAsync
-  S->>S: ValidarAtualizar (exige ano vigente, BK-02)
-  S->>R: ObterAsync e AtualizarAsync
-  A-->>W: 200
+  S->>S: ValidarId
+  S->>R: ObterAsync (data gravada)
+  S->>S: ValidacaoGeral (data nova contra a gravada, descrição)
+  alt válido
+    S->>R: AtualizarAsync
+    A-->>W: 200
+  else inválido
+    A-->>W: 400 com a mensagem (só console, BK-04)
+  end
 ```
 
 ### Cadastrar, editar e excluir pessoas

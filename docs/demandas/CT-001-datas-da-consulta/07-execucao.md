@@ -540,3 +540,87 @@ Nenhum em relação à alteração prevista. Não houve teste antes do código. 
 | Nº | Pergunta | Recomendação |
 |---|---|---|
 | L1 | Aprovar o commit de E6 com `ConsultaDetalhada.jsx`, `07-execucao.md` e as duas evidências, sem o `backlog.md`? | Sim |
+
+---
+
+## Execução — E7: documentos
+
+> 09/12/2026 · Passagem 7A · Passo do [plano](06-plan.md), só documentação
+
+Os documentos passaram a descrever o que o código faz hoje, conferido por leitura antes da escrita. **O comportamento descrito não foi validado** (etapas 08 e 09), e os textos dizem isso.
+
+### O que mudou
+
+| Arquivo | Alteração |
+|---|---|
+| `docs/regras.md` | RN-11 reescrita (regra, camadas, mensagens nas telas); RN-27 e RN-30 ajustadas; aviso de prazo e data de releitura |
+| `docs/backlog.md` | BK-02 e BK-10 em "Em validação"; BK-26 sem o texto de ajuda; anotação no BK-03 (autorizada pelo dono); aviso de prazo e ressalva sobre o BK-10 reproduzido |
+| `docs/product.md` | Aviso de prazo, linha da data, nota sobre a checagem das telas e pergunta 3 marcada como respondida |
+| `docs/architecture.md` | Formato e intervalo de `dataConsulta` no contrato; fluxos de cadastro e edição |
+| `docs/ui.md` | Campo de data, data no detalhe, retorno de erro e pendências |
+| `docs/index.md` | Aviso de prazo; no checklist, decisão e pedido marcados e novo item de validação |
+| `README.md` | Aviso de prazo |
+
+Nas linhas de evidência dos trechos editados, os números de linha foram atualizados para o código atual.
+
+### Critérios
+
+E7 não atende nenhum CA; trata o item de documentação do critério de pronto.
+
+### Comandos e resultados
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| Busca pela regra antiga nos sete documentos | 3 ocorrências, todas legítimas: a situação do BK-02, o "defeito original" no BK-02 (passado) e a data de leitura em `regras.md`. Nenhuma descreve a regra antiga como vigente | [busca](evidencias/E7-busca.txt) |
+| Conferência dos links locais (arquivo e título da seção) | **236 conferidos, 0 quebrados**; links externos não conferidos | [links](evidencias/E7-links.txt) |
+
+Não há código neste passo, por isso não houve build nem lint. A conferência usou um script temporário fora do repositório.
+
+### Desvios
+
+- Além do plano, com autorização do dono, a anotação no BK-03.
+- `docs/index.md`: o checklist do dono foi marcado em dois itens (regra decidida e correção pedida).
+- A busca encontra só os termos listados no arquivo de evidência; não substitui a leitura dos documentos pelo dono.
+
+### Pendências
+
+- Referências de arquivo e linha em trechos sem relação com a regra (RN-12 a RN-14, RN-17, RN-20, RN-24 e RN-26; BK-06, BK-15, BK-18, BK-22 e BK-27) podem estar deslocadas pelo código da demanda. Não foram alteradas.
+- `docs/personas/aspnet-core.md` usa a data da consulta como exemplo de pergunta em aberto. Está fora da lista do plano e não foi alterado.
+- BK-02 e BK-10 só são concluídos na etapa 10 (decisão L2 do plano).
+
+**Situação:** E7 segue para a revisão 7B.
+
+**Ajuste pós-revisão (09/12/2026, achado A1):** o aviso de `backlog.md` passou a citar também a parte do BK-03 observada na T2 do E1.
+
+---
+
+## Revisão — E7: documentos
+
+> 09/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do código citado, do [plano](06-plan.md) e dos registros da 7A
+
+| Arquivos | Propósito |
+|---|---|
+| `docs/regras.md`, `docs/backlog.md`, `docs/product.md` | Regra de data nova, situação de BK-02 e BK-10, prazo; anotação no BK-03 |
+| `docs/architecture.md`, `docs/ui.md` | Contrato, fluxos de cadastro e edição, telas |
+| `docs/index.md`, `README.md` | Aviso de prazo e checklist |
+| `07-execucao.md`, `evidencias/E7-*.txt` | Registro da 7A |
+
+**Intenção e mudança.** Os sete documentos do plano foram atualizados e o diff se mantém no assunto da demanda. A anotação no BK-03 está autorizada, e o fluxo de cadastro em `architecture.md` acompanha o de edição. Conferem com o código o intervalo, a mensagem da API, o conversor, o `TimeProvider`, os textos das telas, a condição de "Salvar", a formatação em UTC e as linhas citadas na RN-11, RN-27, RN-30, BK-02, BK-03, BK-10 e BK-26. BK-02 e BK-10 estão "Em validação", e nenhum trecho declara a mudança validada.
+
+**Evidência.** A [busca](evidencias/E7-busca.txt) lista três ocorrências legítimas. O [registro de links](evidencias/E7-links.txt) informa 236 conferidos e nenhum quebrado, mas traz só o resumo, sem o script; não foi refeito. Não houve build, lint nem execução.
+
+**Desvios e pendências.**
+
+- **A1:** o aviso em `backlog.md` diz que a única exceção à leitura estática é o BK-10. A T2 de E1 também observou o cadastro aceitar 1018 caracteres pela tela, o que confirma em execução parte do BK-03 (limite de descrição inoperante).
+- A lista de referências deslocadas da 7A omite a RN-16 (`ConsultaDetalhada.jsx:100-111`). As demais, como RN-12 e RN-14, de fato não apontam mais para as linhas certas.
+- `index.md`: os dois itens marcados correspondem a fatos (critérios aprovados e correção pedida), mas o checklist é de revisão do dono.
+- `personas/aspnet-core.md` ainda aponta a regra de data como pergunta em aberto, agora respondida.
+
+**Recomendação: corrigir.** O ajuste é pequeno: reescrever a frase de A1, citando a observação do BK-03. Feito isso, o passo pode avançar sem nova revisão ampla. As referências deslocadas e a persona podem ficar para a etapa 10. A recomendação não equivale a validação, que cabe às etapas 08 e 09; a decisão é do dono.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Corrigir A1 antes do commit? | Sim, só essa frase |
+| L2 | Manter as duas marcas em `index.md`? | Sim, se o dono confirmar |
+| L3 | Referências deslocadas e `aspnet-core.md`? | Tratar na etapa 10 |
+| L4 | Após A1, aprovar o commit de E7 com os sete documentos, o `07-execucao.md` e as duas evidências? | Sim |

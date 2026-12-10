@@ -39,7 +39,7 @@ Ordem definida pelo dono. Os itens de cada fase estão no [backlog](backlog.md).
 | Depois | Outros aprimoramentos | Itens que não entram nas fases acima |
 
 > [!CAUTION]
-> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 08/12/2026 e faltam 24 dias, então ele precisa ser tratado antes dessa data, mesmo que a fase A ainda esteja aberta.
+> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 09/12/2026 e faltam 23 dias. A correção está implementada e **em validação**; precisa ser concluída antes dessa data, mesmo que a fase A ainda esteja aberta.
 
 ## Glossário
 
@@ -69,7 +69,7 @@ Comportamento geral:
 - Inativar paciente ou dentista não altera as consultas dele, que continuam na lista.
 - A entrada é só o botão "Entrar", sem usuário nem senha. "Sair" volta a essa tela.
 
-Nas tabelas, "Web" é o que a tela de fato barra ou pretende barrar. Nos três cadastros novos, a validação própria da tela **não funciona** (BK-03): valem só os atributos do HTML (`required`, `maxLength`) e a API.
+Nas tabelas, "Web" é o que a tela de fato barra ou pretende barrar. Nos três cadastros novos, a checagem `isFormValid` da tela **não funciona** (BK-03): valem os atributos do HTML (`required`, `maxLength`) e a API. A data da consulta é a exceção, com checagem própria.
 
 ### Paciente
 
@@ -99,13 +99,13 @@ Registrar, listar ativas (paciente, dentista, data, status), detalhar, editar e 
 | Campo | API | Banco | Web |
 |---|---|---|---|
 | Paciente e dentista | existentes e ativos no cadastro; não mudam na edição | chaves estrangeiras | lista só ativos |
-| Data | ano vigente ou posterior, no cadastro **e na edição** | obrigatória | cadastro: qualquer data; edição: de um ano atrás até hoje |
+| Data | de 5 anos atrás até hoje (Brasília); na edição, a data gravada mais antiga pode ser mantida | obrigatória | mesma regra, com mensagem abaixo do campo |
 | Descrição | obrigatória, sem limite | obrigatória, sem limite | menos de 1000 no cadastro (inoperante) |
 | Status | começa `Pendente` e não muda | texto | só exibição |
 | Histórico e informações relevantes | nunca preenchidos | 5000 no mapeamento; coluna `nvarchar(max)` | detalhe mostra "Ainda não processado" |
 
 > [!WARNING]
-> A combinação das regras de data gera o [BK-02](backlog.md#BK-02): a partir de 01/01/2027 a API recusa registrar ou salvar consulta com data de 2026. Ver [RN-11](regras.md#RN-11%20Data%20da%20consulta).
+> A regra de data acima corrige o [BK-02](backlog.md#BK-02) e está **em validação**: ainda não foi exercitada. Data futura é sempre recusada. Ver [RN-11](regras.md#RN-11%20Data%20da%20consulta).
 
 ## Jornadas do usuário
 
@@ -148,7 +148,7 @@ Agrupadas pela fase que cada uma bloqueia.
 
 **Fase B (defeitos)**
 
-3. **Urgente (BK-02):** pode registrar ou corrigir consulta de anos anteriores? Até quando? Data futura é agendamento ou erro?
+3. ~~**Urgente (BK-02):** pode registrar ou corrigir consulta de anos anteriores? Até quando? Data futura é agendamento ou erro?~~ Respondida na [CT-001](demandas/CT-001-datas-da-consulta/03-criterios-de-aceite.md): sim, até 5 anos atrás (na edição, a data já gravada pode ser mantida); data futura é erro.
 4. Telefone (BK-09): qual o formato válido? Aceita fixo? Vale o mesmo para dentista?
 5. Quais regras os campos devem ter: formato de e-mail, nascimento futuro, tamanho de nome, e-mail, especialidade e descrição (BK-08, BK-15)?
 6. Inativar paciente ou dentista deve afetar as consultas dele?

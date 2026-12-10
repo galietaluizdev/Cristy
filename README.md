@@ -19,7 +19,7 @@ Ainda não existe:
 - Testes automatizados e CI.
 
 > [!WARNING]
-> **Prazo:** a partir de 01/01/2027, a API recusa registrar ou salvar consulta com data de 2026, mesmo que só a descrição mude (item [BK-02](docs/backlog.md#BK-02) do [backlog](docs/backlog.md), onde estão os demais defeitos conhecidos).
+> **Prazo: 01/01/2027.** A data da consulta passou a valer de 5 anos atrás até hoje, o que corrige a recusa de consultas de 2026 a partir dessa data. A correção está **em validação** (item [BK-02](docs/backlog.md#BK-02) do [backlog](docs/backlog.md), onde estão os demais defeitos conhecidos).
 
 ## Stack e arquitetura
 

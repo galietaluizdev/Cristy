@@ -9,7 +9,7 @@ tags:
 Página inicial para revisar a documentação e as regras do sistema.
 
 > [!CAUTION]
-> **Urgente:** em **01/01/2027** a API passa a recusar o registro e a edição de consultas de 2026. Hoje é 08/12/2026: faltam **24 dias**. Decida a [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) ([BK-02](backlog.md#BK-02)).
+> **Urgente:** prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)). A nova regra da [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) está implementada, mas **em validação**. Hoje é 09/12/2026: faltam **23 dias**.
 
 > [!IMPORTANT]
 > O que a documentação descreve é o comportamento **atual**, não requisito. Toda regra está aberta a correção.
@@ -73,8 +73,9 @@ flowchart LR
 
 **Prazo**
 
-- [ ] Decidir a regra de data da consulta ([RN-11](regras.md#RN-11%20Data%20da%20consulta))
-- [ ] Pedir a correção do BK-02 antes de 01/01/2027
+- [x] Decidir a regra de data da consulta ([RN-11](regras.md#RN-11%20Data%20da%20consulta))
+- [x] Pedir a correção do BK-02 antes de 01/01/2027
+- [ ] Validar e entregar a correção ([CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md))
 
 **Regras**
 
