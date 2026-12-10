@@ -34,7 +34,8 @@ export function obterAjudaData() {
 }
 
 // Devolve a mensagem de erro da data, ou texto vazio se ela for válida.
-export function obterErroData(data) {
+// Na edição, a data original mantida dispensa só o limite inferior.
+export function obterErroData(data, dataOriginal) {
   if (!data) return "Informe a data da consulta.";
 
   const hoje = obterHoje();
@@ -43,7 +44,7 @@ export function obterErroData(data) {
   if (paraNumero(data) > paraNumero(hoje))
     return "A data da consulta não pode ser futura.";
 
-  if (paraNumero(data) < paraNumero(limite))
+  if (data !== dataOriginal && paraNumero(data) < paraNumero(limite))
     return `A data da consulta não pode ser anterior a ${formatar(limite)}.`;
 
   return "";
