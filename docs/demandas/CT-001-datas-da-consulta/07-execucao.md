@@ -26,16 +26,16 @@ A conexão com o banco de teste foi definida em `ConnectionStrings__Default`, ap
 
 | Comando ou ação | Resultado | Evidência |
 |---|---|---|
-| `dotnet build "- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos** (8 NU1902/NU1903, 5 CS8632, 1 CS0108) | [build](evidencias/E1-dotnet-build.txt) |
-| `npm run lint` | Saída 0, **9 avisos** | [lint](evidencias/E1-web-lint.txt) |
-| `npm run build` | Êxito, 432 módulos | [build web](evidencias/E1-web-build.txt) |
-| `dotnet ef dbcontext info --startup-project ../Cristy.API --no-build`, antes de criar | Destino `Cristy_CT001` | [destino](evidencias/E1-ef-destino.txt) |
-| `dotnet ef database update --startup-project ../Cristy.API --no-build` | `Done`, saída 0 | [update](evidencias/E1-ef-database-update.txt), [esquema](evidencias/E1-banco-teste-esquema.txt) |
-| Sessões SQL do processo da API, antes de gravar | Somente `Cristy_CT001` | [destino da API](evidencias/E1-api-destino.txt) |
-| Cadastro de paciente, dentista e consulta pela API | HTTP 200 | [HTTP](evidencias/E1-api-http.txt) |
-| `GET /Consulta/Obter/{1,2}` e `Listar` | `"dataConsulta":"2026-12-01"` e `"2026-12-02"`: formato **`AAAA-MM-DD`**, sem hora | [HTTP](evidencias/E1-api-http.txt) |
-| `POST /Consulta/Cadastrar` com descrição de **1000 caracteres** | **Aceito** (HTTP 200); gravados os 1000 caracteres | [HTTP](evidencias/E1-api-http.txt), [dados](evidencias/E1-banco-teste-dados.txt) |
-| Contagem de linhas e data de modificação das tabelas de `Cristy`, antes e depois | Idênticas (tabelas de cadastro com 0 linhas) | [antes](evidencias/E1-banco-principal-antes.txt), [depois](evidencias/E1-banco-principal-depois.txt) |
+| `dotnet build "- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos** (8 NU1902/NU1903, 5 CS8632, 1 CS0108) | [build](evidencias/E1/E1-dotnet-build.txt) |
+| `npm run lint` | Saída 0, **9 avisos** | [lint](evidencias/E1/E1-web-lint.txt) |
+| `npm run build` | Êxito, 432 módulos | [build web](evidencias/E1/E1-web-build.txt) |
+| `dotnet ef dbcontext info --startup-project ../Cristy.API --no-build`, antes de criar | Destino `Cristy_CT001` | [destino](evidencias/E1/E1-ef-destino.txt) |
+| `dotnet ef database update --startup-project ../Cristy.API --no-build` | `Done`, saída 0 | [update](evidencias/E1/E1-ef-database-update.txt), [esquema](evidencias/E1/E1-banco-teste-esquema.txt) |
+| Sessões SQL do processo da API, antes de gravar | Somente `Cristy_CT001` | [destino da API](evidencias/E1/E1-api-destino.txt) |
+| Cadastro de paciente, dentista e consulta pela API | HTTP 200 | [HTTP](evidencias/E1/E1-api-http.txt) |
+| `GET /Consulta/Obter/{1,2}` e `Listar` | `"dataConsulta":"2026-12-01"` e `"2026-12-02"`: formato **`AAAA-MM-DD`**, sem hora | [HTTP](evidencias/E1/E1-api-http.txt) |
+| `POST /Consulta/Cadastrar` com descrição de **1000 caracteres** | **Aceito** (HTTP 200); gravados os 1000 caracteres | [HTTP](evidencias/E1/E1-api-http.txt), [dados](evidencias/E1/E1-banco-teste-dados.txt) |
+| Contagem de linhas e data de modificação das tabelas de `Cristy`, antes e depois | Idênticas (tabelas de cadastro com 0 linhas) | [antes](evidencias/E1/E1-banco-principal-antes.txt), [depois](evidencias/E1/E1-banco-principal-depois.txt) |
 
 ### A conferir pelo dono (tela)
 
@@ -102,7 +102,7 @@ Nenhum em relação ao plano. Além do previsto, foi criada a consulta 2 (descri
 
 ### Ajustes após a revisão do E1
 
-- Achado A1 corrigido: o nome do servidor foi omitido em `evidencias/E1-ef-destino.txt`.
+- Achado A1 corrigido: o nome do servidor foi omitido em `evidencias/E1/E1-ef-destino.txt`.
 - A data das tabelas do banco `Cristy` (08/12/2026) é esperada: ele foi apagado e recriado a pedido do dono, antes do E1.
 
 ### Observação de tela — E1 (rodada 01, 08/12/2026)
@@ -144,7 +144,7 @@ O código trata a parte de API de CA-01, 05–11, 14 e 15. **Nenhum é dado como
 
 | Comando | Resultado | Evidência |
 |---|---|---|
-| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E2-dotnet-build.txt) |
+| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E2/E2-dotnet-build.txt) |
 
 As mensagens do compilador saíram em inglês e, em E1, parte delas em português; a comparação foi por arquivo, linha e código.
 
@@ -172,7 +172,7 @@ Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nad
 |---|---|
 | `Cristy.Aplicacao/ConsultaAplicacao.cs` | Nova regra de data e nova ordem na edição |
 | `Cristy.API/Program.cs` | Fornecer o relógio (`TimeProvider.System`) à aplicação |
-| `07-execucao.md` e `evidencias/E2-dotnet-build.txt` | Registro da 7A |
+| `07-execucao.md` e `evidencias/E2/E2-dotnet-build.txt` | Registro da 7A |
 
 **Intenção e mudança.** O código corresponde ao previsto para E2. A regra do ano vigente foi substituída pelo intervalo de 5 anos até hoje em `America/Sao_Paulo`; a edição confere o ID, busca o registro e só então valida, antes de sobrescrever a data gravada. Trocar `ValidarAtualizar` por `ValidarId` e tirar o `static` de `ValidacaoGeral` decorrem disso. Não há mudança fora do passo: paciente, dentista, descrição, DTOs, rotas, esquema e web permanecem iguais. `docs/backlog.md` aparece no `git status`, mas sem diferença de conteúdo.
 
@@ -184,7 +184,7 @@ Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nad
 | Virada do dia | "Hoje" vem do instante UTC convertido para Brasília (CA-07) |
 | Mensagem | Texto igual ao do CA-05, com `dd/MM/yyyy` em `InvariantCulture` |
 
-**Evidência.** O [build de E2](evidencias/E2-dotnet-build.txt) registra 0 erros e 14 avisos; os arquivos, linhas e códigos coincidem com os de [E1](evidencias/E1-dotnet-build.txt). Isso prova só a compilação. Os comportamentos da tabela são conclusões de leitura, e **nenhum CA está validado**. A verificação que o plano previa para E2 foi adiada para a etapa 08, com a lista de pendências da 7A, que está adequada. Continuam sem prova a resolução do fuso e a injeção do relógio em execução.
+**Evidência.** O [build de E2](evidencias/E2/E2-dotnet-build.txt) registra 0 erros e 14 avisos; os arquivos, linhas e códigos coincidem com os de [E1](evidencias/E1/E1-dotnet-build.txt). Isso prova só a compilação. Os comportamentos da tabela são conclusões de leitura, e **nenhum CA está validado**. A verificação que o plano previa para E2 foi adiada para a etapa 08, com a lista de pendências da 7A, que está adequada. Continuam sem prova a resolução do fuso e a injeção do relógio em execução.
 
 **Observações, sem correção pedida.** Na edição, o ID passa a ser avaliado antes dos campos: além do caso já registrado na 7A (ID inexistente), um ID zero ou negativo com data inválida agora responde "ID invalido". A exceção compara apenas valores: uma data omitida só passaria na edição se o registro já tivesse a data mínima (01/01/0001), que a regra não permite criar pela aplicação.
 
@@ -230,7 +230,7 @@ O código trata **CA-20**. **Não é dado como atendido.**
 
 | Comando | Resultado | Evidência |
 |---|---|---|
-| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E3-dotnet-build.txt) |
+| `dotnet build "./- Cristy Back.slnx" --no-incremental` | Êxito, **0 erros, 14 avisos**; mesmos arquivos, linhas e códigos de E1 | [build](evidencias/E3/E3-dotnet-build.txt) |
 
 ### Desvios
 
@@ -258,7 +258,7 @@ Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nad
 |---|---|
 | `Cristy.Aplicacao/Models/Consulta/DataConsultaConversorJson.cs` (novo) | Levar data ausente ou ilegível até a regra de E2 |
 | `ConsultaCadastrarDTO.cs` e `ConsultaAtualizarDTO.cs` | Aplicar o conversor a `DataConsulta` |
-| `07-execucao.md` e `evidencias/E3-dotnet-build.txt` | Registro da 7A |
+| `07-execucao.md` e `evidencias/E3/E3-dotnet-build.txt` | Registro da 7A |
 
 **Intenção e mudança.** O código corresponde ao previsto para E3. O conversor está somente nos dois campos de entrada, sem registro global; DTOs de resposta, aplicação, controller e web não mudaram. `docs/backlog.md` ficou fora da revisão (só quebra de linha).
 
@@ -273,7 +273,7 @@ Por instrução do dono, esta revisão confere apenas a aderência ao plano. Nad
 
 O `Write` usa o mesmo `yyyy-MM-dd` com `InvariantCulture`. Pelos usos encontrados, ele não participa das respostas, que têm DTOs próprios. O retorno de `TrySkip` é ignorado; isso depende de o serializador carregar o valor inteiro antes de chamar o conversor, premissa do framework a confirmar na etapa 08 com objeto e lista.
 
-**Evidência.** O [build de E3](evidencias/E3-dotnet-build.txt) registra 0 erros e 14 avisos, nos mesmos arquivos, linhas e códigos de [E1](evidencias/E1-dotnet-build.txt). Isso prova só a compilação. A tabela é conclusão de leitura e **o CA-20 não está validado**. As pendências listadas pela 7A são adequadas; convém incluir objeto e lista.
+**Evidência.** O [build de E3](evidencias/E3/E3-dotnet-build.txt) registra 0 erros e 14 avisos, nos mesmos arquivos, linhas e códigos de [E1](evidencias/E1/E1-dotnet-build.txt). Isso prova só a compilação. A tabela é conclusão de leitura e **o CA-20 não está validado**. As pendências listadas pela 7A são adequadas; convém incluir objeto e lista.
 
 **Observações, sem correção pedida.** A mensagem do CA-20 só aparece se o restante do pedido for válido: JSON malformado continua com a resposta automática, e a ordem das validações segue a descrita na 7A. Permanece a ressalva da revisão de E2: na edição, um registro gravado com 01/01/0001 (só possível fora da aplicação) aceitaria data omitida. A perda do tipo em `/openapi/v1.json` continua hipótese; o plano cita o Swagger.
 
@@ -316,8 +316,8 @@ O código trata a parte de cadastro, na tela, de CA-01–04, 06, 07, 17 e 19, e 
 
 | Comando (em `- Cristy web`) | Resultado | Comparação com E1 | Evidência |
 |---|---|---|---|
-| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; em `ConsultaNovo.jsx`, um aviso passou da linha 53 para a 55 | [lint](evidencias/E4-web-lint.txt) |
-| `npm run build` | Êxito, **433 módulos** | Um módulo a mais (`dataConsulta.js`) | [build](evidencias/E4-web-build.txt) |
+| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; em `ConsultaNovo.jsx`, um aviso passou da linha 53 para a 55 | [lint](evidencias/E4/E4-web-lint.txt) |
+| `npm run build` | Êxito, **433 módulos** | Um módulo a mais (`dataConsulta.js`) | [build](evidencias/E4/E4-web-build.txt) |
 
 ### Desvios
 
@@ -350,7 +350,7 @@ Por instrução do dono, esta revisão confere a aderência ao plano e aos crit�
 |---|---|
 | `src/pages/Consultas/dataConsulta.js` (novo) | "Hoje", limite, ajuda e mensagens |
 | `ConsultaNovo/ConsultaNovo.jsx` | Validar a data e exibir a mensagem |
-| `07-execucao.md` e `evidencias/E4-web-*.txt` | Registro da 7A |
+| `07-execucao.md` e `evidencias/E4/E4-web-*.txt` | Registro da 7A |
 
 **Intenção e mudança.** O código corresponde ao previsto para E4. Os acréscimos (avaliação no clique e atributos de acessibilidade) estão declarados e ligados ao passo. `docs/backlog.md` fica fora: ignorando o fim de linha, não há diferença.
 
@@ -364,7 +364,7 @@ Por instrução do dono, esta revisão confere a aderência ao plano e aos crit�
 | Mensagem some (CA-19) | Reavaliada ao sair do campo |
 | Uso em E5 | Reutilizável, mas falta receber a data original |
 
-**Evidência.** O [lint](evidencias/E4-web-lint.txt) mantém os 9 avisos de [E1](evidencias/E1-web-lint.txt), com um deslocado da linha 53 para a 55. O [build](evidencias/E4-web-build.txt) conclui com 433 módulos. Isso não prova comportamento: a tabela é conclusão de leitura e **nenhum CA está validado**. A conferência de tela prevista no plano fica para as etapas 08 e 09.
+**Evidência.** O [lint](evidencias/E4/E4-web-lint.txt) mantém os 9 avisos de [E1](evidencias/E1/E1-web-lint.txt), com um deslocado da linha 53 para a 55. O [build](evidencias/E4/E4-web-build.txt) conclui com 433 módulos. Isso não prova comportamento: a tabela é conclusão de leitura e **nenhum CA está validado**. A conferência de tela prevista no plano fica para as etapas 08 e 09.
 
 **Riscos e observações, sem correção pedida.**
 
@@ -414,8 +414,8 @@ O código trata a parte de edição, na tela, de CA-02–04, 06–11, 13–15, 1
 
 | Comando (em `- Cristy web`) | Resultado | Comparação com E1 | Evidência |
 |---|---|---|---|
-| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; linhas deslocadas em `ConsultaEditar.jsx` (48 para 47) e, desde E4, em `ConsultaNovo.jsx` (53 para 55) | [lint](evidencias/E5-web-lint.txt) |
-| `npm run build` | Êxito, **433 módulos** | Um a mais que E1 (`dataConsulta.js`, de E4); igual a E4 | [build](evidencias/E5-web-build.txt) |
+| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; linhas deslocadas em `ConsultaEditar.jsx` (48 para 47) e, desde E4, em `ConsultaNovo.jsx` (53 para 55) | [lint](evidencias/E5/E5-web-lint.txt) |
+| `npm run build` | Êxito, **433 módulos** | Um a mais que E1 (`dataConsulta.js`, de E4); igual a E4 | [build](evidencias/E5/E5-web-build.txt) |
 
 ### Desvios
 
@@ -449,7 +449,7 @@ Datas antigas e futuras preparadas por `UPDATE`; datas reais equivalentes às do
 |---|---|
 | `src/pages/Consultas/dataConsulta.js` | Receber a data original e dispensar o limite inferior quando mantida |
 | `ConsultaEditar/ConsultaEditar.jsx` | Aplicar a regra nova, exibir a mensagem e soltar "Salvar" da data |
-| `07-execucao.md` e `evidencias/E5-web-*.txt` | Registro da 7A |
+| `07-execucao.md` e `evidencias/E5/E5-web-*.txt` | Registro da 7A |
 
 **Intenção e mudança.** O código corresponde ao previsto para E5: usa a função de E4, guarda a data original, avisa ao abrir quando ela é futura e retira a data da condição de "Salvar". A alteração de `dataConsulta.js` foi autorizada pelo dono. Os acréscimos (avaliação no clique e atributos de acessibilidade) repetem o E4 e estão declarados. `docs/backlog.md` fica fora: não há diferença de conteúdo.
 
@@ -464,7 +464,7 @@ Datas antigas e futuras preparadas por `UPDATE`; datas reais equivalentes às do
 | Recursos nativos | Data sem `required`, `min` ou `max`; a descrição mantém o `required` anterior |
 | Cadastro (E4) | `ConsultaNovo.jsx` intacto; sem o segundo argumento, o limite inferior continua valendo |
 
-**Evidência.** O [lint](evidencias/E5-web-lint.txt) mantém os 9 avisos de [E1](evidencias/E1-web-lint.txt), nos mesmos arquivos e mensagens, com as linhas deslocadas que a 7A aponta. O [build](evidencias/E5-web-build.txt) conclui com 433 módulos e saída 0. Isso não prova comportamento: a tabela é conclusão de leitura e **nenhum CA está validado**. A tela e a conferência no banco, previstas no plano, ficam para as etapas 08 e 09.
+**Evidência.** O [lint](evidencias/E5/E5-web-lint.txt) mantém os 9 avisos de [E1](evidencias/E1/E1-web-lint.txt), nos mesmos arquivos e mensagens, com as linhas deslocadas que a 7A aponta. O [build](evidencias/E5/E5-web-build.txt) conclui com 433 módulos e saída 0. Isso não prova comportamento: a tabela é conclusão de leitura e **nenhum CA está validado**. A tela e a conferência no banco, previstas no plano, ficam para as etapas 08 e 09.
 
 **Riscos e validações pendentes.** A lista da 7A é adequada. Na edição o campo já vem preenchido; por isso, convém incluir o caso de apagar só o dia, o mês ou o ano da data carregada e confirmar "Informe a data da consulta." sem que o campo restaure o valor anterior (hipótese a observar). Com descrição vazia, o clique em "Salvar" não ocorre, e a mensagem de data depende da saída do campo; isso decorre do botão desabilitado previsto no plano.
 
@@ -504,8 +504,8 @@ O código trata a exibição de CA-12 e CA-16. **Nenhum é dado como atendido.**
 
 | Comando (em `- Cristy web`) | Resultado | Comparação com E1 | Evidência |
 |---|---|---|---|
-| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; as linhas deslocadas em `ConsultaEditar.jsx` e `ConsultaNovo.jsx` vêm de E4 e E5; em `ConsultaDetalhada.jsx`, nada mudou | [lint](evidencias/E6-web-lint.txt) |
-| `npm run build` | Êxito, saída 0, **433 módulos** | Um a mais que E1 (`dataConsulta.js`, de E4); igual a E5 | [build](evidencias/E6-web-build.txt) |
+| `npm run lint` | Saída 0, **9 avisos** | Mesmos arquivos e mensagens; as linhas deslocadas em `ConsultaEditar.jsx` e `ConsultaNovo.jsx` vêm de E4 e E5; em `ConsultaDetalhada.jsx`, nada mudou | [lint](evidencias/E6/E6-web-lint.txt) |
+| `npm run build` | Êxito, saída 0, **433 módulos** | Um a mais que E1 (`dataConsulta.js`, de E4); igual a E5 | [build](evidencias/E6/E6-web-build.txt) |
 
 ### Desvios
 
@@ -527,11 +527,11 @@ Nenhum em relação à alteração prevista. Não houve teste antes do código. 
 | Arquivo | Propósito da mudança |
 |---|---|
 | `ConsultaDetalhada/ConsultaDetalhada.jsx` | Formatar a data da consulta em UTC |
-| `07-execucao.md` e `evidencias/E6-web-*.txt` | Registro da 7A |
+| `07-execucao.md` e `evidencias/E6/E6-web-*.txt` | Registro da 7A |
 
-**Intenção e mudança.** O plano previa para E6 uma única alteração, `timeZone: "UTC"` no detalhe, e o diff contém somente isso, em três linhas. A formatação fica igual à de `Consultas.jsx`, com o mesmo local `pt-BR` e a mesma opção. Como a API devolve a data como `AAAA-MM-DD` ([registro de E1](evidencias/E1-api-http.txt)), `new Date` a interpreta como meia-noite UTC, e formatar em UTC preserva o dia. A mudança trata a causa observada em T1 de E1 (detalhe em 30/11 e lista em 01/12), descrita no BK-10, sem filtrar datas futuras nem mexer em outras telas, serviços ou API.
+**Intenção e mudança.** O plano previa para E6 uma única alteração, `timeZone: "UTC"` no detalhe, e o diff contém somente isso, em três linhas. A formatação fica igual à de `Consultas.jsx`, com o mesmo local `pt-BR` e a mesma opção. Como a API devolve a data como `AAAA-MM-DD` ([registro de E1](evidencias/E1/E1-api-http.txt)), `new Date` a interpreta como meia-noite UTC, e formatar em UTC preserva o dia. A mudança trata a causa observada em T1 de E1 (detalhe em 30/11 e lista em 01/12), descrita no BK-10, sem filtrar datas futuras nem mexer em outras telas, serviços ou API.
 
-**Evidência.** O [lint](evidencias/E6-web-lint.txt) termina com saída 0 e 9 avisos, com os mesmos arquivos e mensagens de [E1](evidencias/E1-web-lint.txt); os dois de `ConsultaDetalhada.jsx` seguem nas linhas 13 e 33. O [build](evidencias/E6-web-build.txt) conclui com 433 módulos e saída 0. Esses registros mostram que nada novo apareceu na verificação estática, não que a tela exibe o dia certo. **CA-12 e CA-16 continuam não validados.** Na edição, a leitura indica que o texto vai direto ao campo `date`, sem conversão de fuso; também falta observar.
+**Evidência.** O [lint](evidencias/E6/E6-web-lint.txt) termina com saída 0 e 9 avisos, com os mesmos arquivos e mensagens de [E1](evidencias/E1/E1-web-lint.txt); os dois de `ConsultaDetalhada.jsx` seguem nas linhas 13 e 33. O [build](evidencias/E6/E6-web-build.txt) conclui com 433 módulos e saída 0. Esses registros mostram que nada novo apareceu na verificação estática, não que a tela exibe o dia certo. **CA-12 e CA-16 continuam não validados.** Na edição, a leitura indica que o texto vai direto ao campo `date`, sem conversão de fuso; também falta observar.
 
 **Riscos e validações pendentes.** A lista da 7A cobre os dois critérios. A validação precisa ocorrer em fuso negativo, como o de Brasília: em UTC ou em fuso positivo, o código antigo também mostraria o dia correto, e o teste não detectaria uma regressão. No CA-16, o formato visível do campo de edição depende do idioma do navegador, o que reforça usá-lo em `pt-BR`. A situação do BK-10 permanece "Aberto" até E7, conforme a decisão L2 do plano.
 
@@ -571,8 +571,8 @@ E7 não atende nenhum CA; trata o item de documentação do critério de pronto.
 
 | Verificação | Resultado | Evidência |
 |---|---|---|
-| Busca pela regra antiga nos sete documentos | 3 ocorrências, todas legítimas: a situação do BK-02, o "defeito original" no BK-02 (passado) e a data de leitura em `regras.md`. Nenhuma descreve a regra antiga como vigente | [busca](evidencias/E7-busca.txt) |
-| Conferência dos links locais (arquivo e título da seção) | **236 conferidos, 0 quebrados**; links externos não conferidos | [links](evidencias/E7-links.txt) |
+| Busca pela regra antiga nos sete documentos | 3 ocorrências, todas legítimas: a situação do BK-02, o "defeito original" no BK-02 (passado) e a data de leitura em `regras.md`. Nenhuma descreve a regra antiga como vigente | [busca](evidencias/E7/E7-busca.txt) |
+| Conferência dos links locais (arquivo e título da seção) | **236 conferidos, 0 quebrados**; links externos não conferidos | [links](evidencias/E7/E7-links.txt) |
 
 Não há código neste passo, por isso não houve build nem lint. A conferência usou um script temporário fora do repositório.
 
@@ -603,11 +603,11 @@ Não há código neste passo, por isso não houve build nem lint. A conferência
 | `docs/regras.md`, `docs/backlog.md`, `docs/product.md` | Regra de data nova, situação de BK-02 e BK-10, prazo; anotação no BK-03 |
 | `docs/architecture.md`, `docs/ui.md` | Contrato, fluxos de cadastro e edição, telas |
 | `docs/index.md`, `README.md` | Aviso de prazo e checklist |
-| `07-execucao.md`, `evidencias/E7-*.txt` | Registro da 7A |
+| `07-execucao.md`, `evidencias/E7/E7-*.txt` | Registro da 7A |
 
 **Intenção e mudança.** Os sete documentos do plano foram atualizados e o diff se mantém no assunto da demanda. A anotação no BK-03 está autorizada, e o fluxo de cadastro em `architecture.md` acompanha o de edição. Conferem com o código o intervalo, a mensagem da API, o conversor, o `TimeProvider`, os textos das telas, a condição de "Salvar", a formatação em UTC e as linhas citadas na RN-11, RN-27, RN-30, BK-02, BK-03, BK-10 e BK-26. BK-02 e BK-10 estão "Em validação", e nenhum trecho declara a mudança validada.
 
-**Evidência.** A [busca](evidencias/E7-busca.txt) lista três ocorrências legítimas. O [registro de links](evidencias/E7-links.txt) informa 236 conferidos e nenhum quebrado, mas traz só o resumo, sem o script; não foi refeito. Não houve build, lint nem execução.
+**Evidência.** A [busca](evidencias/E7/E7-busca.txt) lista três ocorrências legítimas. O [registro de links](evidencias/E7/E7-links.txt) informa 236 conferidos e nenhum quebrado, mas traz só o resumo, sem o script; não foi refeito. Não houve build, lint nem execução.
 
 **Desvios e pendências.**
 
@@ -624,3 +624,92 @@ Não há código neste passo, por isso não houve build nem lint. A conferência
 | L2 | Manter as duas marcas em `index.md`? | Sim, se o dono confirmar |
 | L3 | Referências deslocadas e `aspnet-core.md`? | Tratar na etapa 10 |
 | L4 | Após A1, aprovar o commit de E7 com os sete documentos, o `07-execucao.md` e as duas evidências? | Sim |
+
+---
+
+## Execução — E2 (correção): registro do TimeProvider
+
+> 09/12/2026, 23h45 de Brasília · Passagem 7A · Persona de apoio: ASP.NET Core · Passo do [plano](06-plan.md) · Testes autorizados pelo dono
+
+### Necessidade
+
+A API do repositório não subia em `Development`, o ambiente dos dois perfis do `launchSettings.json`. A correção não é um ajuste só para testar: sem ela o produto não inicia nesse ambiente, e não há Swagger nem tela com o código da demanda. Por isso ela permanece.
+
+`TimeProvider.System` estava registrado como `Scoped` (alteração do E2). O Kestrel, que é singleton, também pede um `TimeProvider` ao contêiner, e um singleton não pode consumir um serviço `Scoped`. Em `Development`, o contêiner valida isso ao ser montado e a API encerra com `Cannot consume scoped service 'System.TimeProvider' from singleton`. Em `Production` não há essa validação, o que permitiu os testes HTTP do [relatório do E8](evidencias/E8/E8-api-relatorio.md) sob contorno.
+
+### Como passou
+
+- `dotnet build` não detecta: a falha só ocorre ao montar os serviços, em execução.
+- A 07 não subia a API: a verificação prevista no plano para E2 foi adiada para a etapa 08, por instrução do dono, e a 7B conferiu só leitura e build, deixando a injeção do relógio como não provada.
+
+### O que mudou
+
+| Arquivo | Alteração |
+|---|---|
+| `Cristy.API/Program.cs` | `AddScoped(_ => TimeProvider.System)` passou a `AddSingleton(TimeProvider.System)`; comentário mantido |
+
+Nenhuma outra linha de código mudou. Não há migration, mudança de contrato nem de regra.
+
+### Comandos e resultados
+
+| Comando ou verificação | Resultado | Evidência |
+|---|---|---|
+| `dotnet build "./- Cristy Back.slnx" --no-incremental`, antes | 0 erros, 14 avisos | [build antes](evidencias/E2/E2c-dotnet-build-antes.txt) |
+| `dotnet run --no-build --launch-profile http`, antes | **Falhou**: API não sobe (falha reproduzida) | [subida antes](evidencias/E2/E2c-api-subida-antes.txt) |
+| Mesmo build, depois | 0 erros, 14 avisos, nos mesmos arquivos, linhas e códigos | [build](evidencias/E2/E2c-dotnet-build.txt) |
+| Mesma subida, depois | No ar em `Development`; só o aviso de redirecionamento HTTPS | [subida](evidencias/E2/E2c-api-subida.txt) |
+| `/swagger/index.html`, `/swagger/v1/swagger.json`, `/openapi/v1.json` | 200 nos três | [esquema](evidencias/E2/E2c-api-schema.txt) |
+
+A API usou `ConnectionStrings__Default` derivada da configuração local, trocando só o nome do banco. Antes da primeira escrita, as sessões SQL do processo estavam apenas em `Cristy_CT001`. Hoje 09/12/2026 (já 10/12 em UTC); limite 09/12/2021. Detalhes: [HTTP](evidencias/E2/E2c-api-http.txt) e [banco](evidencias/E2/E2c-api-banco.txt).
+
+| Caso | `dataConsulta` | Obtido | Resultado |
+|---|---|---|---|
+| Listar | — | 200 | Aprovado |
+| Cadastro, data válida | 2026-12-09 | 200; uma linha nova (id 10) | Aprovado |
+| Cadastro, amanhã | 2026-12-10 | 400 com a mensagem do intervalo; banco inalterado | Aprovado |
+| Cadastro, véspera do limite | 2021-12-08 | 400 com a mensagem do intervalo; banco inalterado | Aprovado |
+| Cadastro, data vazia | `""` | 400 com a mensagem do intervalo; banco inalterado | Aprovado |
+| Edição do id 10, data vazia | `""` | 400 com a mensagem do intervalo; banco inalterado | Aprovado |
+
+A mensagem foi "A data da consulta deve estar entre 09/12/2021 e hoje.". O recorte toca CA-01, 05, 07 (pela hora real) e 20, sem dá-los como atendidos: a validação é da etapa 08.
+
+No Swagger, `dataConsulta` segue `string`/`date`. Em `/openapi/v1.json`, os dois pedidos trazem só `format: date`, sem `type`. Isso confirma, agora no código do repositório, a hipótese levantada no E3; não foi alterado.
+
+### Estado deixado
+
+Em `Cristy_CT001` ficou a consulta 10 ("Teste CT001 E2c"); as de 1 a 9 não mudaram. As contagens do banco `Cristy`, lidas antes e depois, são iguais. Processos iniciados encerrados e porta 5219 livre. Os arquivos `E8-api-*` não foram alterados.
+
+### Desvios
+
+- O `AGENTS.md` pede serviços novos como `Scoped`, e o E2 seguiu essa convenção. `TimeProvider` é exceção porque o framework também o consome em singleton.
+- Não houve teste automatizado: o projeto não tem. A falha foi reproduzida antes da alteração e conferida depois.
+
+### Não verificado
+
+- Nenhuma tela.
+- Perfil `https` e ambiente `Production` depois da correção.
+- Os demais cenários do E8 em `Development`, e CA-06 a 08 com relógio simulado, que não foram repetidos.
+- Data vazia foi a única forma do CA-20 repetida.
+
+**Situação:** a correção segue para a revisão 7B.
+
+---
+
+## Revisão — E2 (correção): registro do TimeProvider
+
+> 09/12/2026 · Passagem 7B · Persona: Tech Lead · Somente leitura do diff, do [plano](06-plan.md) e das evidências `E2c-*`; nada foi executado
+
+| Arquivo | Propósito |
+|---|---|
+| `Cristy.API/Program.cs` | Registrar o relógio como `Singleton` (uma linha) |
+| `07-execucao.md` e sete evidências `E2c-*` | Registro da 7A |
+
+**Intenção e mudança.** A intenção era fazer a API voltar a subir em `Development` sem alterar a regra de data. O diff troca `AddScoped(_ => TimeProvider.System)` por `AddSingleton(TimeProvider.System)` e nada mais em código. O `Singleton` é o tempo de vida adequado: o objeto é uma instância única, sem estado por requisição, e a `ConsultaAplicacao`, que é `Scoped`, pode consumi-lo. A mudança continua dentro do que o plano previa para E2 (`Program.cs`, `TimeProvider`). A exceção à convenção `Scoped` do `AGENTS.md` está declarada e justificada.
+
+**Evidência.** A [subida anterior](evidencias/E2/E2c-api-subida-antes.txt) mostra a falha com a exceção esperada, e a [posterior](evidencias/E2/E2c-api-subida.txt), a API no ar em `Development`. Os builds [antes](evidencias/E2/E2c-dotnet-build-antes.txt) e [depois](evidencias/E2/E2c-dotnet-build.txt) têm 0 erros e linhas de aviso idênticas. O [HTTP](evidencias/E2/E2c-api-http.txt) registra o cadastro válido, quatro recusas com a mensagem do intervalo (três no cadastro, uma na edição) e a listagem; o [banco](evidencias/E2/E2c-api-banco.txt) mostra só a linha 10 nova em `Cristy_CT001`, as de 1 a 9 iguais e as contagens de `Cristy` inalteradas. O [esquema](evidencias/E2/E2c-api-schema.txt) responde 200 nos três endereços. Não encontrei credenciais nos arquivos `E2c-*`. Com isso, ficam provadas em execução a injeção do relógio e a resolução do fuso, que a revisão do E2 deixara em aberto.
+
+**Recomendação: avançar.** A correção resolve a falha com o menor diff possível e não há ajuste a pedir. A recomendação não valida critérios de aceite. Continuam sem verificação as telas, o perfil `https`, `Production` depois da troca, CA-06 a 08 com relógio simulado e os demais cenários do E8 em `Development`. O [relatório do E8](evidencias/E8/E8-api-relatorio.md) ainda descreve a falha de subida; a etapa 08 precisa registrar que ela foi corrigida e decidir o que repetir sem o contorno. Como os arquivos `E8-api-*` não fazem parte deste passo, o link da entrada 7A para esse relatório só funcionará depois que ele for commitado.
+
+| Nº | Pergunta | Recomendação |
+|---|---|---|
+| L1 | Aprovar o commit da correção com `Program.cs`, `07-execucao.md` e as sete evidências `E2c-*`, sem os `E8-api-*`? | Sim; os `E8-api-*` entram no commit da etapa 08 |

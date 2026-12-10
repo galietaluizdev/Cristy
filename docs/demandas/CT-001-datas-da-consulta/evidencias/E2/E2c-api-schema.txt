@@ -1,0 +1,13 @@
+Inicio: 09/12/2026 23:45:20 -0300 ; hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+
+GET /swagger/index.html -> HTTP 200 (735 caracteres)
+
+GET /swagger/v1/swagger.json -> HTTP 200 (21069 caracteres)
+  ConsultaAtualizarDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaCadastrarDTO.dataConsulta = {"type": "string", "format": "date"}
+  ConsultaRespostaDTO.dataConsulta = {"type": "string", "format": "date"}
+
+GET /openapi/v1.json -> HTTP 200 (24371 caracteres)
+  ConsultaAtualizarDTO.dataConsulta = {"format": "date"}
+  ConsultaCadastrarDTO.dataConsulta = {"format": "date"}
+  ConsultaRespostaDTO.dataConsulta = {"type": "string", "format": "date"}
