@@ -67,6 +67,7 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 | [BK-33](backlog.md#BK-33) | 🟢 | Recusa da data pela API sem aviso na tela | Aberto |
 | [BK-34](backlog.md#BK-34) | 🟢 | Botões se deslocam com a mensagem da data | Aberto |
 | [BK-35](backlog.md#BK-35) | 🟢 | Avisos de console nas telas de consulta | Aberto |
+| [BK-36](backlog.md#BK-36) | 🟡 | Testes automatizados da data da consulta | Aberto |
 
 ### BK-02
 
@@ -236,6 +237,14 @@ Avisos de console anteriores à CT-001: as listas de paciente e dentista do cada
 
 - **Solução sugerida:** usar `.id` nas duas chaves e retirar o `onClick` até a ação existir ([BK-17](backlog.md#BK-17)).
 - **Evidência:** `pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:156,180`; `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:46`
+
+### BK-36
+
+🟡 Média · melhoria · base C · Aberto (a infraestrutura de testes exige decisão do dono)
+
+Criar testes automatizados da regra de data da consulta, em outra demanda. Primeiro a API, com os cenários T1 (edição de consultas antigas e futuras), T2 (limites com relógio fixo) e T3 (recusa de data vazia ou inválida); na web, a função de data (T4); depois testes de tela (T5). Na CT-001 esses cenários foram executados só com programas temporários e passaram (138 de 138). Ao implementar, o dono decide o projeto de testes e as dependências. Parte do [BK-21](backlog.md#BK-21).
+
+- **Evidência:** [Lacunas de testes (9.2)](demandas/CT-001-datas-da-consulta/09-review-e-testes.md#Lacunas%20de%20testes%20(9.2)), com os resultados; [evidências E9](demandas/CT-001-datas-da-consulta/evidencias/E9/)
 
 ## Fase C, segurança
 

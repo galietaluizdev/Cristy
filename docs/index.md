@@ -64,7 +64,7 @@ flowchart LR
 | Fase | Itens | Atenção |
 |---|---|---|
 | [A](backlog.md#Fase%20A,%20documentação%20base) | BK-07, BK-31 | ✅ resolvidos; falta sua revisão |
-| [B](backlog.md#Fase%20B,%20defeitos) | 20 defeitos e lacunas | 🟠 inclui BK-02, com prazo ⏰ |
+| [B](backlog.md#Fase%20B,%20defeitos) | 21 defeitos e lacunas | 🟠 inclui BK-02, com prazo ⏰ |
 | [C](backlog.md#Fase%20C,%20segurança) | BK-01, BK-05, BK-06 | 🔴 sem autenticação |
 | [D](backlog.md#Fase%20D,%20IA) | BK-17, BK-18 | 🟡 planejado |
 | [Depois](backlog.md#Depois,%20outros%20aprimoramentos) | 8 itens | 🟡 🟢 |

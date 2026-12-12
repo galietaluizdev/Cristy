@@ -1,0 +1,157 @@
+API propria em Development na porta 5319 (a 5219 estava ocupada por processo anterior, que nao recebeu pedidos)
+GET /Consulta/Listar -> HTTP 200
+Bancos das sessoes do processo da API: Cristy_CT001
+Hoje (Brasilia): 2026-12-10; mensagem esperada: A data da consulta deve estar entre 10/12/2021 e hoje.
+Consulta usada na edicao: id 1 (registro de teste)
+
+Estado inicial de Consultas (Id|Data|Ativo|Status|tam|hash da linha):
+1|2026-12-01|True|Pendente|34|69188D4E87FDE50C
+2|2026-12-02|True|Pendente|1000|FA26E745A9940A62
+3|2026-12-08|True|Pendente|1018|F6CF276D1CFA02F8
+4|2026-12-09|True|Pendente|23|959971822988B498
+5|2021-12-09|True|Pendente|25|ABCEE1B41823627E
+6|2025-03-12|True|Pendente|28|EFCA0F6427C5A9E4
+7|2020-03-10|True|Pendente|33|5D7AFDB29A691F15
+8|2026-12-09|True|Pendente|35|EF4DC0BD381E78CB
+9|2026-12-09|True|Pendente|1125|16AF76AF543AB074
+10|2026-12-09|True|Pendente|15|310E4C72BC4390B4
+11|2027-01-15|True|Pendente|22|55491779B9A082F6
+12|2020-03-10|True|Pendente|32|4C91ACC549826B91
+13|2026-12-10|True|Pendente|36|0A1E0B388C7C9B83
+14|2026-12-10|True|Pendente|20|5E13FDF848E40EE5
+15|2021-12-10|True|Pendente|22|3B9D6D9F45FB72E5
+16|2026-12-10|True|Pendente|1022|A45C90EFB5D291B9
+17|2025-03-12|True|Pendente|28|0612138F175B9383
+18|2026-12-01|True|Pendente|28|414AB13686F78660
+
+>>> POST /Consulta/Cadastrar
+{"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 omitida [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 omitida [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":null,"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 null [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":null,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 null [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 vazia [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":"","descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 vazia [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 incompleta AAAA-MM [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":"2026-12","descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 incompleta AAAA-MM [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-12-","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 incompleta AAAA-MM- [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":"2026-12-","descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 incompleta AAAA-MM- [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":"2026-02-30","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 inexistente 30/02 [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":"2026-02-30","descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 inexistente 30/02 [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":20261209,"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 numero [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":20261209,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 numero [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":{"ano":2026,"mes":12,"dia":9},"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 objeto [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":{"ano":2026,"mes":12,"dia":9},"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 objeto [edicao] APROVADO | banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"dataConsulta":["2026-12-09"],"pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 lista [cadastro] APROVADO | banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id":1,"dataConsulta":["2026-12-09"],"descricao":"Teste CT001 E9-T3 recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 10/12/2021 e hoje.
+=== CA-20 lista [edicao] APROVADO | banco inalterado
+
+Estado final de Consultas:
+1|2026-12-01|True|Pendente|34|69188D4E87FDE50C
+2|2026-12-02|True|Pendente|1000|FA26E745A9940A62
+3|2026-12-08|True|Pendente|1018|F6CF276D1CFA02F8
+4|2026-12-09|True|Pendente|23|959971822988B498
+5|2021-12-09|True|Pendente|25|ABCEE1B41823627E
+6|2025-03-12|True|Pendente|28|EFCA0F6427C5A9E4
+7|2020-03-10|True|Pendente|33|5D7AFDB29A691F15
+8|2026-12-09|True|Pendente|35|EF4DC0BD381E78CB
+9|2026-12-09|True|Pendente|1125|16AF76AF543AB074
+10|2026-12-09|True|Pendente|15|310E4C72BC4390B4
+11|2027-01-15|True|Pendente|22|55491779B9A082F6
+12|2020-03-10|True|Pendente|32|4C91ACC549826B91
+13|2026-12-10|True|Pendente|36|0A1E0B388C7C9B83
+14|2026-12-10|True|Pendente|20|5E13FDF848E40EE5
+15|2021-12-10|True|Pendente|22|3B9D6D9F45FB72E5
+16|2026-12-10|True|Pendente|1022|A45C90EFB5D291B9
+17|2025-03-12|True|Pendente|28|0612138F175B9383
+18|2026-12-01|True|Pendente|28|414AB13686F78660
+Estado final igual ao inicial: sim
+Linhas com a marca E9-T3 no banco: 0
+T3: casos 18; aprovados 18; falhas 0
+API do teste encerrada; porta 5319 livre
