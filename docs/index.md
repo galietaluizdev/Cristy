@@ -9,7 +9,7 @@ tags:
 Página inicial para revisar a documentação e as regras do sistema.
 
 > [!CAUTION]
-> **Urgente:** prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)). A nova regra da [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) está implementada, validada (etapa 08) e revisada (9.1), mas segue **em validação** até a entrega (etapa 10). Hoje é 12/12/2026: faltam **20 dias**.
+> **Urgente:** prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)). A nova regra da [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta) está implementada, validada (etapa 08, com CA-06/07/08 aceitos como parciais pelo dono) e revisada (9.1); **concluída** em 12/12/2026. Hoje é 12/12/2026: faltam **20 dias**.
 
 > [!IMPORTANT]
 > O que a documentação descreve é o comportamento **atual**, não requisito. Toda regra está aberta a correção.

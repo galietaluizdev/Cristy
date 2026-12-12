@@ -49,8 +49,8 @@ O alcance é limitado. Os testes **são roteiros temporários fora do projeto**,
 
 Separados do que foi entregue; nada abaixo foi feito.
 
-- Decisão do dono sobre aceitar a entrega com CA-06 a 08 parciais, ou exercitar o N15 antes do prazo de **01/01/2027**.
-- Atualizar BK-02 e BK-10 de "Em validação" conforme a decisão; commit da etapa 10 somente com OK do dono.
+- Decisão do dono sobre CA-06 a 08 parciais (aceitar ou exercitar o N15 antes de **01/01/2027**): decidida em 12/12/2026, aceitos como parciais; o N15 fica opcional.
+- Situação final decidida: BK-02 e BK-10 concluídos em 12/12/2026, após o dono aceitar o L1 (CA-06/07/08 parciais). Commit somente com OK do dono.
 - Demanda de interface: BK-33, BK-34 e BK-04. Esquema da API: BK-32. Testes automatizados: BK-36 (infraestrutura a decidir pelo dono).
 
 ## Divergências entre registros e a mudança real

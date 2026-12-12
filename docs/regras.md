@@ -25,7 +25,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ## Painel
 
 > [!CAUTION]
-> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** O prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)) já tem correção implementada, **em validação** até a entrega (etapa 10). Hoje é 12/12/2026: faltam **20 dias**.
+> **Comece pela [RN-11 Data da consulta](regras.md#RN-11%20Data%20da%20consulta).** O prazo de **01/01/2027** ([BK-02](backlog.md#BK-02)) já tem correção **concluída** em 12/12/2026. Hoje é 12/12/2026: faltam **20 dias**.
 
 | ID | Regra | Atenção |
 |---|---|---|
@@ -245,7 +245,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 ### RN-11 Data da consulta
 
 > [!CAUTION]
-> **Prazo: 01/01/2027, daqui a 20 dias.** A correção do [BK-02](backlog.md#BK-02) está implementada, validada na etapa 08 (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie; fica **em validação** até a etapa 10 da CT-001.
+> **Prazo: 01/01/2027, daqui a 20 dias.** A correção do [BK-02](backlog.md#BK-02) está implementada, validada na etapa 08 (17 critérios atendidos e 3 parciais, CA-06/07/08, aceitos pelo dono) e revisada na 9.1 sem achado que bloqueie; **concluída** em 12/12/2026 (CT-001).
 
 🟠 ⏰ **Hoje:** a data da consulta vai de 5 anos atrás até hoje, no horário de Brasília, no cadastro **e** na edição. Na edição, a data já gravada pode ser mantida mesmo que seja anterior ao limite. Data futura é sempre recusada.
 
@@ -511,7 +511,7 @@ Catálogo do que o código **faz hoje**, na API e nas telas, para você decidir 
 🟠 **Hoje:** datas em `pt-BR`; telefone de 11 dígitos como `(XX) XXXXX-XXXX`; nome e e-mail cortados em 30 caracteres nas listas.
 
 - **Onde:** `Pacientes.jsx:68-69,99-116`; `Dentistas.jsx:70-71,101-118`; `Consultas.jsx:98-113`; `ConsultaDetalhada.jsx:70-75`
-- **Observação:** a data da consulta é formatada com `timeZone: "UTC"` na lista e no detalhe. O detalhe mostrava um dia antes; a correção está em validação ([BK-10](backlog.md#BK-10)).
+- **Observação:** a data da consulta é formatada com `timeZone: "UTC"` na lista e no detalhe. O detalhe mostrava um dia antes; a correção está concluída ([BK-10](backlog.md#BK-10)).
 
 - [ ] Manter
 - [ ] Mudar

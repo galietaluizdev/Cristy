@@ -117,7 +117,7 @@ Consolida a [08](08-validacao.md#Pendências), este documento e o [backlog](../.
 | Botões que se deslocam (A2) | 09 L3; [BK-34](../../backlog.md#BK-34) | Aberto; hipótese não reproduzida | Outra demanda, só de interface |
 | Avisos de console anteriores | 08 L7; [BK-35](../../backlog.md#BK-35) | Aberto, prioridade baixa | Outra demanda |
 | BK-03, BK-04 e BK-06, anteriores à demanda | 08 (fora do recorte); 09 | Abertos | Outra demanda |
-| BK-02 e BK-10 | Backlog; decisão L2 do plano | Em validação | Etapa 10 |
+| BK-02 e BK-10 | Backlog; decisão L2 do plano | Concluídos em 12/12/2026, após o dono aceitar o L1 (CA-06/07/08 parciais) | Nada |
 | Cenários T1 a T5 | 9.2 | Executados: 138 de 138 aprovados | Nada |
 | Testes automatizados no projeto | 9.2 | Não existem; registrado no [BK-36](../../backlog.md#BK-36) | Outra demanda; infraestrutura a decidir pelo dono |
 | Rodada 02 sem commit | 08 L3 | Resolvida no commit `6ecee90` | Nada |

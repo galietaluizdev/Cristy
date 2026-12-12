@@ -5,7 +5,7 @@ Itens levantados no código e na visão do produto, organizados pelas fases do [
 **Sumário:** [Como ler](backlog.md#Como%20ler) · [Fase A](backlog.md#Fase%20A,%20documentação%20base) · [Fase B](backlog.md#Fase%20B,%20defeitos) · [Fase C](backlog.md#Fase%20C,%20segurança) · [Fase D](backlog.md#Fase%20D,%20IA) · [Depois](backlog.md#Depois,%20outros%20aprimoramentos)
 
 > [!CAUTION]
-> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 12/12/2026: faltam **20 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação** até a entrega (etapa 10): já foi validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
+> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 12/12/2026: faltam **20 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **concluída** em 12/12/2026: foi validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, CA-06/07/08, aceitos pelo dono) e revisada na 9.1 sem achado que bloqueie. O prazo foi atendido pela correção; a integração da branch segue decisão do dono.
 
 ## Como ler
 
@@ -47,12 +47,12 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 
 | ID | Prior. | Resumo | Situação |
 |---|---|---|---|
-| [BK-02](backlog.md#BK-02) | 🟠 ⏰ | Data da consulta presa ao ano vigente | Em validação |
+| [BK-02](backlog.md#BK-02) | 🟠 ⏰ | Data da consulta presa ao ano vigente | Concluído |
 | [BK-03](backlog.md#BK-03) | 🟠 | Validação inoperante nos cadastros | Aberto |
 | [BK-04](backlog.md#BK-04) | 🟠 | Erros invisíveis ao usuário | Aberto |
 | [BK-08](backlog.md#BK-08) | 🟠 | Banco sem limites em dados pessoais | Aberto |
 | [BK-09](backlog.md#BK-09) | 🟠 | Telefone incoerente | A decidir |
-| [BK-10](backlog.md#BK-10) | 🟠 | Data um dia antes no detalhe | Em validação |
+| [BK-10](backlog.md#BK-10) | 🟠 | Data um dia antes no detalhe | Concluído |
 | [BK-11](backlog.md#BK-11) | 🟠 | Exclusão não identifica a consulta | Aberto |
 | [BK-12](backlog.md#BK-12) | 🟡 | `Ativo` omitido vale `false` | Aberto |
 | [BK-13](backlog.md#BK-13) | 🟡 | Erro de referência nula | Aberto |
@@ -71,11 +71,11 @@ As regras de negócio citadas nos itens estão catalogadas em [regras.md](regras
 
 ### BK-02
 
-🟠 **Alta, com prazo** ⏰ · defeito · base C · Em validação
+🟠 **Alta, com prazo** ⏰ · defeito · base C · Concluído
 
 **Defeito original:** a API exigia data do ano vigente no cadastro e na edição, o que a partir de 01/01/2027 impediria registrar consulta de 2026 ou editá-la mantendo a data. A tela de edição usava outra regra, de um ano atrás até hoje.
 
-**Implementado na CT-001:** a API e as telas de cadastro e edição aceitam datas dos últimos 5 anos até hoje, no horário de Brasília. Na edição, a data já gravada pode ser mantida mesmo que seja mais antiga; data futura é sempre recusada. Excluir não confere a data. **Situação:** validada na etapa 08 (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie; segue em validação até a etapa 10.
+**Implementado na CT-001:** a API e as telas de cadastro e edição aceitam datas dos últimos 5 anos até hoje, no horário de Brasília. Na edição, a data já gravada pode ser mantida mesmo que seja mais antiga; data futura é sempre recusada. Excluir não confere a data. **Situação:** validada na etapa 08 (17 critérios atendidos e 3 parciais, CA-06/07/08, aceitos pelo dono) e revisada na 9.1 sem achado que bloqueie; concluída em 12/12/2026.
 
 - **Evidência:** `Cristy.Aplicacao/ConsultaAplicacao.cs:139-151`; `pages/Consultas/dataConsulta.js`
 - **Regra:** [RN-11](regras.md#RN-11%20Data%20da%20consulta)
@@ -117,11 +117,11 @@ Telefone incoerente: API exige 11 no paciente, mas o cadastro na web aceita 15 e
 
 ### BK-10
 
-🟠 Alta · defeito · base H · Em validação
+🟠 Alta · defeito · base H · Concluído
 
 **Defeito original:** a data no detalhe da consulta aparecia um dia antes em fuso negativo (faltava `timeZone: "UTC"`). Reproduzido antes da correção, na [rodada 01](demandas/CT-001-datas-da-consulta/evidencias/navegacao/2026-12-08-rodada-01/relatorio.md).
 
-**Implementado na CT-001:** o detalhe formata a data em UTC, como a lista. **Situação:** CA-12 e CA-16 atendidos na etapa 08 e 9.1 sem achado que bloqueie; segue em validação até a etapa 10.
+**Implementado na CT-001:** o detalhe formata a data em UTC, como a lista. **Situação:** CA-12 e CA-16 atendidos na etapa 08 e 9.1 sem achado que bloqueie; concluído em 12/12/2026.
 
 - **Evidência:** `pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:70-75`
 
@@ -185,7 +185,7 @@ Responsividade: grid do detalhe inválido no celular e formulários sem media qu
 
 🟢 Baixa · defeito · base C · Aberto
 
-Textos errados ("Salvando tarefa", "especiladade", "Nenhum consulta") e atributos `name` trocados. O texto de ajuda da data da consulta foi trocado na CT-001 (em validação).
+Textos errados ("Salvando tarefa", "especiladade", "Nenhum consulta") e atributos `name` trocados. O texto de ajuda da data da consulta foi trocado na CT-001 (concluído).
 
 - **Evidência:** `ConsultaNovo.jsx:170,208`; `DentistaNovo.jsx:130,189`; `Consultas.jsx:144`; `PacienteNovo.jsx:97`
 

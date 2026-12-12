@@ -19,7 +19,7 @@ Ainda não existe:
 - Testes automatizados e CI.
 
 > [!WARNING]
-> **Prazo: 01/01/2027.** A data da consulta passou a valer de 5 anos atrás até hoje, o que corrige a recusa de consultas de 2026 a partir dessa data. A correção foi validada e revisada, e segue **em validação** até a entrega (item [BK-02](docs/backlog.md#BK-02) do [backlog](docs/backlog.md), onde estão os demais defeitos conhecidos).
+> **Prazo: 01/01/2027.** A data da consulta passou a valer de 5 anos atrás até hoje, o que corrige a recusa de consultas de 2026 a partir dessa data. A correção foi validada e revisada, e foi **concluída** em 12/12/2026, com CA-06/07/08 aceitos como parciais pelo dono (item [BK-02](docs/backlog.md#BK-02) do [backlog](docs/backlog.md), onde estão os demais defeitos conhecidos).
 
 ## Stack e arquitetura
 

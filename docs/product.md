@@ -39,7 +39,7 @@ Ordem definida pelo dono. Os itens de cada fase estão no [backlog](backlog.md).
 | Depois | Outros aprimoramentos | Itens que não entram nas fases acima |
 
 > [!CAUTION]
-> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 12/12/2026 e faltam 20 dias. A correção está implementada e segue **em validação** até a entrega (etapa 10); precisa ser concluída antes dessa data, mesmo que a fase A ainda esteja aberta.
+> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 12/12/2026 e faltam 20 dias. A correção foi **concluída** em 12/12/2026 e atende o prazo; a integração da branch segue decisão do dono.
 
 ## Glossário
 
@@ -105,7 +105,7 @@ Registrar, listar ativas (paciente, dentista, data, status), detalhar, editar e 
 | Histórico e informações relevantes | nunca preenchidos | 5000 no mapeamento; coluna `nvarchar(max)` | detalhe mostra "Ainda não processado" |
 
 > [!WARNING]
-> A regra de data acima corrige o [BK-02](backlog.md#BK-02) e está **em validação** até a entrega (etapa 10): já foi validada na etapa 08 (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie. Data futura é sempre recusada. Ver [RN-11](regras.md#RN-11%20Data%20da%20consulta).
+> A regra de data acima corrige o [BK-02](backlog.md#BK-02) e está **concluído** (12/12/2026): foi validado na etapa 08 (17 critérios atendidos e 3 parciais, CA-06/07/08, aceitos pelo dono) e revisada na 9.1 sem achado que bloqueie. Data futura é sempre recusada. Ver [RN-11](regras.md#RN-11%20Data%20da%20consulta).
 
 ## Jornadas do usuário
 

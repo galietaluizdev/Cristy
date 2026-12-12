@@ -92,13 +92,13 @@ Editar e detalhes recebem o id por `location.state`, não pela URL. Não há rot
 - Cartão branco com título "Novo ..." ou de edição; rótulo, campo (42px de altura) e orientação em itálico.
 - CRO com máscara automática `CRO-UF 123456`.
 - **Cancelar** e **Salvar** à direita. Cancelar volta à lista sem perguntar.
-- Data da consulta (cadastro e edição): ajuda "Informe uma data entre DD/MM/AAAA e hoje." e mensagem de erro abaixo do campo, ao sair dele ou ao clicar em **Salvar** (na edição, data futura gravada é avisada ao abrir). Na edição, **Salvar** depende da descrição, não da data. Textos em [RN-11](regras.md#RN-11%20Data%20da%20consulta); em validação (CT-001).
+- Data da consulta (cadastro e edição): ajuda "Informe uma data entre DD/MM/AAAA e hoje." e mensagem de erro abaixo do campo, ao sair dele ou ao clicar em **Salvar** (na edição, data futura gravada é avisada ao abrir). Na edição, **Salvar** depende da descrição, não da data. Textos em [RN-11](regras.md#RN-11%20Data%20da%20consulta); concluído (CT-001).
 
 **Modal de exclusão**
 - Título **Confirmar Exclusão**, pergunta com o nome do registro e botões **Cancelar** / **Confirmar**. Na consulta, o nome não aparece (BK-11).
 
 **Consulta detalhada**
-- Voltar, título "Consulta de {dois primeiros nomes}", **Solicitar processamento** (ainda sem ação), faixa de dados com selo de status e dois cartões lado a lado. Sem análise, o painel mostra "Ainda não processado". A data é formatada em UTC, como na lista (correção do BK-10, em validação).
+- Voltar, título "Consulta de {dois primeiros nomes}", **Solicitar processamento** (ainda sem ação), faixa de dados com selo de status e dois cartões lado a lado. Sem análise, o painel mostra "Ainda não processado". A data é formatada em UTC, como na lista (correção do BK-10, concluída).
 
 **Feedback**
 - Carregando: só nas telas de edição ("Carregando ...") e no título do detalhe.
@@ -117,7 +117,7 @@ Editar e detalhes recebem o id por `location.state`, não pela URL. Não há rot
 
 Afetam a interface, com detalhes em [`backlog.md`](backlog.md):
 
-- **Defeitos:** BK-02 ⏰, BK-03, BK-04, BK-09, BK-10, BK-11, BK-16, BK-24, BK-26, BK-28, BK-33 e BK-34. BK-02 e BK-10 estão em validação.
+- **Defeitos:** BK-02 ⏰, BK-03, BK-04, BK-09, BK-10, BK-11, BK-16, BK-24, BK-26, BK-28, BK-33 e BK-34. BK-02 e BK-10 estão concluídos.
 - **Segurança:** BK-01 (sem autenticação) e BK-06 (dados no console).
 - **Aprimoramentos:** BK-20, BK-22, BK-25 e BK-29.
 
