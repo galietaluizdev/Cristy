@@ -1,0 +1,11 @@
+Inicio: 09/12/2026 23:45:20 -0300 ; hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+Depois da correcao (AddSingleton). Comando em Cristy.API: dotnet run --no-build --launch-profile http (Development, banco Cristy_CT001)
+
+Log filtrado:
+      Now listening on: http://localhost:5219
+      Application started. Press Ctrl+C to shut down.
+      Hosting environment: Development
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+
+Processo iniciado encerrado; porta 5219 livre

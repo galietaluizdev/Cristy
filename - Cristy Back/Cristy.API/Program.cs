@@ -20,6 +20,7 @@ builder.Services.AddScoped<IDentistaRepositorio, DentistaRepositorio>();
 
 builder.Services.AddScoped<IConsultaAplicacao, ConsultaAplicacao>();
 builder.Services.AddScoped<IConsultaRepositorio, ConsultaRepositorio>();
+builder.Services.AddSingleton(TimeProvider.System); // relógio usado nas regras de data
 
 
 builder.Services.AddCors(options =>

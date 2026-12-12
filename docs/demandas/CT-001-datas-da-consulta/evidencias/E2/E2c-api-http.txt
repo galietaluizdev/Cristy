@@ -1,0 +1,43 @@
+Inicio: 09/12/2026 23:45:20 -0300 ; hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+>>> GET /Consulta/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":3,"dataConsulta":"2026-12-08","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":4,"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","denti ...
+>>> GET /Paciente/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"nome":"Teste CT001 Paciente","email":"teste.ct001.paciente@example.com","telefone":"11900000001","dataDeNascimento":"1990-01-01","ativo":true}]
+>>> GET /Dentista/Listar?Ativo=true
+<<< HTTP 200
+[{"cro":"CT001-CRO","especialidade":"Teste CT001","id":1,"nome":"Teste CT001 Dentista","email":"teste.ct001.dentista@example.com","telefone":"11900000002","dataDeNascimento":"1985-01-01","ativo":true}]
+>>> POST /Consulta/Cadastrar
+{"pacienteId": 1, "dentistaId": 1, "descricao": "Teste CT001 E2c", "dataConsulta": "2026-12-09"}
+<<< HTTP 200
+Id cadastrado: 10
+=== C1 cadastro hoje: APROVADO | 200; linha nova: 10|2026-12-09|1|1|1|Pendente|15|56E5AA57502BD40F
+
+>>> POST /Consulta/Cadastrar
+{"pacienteId": 1, "dentistaId": 1, "descricao": "Teste CT001 E2c", "dataConsulta": "2026-12-10"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== C2 cadastro amanha: APROVADO | 400; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"pacienteId": 1, "dentistaId": 1, "descricao": "Teste CT001 E2c", "dataConsulta": "2021-12-08"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== C3 cadastro vespera do limite: APROVADO | 400; banco inalterado
+
+>>> POST /Consulta/Cadastrar
+{"pacienteId": 1, "dentistaId": 1, "descricao": "Teste CT001 E2c", "dataConsulta": ""}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== C4 cadastro data vazia: APROVADO | 400; banco inalterado
+
+>>> PUT /Consulta/Atualizar
+{"id": 10, "dataConsulta": "", "descricao": "Teste CT001 E2c recusa"}
+<<< HTTP 400
+A data da consulta deve estar entre 09/12/2021 e hoje.
+=== E1 edicao data vazia: APROVADO | 400; banco inalterado
+
+>>> GET /Consulta/Listar?Ativo=true
+<<< HTTP 200
+[{"id":1,"dataConsulta":"2026-12-01","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":2,"dataConsulta":"2026-12-02","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":3,"dataConsulta":"2026-12-08","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","dentistaNome":"Teste CT001 Dentista","status":"Pendente"},{"id":4,"dataConsulta":"2026-12-09","pacienteId":1,"dentistaId":1,"pacienteNome":"Teste CT001 Paciente","denti ...

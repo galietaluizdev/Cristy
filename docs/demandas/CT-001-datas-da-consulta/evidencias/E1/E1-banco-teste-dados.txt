@@ -1,0 +1,7 @@
+banco
+-----
+Cristy_CT001
+Id data Status Ativo tam_descricao paciente dentista
+-- ---- ------ ----- ------------- -------- --------
+1 2026-12-01 Pendente 1 34 Teste CT001 Paciente Teste CT001 Dentista
+2 2026-12-02 Pendente 1 1000 Teste CT001 Paciente Teste CT001 Dentista

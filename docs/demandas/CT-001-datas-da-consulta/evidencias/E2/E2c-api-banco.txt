@@ -1,0 +1,31 @@
+Inicio: 09/12/2026 23:45:20 -0300 ; hoje=2026-12-09 amanha=2026-12-10 limite=2021-12-09 vespera=2021-12-08
+Banco Cristy, somente leitura, contagens (Consultas|Paciente|Dentista|Migrations) antes: 0|0|0|2
+PID da API=53212 ; bancos das sessoes da API antes de qualquer escrita: Cristy_CT001
+
+Consulta de estado: SELECT Id, CONVERT(varchar(10),[Data Consulta],23), PacienteId, DentistaId, Ativo, Status, LEN(Descricao), CONVERT(varchar(16),HASHBYTES('SHA2_256',Descricao),2) FROM Cristy_CT001.dbo.Consultas ORDER BY Id
+
+Estado inicial:
+1|2026-12-01|1|1|1|Pendente|34|66C1C25D562ECB00
+2|2026-12-02|1|1|1|Pendente|1000|451C64BA34D38F80
+3|2026-12-08|1|1|1|Pendente|1018|453F78CF367FC4D3
+4|2026-12-09|1|1|1|Pendente|23|C0F93033B25B1928
+5|2021-12-09|1|1|1|Pendente|25|5DD93C6AA592E43F
+6|2025-03-12|1|1|1|Pendente|32|7E39A6A61E637314
+7|2020-03-10|1|1|1|Pendente|33|BC79900C4BA5DC0A
+8|2026-12-09|1|1|1|Pendente|35|6E1DA1C50321BC39
+9|2026-12-09|1|1|1|Pendente|1125|3614C29649578C4B
+
+Estado final:
+1|2026-12-01|1|1|1|Pendente|34|66C1C25D562ECB00
+2|2026-12-02|1|1|1|Pendente|1000|451C64BA34D38F80
+3|2026-12-08|1|1|1|Pendente|1018|453F78CF367FC4D3
+4|2026-12-09|1|1|1|Pendente|23|C0F93033B25B1928
+5|2021-12-09|1|1|1|Pendente|25|5DD93C6AA592E43F
+6|2025-03-12|1|1|1|Pendente|32|7E39A6A61E637314
+7|2020-03-10|1|1|1|Pendente|33|BC79900C4BA5DC0A
+8|2026-12-09|1|1|1|Pendente|35|6E1DA1C50321BC39
+9|2026-12-09|1|1|1|Pendente|1125|3614C29649578C4B
+10|2026-12-09|1|1|1|Pendente|15|56E5AA57502BD40F
+Bancos das sessoes da API ao final: Cristy_CT001
+Banco Cristy, somente leitura, contagens depois: 0|0|0|2
+Processo iniciado encerrado; porta 5219 livre

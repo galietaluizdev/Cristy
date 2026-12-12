@@ -1,0 +1,80 @@
+// E9, T4. Programa temporario (fora do repositorio): importa dataConsulta.js (caminho no primeiro argumento)
+// com o relogio simulado, trocando o Date global.
+import { pathToFileURL } from "node:url";
+
+const DateReal = Date;
+let instante = 0;
+globalThis.Date = class extends DateReal {
+  constructor(...a) { if (a.length === 0) super(instante); else super(...a); }
+  static now() { return instante; }
+};
+
+const { obterErroData, obterAjudaData } = await import(pathToFileURL(process.argv[2]).href);
+
+const INFORME = "Informe a data da consulta.";
+const FUTURA = "A data da consulta não pode ser futura.";
+const anterior = (l) => `A data da consulta não pode ser anterior a ${l}.`;
+const ajuda = (l) => `Informe uma data entre ${l} e hoje.`;
+
+let total = 0, falhas = 0;
+function conferir(rotulo, obtido, esperado) {
+  total++;
+  const ok = obtido === esperado;
+  if (!ok) falhas++;
+  console.log(`${rotulo} | esperado ${JSON.stringify(esperado)} | obtido ${JSON.stringify(obtido)} | ${ok ? "APROVADO" : "FALHOU"}`);
+}
+function relogio(utc) {
+  instante = DateReal.parse(utc);
+  console.log(`--- relogio ${utc}`);
+}
+const erro = (ca, data, original, esperado) =>
+  conferir(`${ca} | obterErroData(${JSON.stringify(data)}${original === undefined ? "" : ", original " + JSON.stringify(original)})`,
+    obterErroData(data, original), esperado);
+const texto = (ca, esperado) => conferir(`${ca} | obterAjudaData()`, obterAjudaData(), esperado);
+
+// limite, vespera, hoje e amanha: sem original (cadastro) e com outra original (edicao com data trocada)
+function bordas(ca, d, limiteTexto) {
+  texto("CA-17 " + ca, ajuda(limiteTexto));
+  for (const original of [undefined, d.original]) {
+    erro(ca, d.limite, original, "");
+    erro(ca, d.vespera, original, anterior(limiteTexto));
+    erro(ca, d.hoje, original, "");
+    erro(ca, d.amanha, original, FUTURA);
+    erro(ca, "", original, INFORME);
+  }
+}
+
+const base = { vespera: "2021-12-07", limite: "2021-12-08", hoje: "2026-12-08", amanha: "2026-12-09", original: "2026-12-01" };
+
+relogio("2026-12-08T15:00:00Z");
+bordas("CA-02/03/04", base, "08/12/2021");
+// original mantida
+erro("CA-10", "2020-03-10", "2020-03-10", "");
+erro("CA-10", "2021-12-07", "2021-12-07", "");
+erro("CA-03 (original antiga trocada)", "2020-03-11", "2020-03-10", anterior("08/12/2021"));
+erro("CA-13", "2027-01-15", "2027-01-15", FUTURA);
+erro("CA-02 (original futura, outra futura)", "2027-01-16", "2027-01-15", FUTURA);
+erro("CA-13 (futura trocada para hoje)", "2026-12-08", "2027-01-15", "");
+erro("CA-02 (amanha mantida)", "2026-12-09", "2026-12-09", FUTURA);
+// ano com mais de quatro digitos e ano incompleto
+for (const original of [undefined, "2026-12-01"]) {
+  erro("ano de 5 digitos", "12026-12-08", original, FUTURA);
+  erro("ano de 5 digitos", "20261-01-01", original, FUTURA);
+  erro("ano de 6 digitos", "275760-09-13", original, FUTURA);
+  erro("ano parcial 0002", "0002-12-08", original, anterior("08/12/2021"));
+  erro("ano parcial 0202", "0202-12-08", original, anterior("08/12/2021"));
+}
+erro("ano de 5 digitos mantido como original", "12026-12-08", "12026-12-08", FUTURA);
+
+relogio("2028-02-29T15:00:00Z");
+bordas("CA-06", { vespera: "2023-02-27", limite: "2023-02-28", hoje: "2028-02-29", amanha: "2028-03-01", original: "2028-02-01" }, "28/02/2023");
+
+relogio("2026-12-09T01:00:00Z");
+bordas("CA-07", base, "08/12/2021");
+
+relogio("2027-01-04T15:00:00Z");
+bordas("CA-08", { vespera: "2022-01-03", limite: "2022-01-04", hoje: "2027-01-04", amanha: "2027-01-05", original: "2026-12-28" }, "04/01/2022");
+erro("CA-08 (original mantida)", "2026-12-28", "2026-12-28", "");
+
+console.log(`T4: casos ${total}; aprovados ${total - falhas}; falhas ${falhas}`);
+process.exitCode = falhas === 0 ? 0 : 1;

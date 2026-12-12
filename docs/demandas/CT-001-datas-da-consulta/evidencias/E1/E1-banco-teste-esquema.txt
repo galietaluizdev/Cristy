@@ -1,0 +1,32 @@
+banco
+-----
+Cristy_CT001
+MigrationId
+-----------
+20261101051042_Initial
+20261101161832_ValidacaoCRO
+TABLE_NAME COLUMN_NAME DATA_TYPE CHARACTER_MAXIMUM_LENGTH
+---------- ----------- --------- ------------------------
+Consultas Id int NULL
+Consultas Data Consulta date NULL
+Consultas PacienteId int NULL
+Consultas DentistaId int NULL
+Consultas Descricao nvarchar -1
+Consultas Historico nvarchar -1
+Consultas Informacoes Relevantes nvarchar -1
+Consultas Status nvarchar 20
+Consultas Ativo bit NULL
+Dentista Id int NULL
+Dentista CRO nvarchar 20
+Dentista Especialidade nvarchar 50
+Dentista Ativo bit NULL
+Dentista Nome nvarchar -1
+Dentista Email nvarchar -1
+Dentista Telefone nvarchar -1
+Dentista DataDeNascimento date NULL
+Paciente Id int NULL
+Paciente Ativo bit NULL
+Paciente Nome nvarchar -1
+Paciente Email nvarchar -1
+Paciente Telefone nvarchar -1
+Paciente DataDeNascimento date NULL

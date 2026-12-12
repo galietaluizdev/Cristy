@@ -69,6 +69,9 @@ export function ConsultaDetalhada() {
                 {consultaExibir?.dataConsulta &&
                   new Date(consultaExibir.dataConsulta).toLocaleDateString(
                     "pt-BR",
+                    {
+                      timeZone: "UTC",
+                    },
                   )}
               </span>
             </Col>

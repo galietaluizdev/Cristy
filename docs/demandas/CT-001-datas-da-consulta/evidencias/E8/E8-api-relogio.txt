@@ -1,0 +1,25 @@
+Programa temporario (fora do repositorio) sobre Cristy.Aplicacao.dll compilada; relogio e repositorios falsos; sem banco.
+Saida 0
+
+Fuso resolvido: America/Sao_Paulo; deslocamento em 08/12/2026: -03:00:00
+CA-01 | relogio 2026-12-08 15:00Z | cadastro | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-01 | relogio 2026-12-08 15:00Z | cadastro | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-05 | relogio 2026-12-08 15:00Z | cadastro | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-05 | relogio 2026-12-08 15:00Z | cadastro | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-09 | relogio 2026-12-08 15:00Z | edicao de 10/03/2025 | data 12/03/2025 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-10 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 10/03/2020 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-11 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 11/03/2020 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-14 | relogio 2026-12-08 15:00Z | edicao de 15/01/2027 | data 15/01/2027 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-15 | relogio 2026-12-08 15:00Z | edicao de 15/01/2027 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 28/02/2023 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 27/02/2023 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | APROVADO
+CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 28/02/2023 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 27/02/2023 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | APROVADO
+CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | APROVADO
+CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 28/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | APROVADO
+Total 20; falhas 0

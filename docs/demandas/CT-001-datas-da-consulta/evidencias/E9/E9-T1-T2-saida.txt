@@ -1,0 +1,51 @@
+Programa temporario (fora do repositorio) sobre Cristy.Aplicacao.dll compilada do codigo atual; relogio e repositorios falsos; sem banco.
+Saida 0
+
+Fuso resolvido: America/Sao_Paulo
+--- T1: consultas antiga (10/03/2020) e futura (15/01/2027); hoje 08/12/2026, limite 08/12/2021
+T1 CA-10 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 10/03/2020 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 10/03/2020 'Teste CT001 E9 alterada' | APROVADO
+T1 CA-11 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 11/03/2020 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 10/03/2020 'Teste CT001 original' | APROVADO
+T1 CA-11 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 09/03/2020 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 10/03/2020 'Teste CT001 original' | APROVADO
+T1 CA-11 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 10/03/2020 'Teste CT001 original' | APROVADO
+T1 CA-09 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2021 'Teste CT001 E9 alterada' | APROVADO
+T1 CA-09 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T1 CA-11 | relogio 2026-12-08 15:00Z | edicao de 10/03/2020 | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 10/03/2020 'Teste CT001 original' | APROVADO
+T1 CA-14 | relogio 2026-12-08 15:00Z | edicao de 15/01/2027 | data 15/01/2027 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 15/01/2027 'Teste CT001 original' | APROVADO
+T1 CA-14 | relogio 2026-12-08 15:00Z | edicao de 15/01/2027 | data 16/01/2027 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 15/01/2027 'Teste CT001 original' | APROVADO
+T1 CA-15 | relogio 2026-12-08 15:00Z | edicao de 15/01/2027 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+--- T2: limite, vespera do limite, hoje e amanha, no cadastro e na edicao
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | cadastro | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2021 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | cadastro | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | cadastro | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | cadastro | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2021 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 01/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-01/05 | relogio 2026-12-08 15:00Z | edicao de 01/12/2026 | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 01/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 28/02/2023 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 28/02/2023 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 27/02/2023 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 29/02/2028 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 29/02/2028 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | cadastro | data 01/03/2028 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 28/02/2023 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 28/02/2023 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 27/02/2023 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | registro depois: 01/02/2028 'Teste CT001 original' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 29/02/2028 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 29/02/2028 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-06 | relogio 2028-02-29 15:00Z | edicao de 01/02/2028 | data 01/03/2028 | esperado recusa | obtido A data da consulta deve estar entre 28/02/2023 e hoje. | gravacoes 0 | registro depois: 01/02/2028 'Teste CT001 original' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2021 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | cadastro | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 08/12/2021 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2021 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 07/12/2021 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 01/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 08/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 08/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-07 | relogio 2026-12-09 01:00Z | edicao de 01/12/2026 | data 09/12/2026 | esperado recusa | obtido A data da consulta deve estar entre 08/12/2021 e hoje. | gravacoes 0 | registro depois: 01/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | cadastro | data 04/01/2022 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 04/01/2022 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | cadastro | data 03/01/2022 | esperado recusa | obtido A data da consulta deve estar entre 04/01/2022 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | cadastro | data 04/01/2027 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 04/01/2027 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | cadastro | data 05/01/2027 | esperado recusa | obtido A data da consulta deve estar entre 04/01/2022 e hoje. | gravacoes 0 | registro depois: nenhum registro | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 04/01/2022 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 04/01/2022 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 03/01/2022 | esperado recusa | obtido A data da consulta deve estar entre 04/01/2022 e hoje. | gravacoes 0 | registro depois: 28/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 04/01/2027 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 04/01/2027 'Teste CT001 E9 alterada' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 05/01/2027 | esperado recusa | obtido A data da consulta deve estar entre 04/01/2022 e hoje. | gravacoes 0 | registro depois: 28/12/2026 'Teste CT001 original' | APROVADO
+T2 CA-08 | relogio 2027-01-04 15:00Z | edicao de 28/12/2026 | data 28/12/2026 | esperado aceita | obtido (sem erro) | gravacoes 1 | registro depois: 28/12/2026 'Teste CT001 E9 alterada' | APROVADO
+T1: casos 10; aprovados 10; falhas 0
+T2: casos 33; aprovados 33; falhas 0

@@ -1,0 +1,5 @@
+Type: Cristy.Repositorio.Contexto.CristyContext
+Provider name: Microsoft.EntityFrameworkCore.SqlServer
+Database name: Cristy_CT001
+Data source: <omitido>
+Options: EngineType=SqlServer

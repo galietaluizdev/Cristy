@@ -1,0 +1,118 @@
+# E9, T3. Programa temporario (fora do repositorio): HTTP real contra a API em Development, so pedidos que devem ser recusados.
+# Parametros: pasta com a API compilada; appsettings.Development.json local (so o nome do banco e trocado); porta.
+param([string]$PastaApi, [string]$Config, [int]$Porta)
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Net.Http
+$Banco = 'Cristy_CT001'
+
+$json = Get-Content -LiteralPath $Config -Raw -Encoding UTF8 | ConvertFrom-Json
+$cs = New-Object System.Data.SqlClient.SqlConnectionStringBuilder($json.ConnectionStrings.Default)
+$cs['Initial Catalog'] = $Banco
+
+function Invoke-Consulta([string]$sql) {
+  $con = New-Object System.Data.SqlClient.SqlConnection($cs.ConnectionString)
+  $con.Open()
+  try {
+    $cmd = $con.CreateCommand(); $cmd.CommandText = $sql
+    $r = $cmd.ExecuteReader()
+    while ($r.Read()) { (0..($r.FieldCount - 1) | ForEach-Object { [string]$r.GetValue($_) }) -join '|' }
+    $r.Close()
+  } finally { $con.Close() }
+}
+# todas as linhas e colunas de Consultas, resumidas por hash (sem expor o conteudo)
+$sqlEstado = "SELECT c.Id, CONVERT(varchar(10), c.[Data Consulta], 23), c.Ativo, c.Status, LEN(c.Descricao), CONVERT(varchar(16), HASHBYTES('SHA2_256', CONVERT(nvarchar(max), (SELECT c.* FOR XML RAW, BINARY BASE64))), 2) FROM Consultas c ORDER BY c.Id"
+function Get-Estado { (Invoke-Consulta $sqlEstado) -join "`n" }
+
+if (Get-NetTCPConnection -LocalPort $Porta -State Listen -ErrorAction SilentlyContinue) { throw "porta $Porta ocupada" }
+
+$env:ConnectionStrings__Default = $cs.ConnectionString
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+$env:ASPNETCORE_URLS = "http://localhost:$Porta"
+$log = Join-Path $PSScriptRoot 'api-saida.log'
+$api = Start-Process dotnet -ArgumentList "`"$PastaApi\Cristy.API.dll`"" -WorkingDirectory $PastaApi -PassThru -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError (Join-Path $PSScriptRoot 'api-erro.log')
+$http = New-Object System.Net.Http.HttpClient
+$base = "http://localhost:$Porta"
+$total = 0; $falhas = 0
+try {
+  $no_ar = $false
+  foreach ($i in 1..60) {
+    Start-Sleep -Milliseconds 500
+    if ($api.HasExited) { break }
+    if (Get-NetTCPConnection -LocalPort $Porta -State Listen -ErrorAction SilentlyContinue) { $no_ar = $true; break }
+  }
+  if (-not $no_ar) { throw 'a API nao subiu' }
+  "API propria em Development na porta $Porta (a 5219 estava ocupada por processo anterior, que nao recebeu pedidos)"
+
+  # confirmacao do destino antes de qualquer pedido de escrita
+  $lista = $http.GetAsync("$base/Consulta/Listar?Ativo=true").Result
+  "GET /Consulta/Listar -> HTTP $([int]$lista.StatusCode)"
+  $sessoes = @(Invoke-Consulta "SELECT DISTINCT DB_NAME(database_id) FROM sys.dm_exec_sessions WHERE host_process_id = $($api.Id) AND is_user_process = 1")
+  "Bancos das sessoes do processo da API: $($sessoes -join ', ')"
+  if ($sessoes.Count -ne 1 -or $sessoes[0] -ne $Banco) { throw 'destino nao confirmado; nenhum pedido de escrita enviado' }
+
+  $fuso = [TimeZoneInfo]::FindSystemTimeZoneById('E. South America Standard Time')
+  $hoje = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::UtcNow, $fuso).Date
+  $limite = $hoje.AddYears(-5).ToString('dd/MM/yyyy', [Globalization.CultureInfo]::InvariantCulture)
+  $esperada = "A data da consulta deve estar entre $limite e hoje."
+  $ids = @(Invoke-Consulta "SELECT TOP 1 Id, PacienteId, DentistaId FROM Consultas WHERE Descricao LIKE N'Teste CT001%' AND Ativo = 1 ORDER BY Id")[0].Split('|')
+  $idConsulta = $ids[0]; $paciente = $ids[1]; $dentista = $ids[2]
+  "Hoje (Brasilia): $($hoje.ToString('yyyy-MM-dd')); mensagem esperada: $esperada"
+  "Consulta usada na edicao: id $idConsulta (registro de teste)"
+  $inicial = Get-Estado
+  ""
+  "Estado inicial de Consultas (Id|Data|Ativo|Status|tam|hash da linha):"
+  $inicial
+
+  $casos = @(
+    @('omitida', $null),
+    @('null', 'null'),
+    @('vazia', '""'),
+    @('incompleta AAAA-MM', '"2026-12"'),
+    @('incompleta AAAA-MM-', '"2026-12-"'),
+    @('inexistente 30/02', '"2026-02-30"'),
+    @('numero', '20261209'),
+    @('objeto', '{"ano":2026,"mes":12,"dia":9}'),
+    @('lista', '["2026-12-09"]')
+  )
+  foreach ($c in $casos) {
+    foreach ($op in 'cadastro', 'edicao') {
+      $campo = if ($null -eq $c[1]) { '' } else { "`"dataConsulta`":$($c[1])," }
+      if ($op -eq 'cadastro') {
+        $metodo = 'POST'; $rota = '/Consulta/Cadastrar'
+        $corpo = "{$campo`"pacienteId`":$paciente,`"dentistaId`":$dentista,`"descricao`":`"Teste CT001 E9-T3 recusa`"}"
+      } else {
+        $metodo = 'PUT'; $rota = '/Consulta/Atualizar'
+        $corpo = "{`"id`":$idConsulta,$campo`"descricao`":`"Teste CT001 E9-T3 recusa`"}"
+      }
+      $antes = Get-Estado
+      $req = New-Object System.Net.Http.HttpRequestMessage((New-Object System.Net.Http.HttpMethod($metodo)), "$base$rota")
+      $req.Content = New-Object System.Net.Http.StringContent($corpo, [Text.Encoding]::UTF8, 'application/json')
+      $res = $http.SendAsync($req).Result
+      $status = [int]$res.StatusCode
+      $texto = $res.Content.ReadAsStringAsync().Result
+      $igual = (Get-Estado) -ceq $antes
+      $ok = $status -eq 400 -and $texto -ceq $esperada -and $igual
+      $total++; if (-not $ok) { $falhas++ }
+      ""
+      ">>> $metodo $rota"
+      $corpo
+      "<<< HTTP $status"
+      $texto
+      "=== CA-20 $($c[0]) [$op] $(if ($ok) {'APROVADO'} else {'FALHOU'}) | banco $(if ($igual) {'inalterado'} else {'ALTERADO'})"
+    }
+  }
+  $final = Get-Estado
+  ""
+  "Estado final de Consultas:"
+  $final
+  "Estado final igual ao inicial: $(if ($final -ceq $inicial) {'sim'} else {'NAO'})"
+  "Linhas com a marca E9-T3 no banco: $(@(Invoke-Consulta "SELECT COUNT(*) FROM Consultas WHERE Descricao LIKE N'Teste CT001 E9-T3%'")[0])"
+  "T3: casos $total; aprovados $($total - $falhas); falhas $falhas"
+}
+finally {
+  $http.Dispose()
+  if (-not $api.HasExited) { Stop-Process -Id $api.Id -Force; $api.WaitForExit() }
+  Remove-Item Env:ConnectionStrings__Default, Env:ASPNETCORE_ENVIRONMENT, Env:ASPNETCORE_URLS
+  Start-Sleep -Milliseconds 500
+  "API do teste encerrada; porta $Porta $(if (Get-NetTCPConnection -LocalPort $Porta -State Listen -ErrorAction SilentlyContinue) {'OCUPADA'} else {'livre'})"
+}

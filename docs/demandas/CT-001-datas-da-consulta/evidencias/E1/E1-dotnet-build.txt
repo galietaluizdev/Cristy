@@ -1,0 +1,42 @@
+  Determinando os projetos a serem restaurados...
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1902: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1903: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-846f-f764-76mx [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+  Todos os projetos estão atualizados para restauração.
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1902: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1903: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-846f-f764-76mx
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Entidades\Consulta.cs(14,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Entidades\Consulta.cs(15,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Interfaces\IBaseRepositorio.cs(8,15): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Interfaces\IConsultaRepositorio.cs(8,20): warning CS0108: "IConsultaRepositorio.ObterAsync(int)" oculta o membro herdado "IBaseRepositorio<Consulta>.ObterAsync(int)". Use a nova palavra-chave se foi pretendido ocultar. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+  Cristy.Dominio -> C:\- Cristy\- Cristy Back\Cristy.Dominio\bin\Debug\net10.0\Cristy.Dominio.dll
+C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Models\Consulta\Resposta\ConsultaRespostaDTO.cs(16,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Cristy.Aplicacao.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Models\Consulta\Resposta\ConsultaRespostaDTO.cs(17,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Cristy.Aplicacao.csproj]
+  Cristy.Aplicacao -> C:\- Cristy\- Cristy Back\Cristy.Aplicacao\bin\Debug\net10.0\Cristy.Aplicacao.dll
+  Cristy.Repositorio -> C:\- Cristy\- Cristy Back\Cristy.Repositorio\bin\Debug\net10.0\Cristy.Repositorio.dll
+  Cristy.API -> C:\- Cristy\- Cristy Back\Cristy.API\bin\Debug\net10.0\Cristy.API.dll
+
+Compilação com êxito.
+
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1902: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1903: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-846f-f764-76mx [C:\- Cristy\- Cristy Back\- Cristy Back.slnx]
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
+C:\- Cristy\- Cristy Back\Cristy.Repositorio\Cristy.Repositorio.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1902: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
+C:\- Cristy\- Cristy Back\Cristy.API\Cristy.API.csproj : warning NU1903: O pacote 'System.Security.Cryptography.Pkcs' 9.0.11 tem uma alta vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-846f-f764-76mx
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Entidades\Consulta.cs(14,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Entidades\Consulta.cs(15,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Interfaces\IBaseRepositorio.cs(8,15): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Dominio\Interfaces\IConsultaRepositorio.cs(8,20): warning CS0108: "IConsultaRepositorio.ObterAsync(int)" oculta o membro herdado "IBaseRepositorio<Consulta>.ObterAsync(int)". Use a nova palavra-chave se foi pretendido ocultar. [C:\- Cristy\- Cristy Back\Cristy.Dominio\Cristy.Dominio.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Models\Consulta\Resposta\ConsultaRespostaDTO.cs(16,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Cristy.Aplicacao.csproj]
+C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Models\Consulta\Resposta\ConsultaRespostaDTO.cs(17,18): warning CS8632: A anotação para tipos de referência anuláveis deve ser usada apenas em código em um contexto de anotações '#nullable'. [C:\- Cristy\- Cristy Back\Cristy.Aplicacao\Cristy.Aplicacao.csproj]
+    14 Aviso(s)
+    0 Erro(s)
+
+Tempo Decorrido 00:00:09.60
+exit=0

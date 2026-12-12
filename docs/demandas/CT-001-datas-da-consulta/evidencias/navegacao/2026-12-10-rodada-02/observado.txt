@@ -1,0 +1,62 @@
+Navegação CT-001, rodada 02. Sessão principal, Playwright MCP, navegador visível.
+Data real 10/12/2026 (a partir de 00:30, Brasília). pt-BR, America/Sao_Paulo, 1366x768.
+Código: HEAD 2a8aabc. API em Development e web em Vite, banco Cristy_CT001.
+
+Massa preparada antes: consultas 11 e 13 (2027-01-15) e 12 (2020-03-10), criadas pela API e ajustadas por UPDATE só em Cristy_CT001.
+
+Mensagens: [F]="A data da consulta não pode ser futura."  [L]="A data da consulta não pode ser anterior a 10/12/2021."  [V]="Informe a data da consulta."  [-]=sem mensagem
+
+CADASTRO (nenhum envio nos casos abaixo)
+- ajuda ao abrir: "Informe uma data entre 10/12/2021 e hoje."
+- 11/12/2026 ao sair do campo: [F]; ao clicar em Salvar com os outros campos vazios: [F]
+- corrigida para 10/12/2026 e saiu do campo: [-]
+- 09/12/2021: [L]; 10/12/2021: [-]
+- vazia ao sair: [V]; vazia direto no Salvar: [V]
+- só o dia digitado: ao sair [V]; no Salvar [V] e o campo tem validação nativa "Insira um valor válido. O campo está incompleto ou tem uma data inválida." (a mensagem nativa foi lida pela API do navegador; o balão não aparece em captura)
+- clique em Salvar com o foco ainda na data (11/12/2026): [F], primeiro clique, sem envio
+- formulário completo: 11/12/2026 [F]; 09/12/2021 [L]; vazia [V]; permaneceu em /consulta/novo
+
+CADASTRO (gravações)
+- 10/12/2026: POST 200, voltou para a lista (id 14)
+- 10/12/2021: POST 200 (id 15)
+- 10/12/2026 com descrição de mais de 1000 caracteres: POST 200 (id 16), como no ponto de partida (T2 da rodada 01)
+
+LISTA E DETALHE
+- consulta 1: lista 01/12/2026, detalhe 01/12/2026, edição 2026-12-01 (rodada 01: detalhe 30/11/2026)
+- consulta 11 (futura): lista 15/01/2027, detalhe 15/01/2027
+
+EDIÇÃO
+- ajuda: "Informe uma data entre 10/12/2021 e hoje."
+- consulta 4: 11/12/2026 [F]; 09/12/2021 [L]; vazia [V]; corrigida 09/12/2026 [-]; os três inválidos também ao clicar em Salvar, sem PUT
+- consulta 4, apagado só um segmento da data carregada (tecla Delete): [V], valor vazio, não restaurou; Salvar: sem PUT
+- consulta 4, descrição vazia: Salvar desabilitado
+- consulta 12 (2020-03-10): ao abrir [-]; trocada para 01/01/2019: [L] e Salvar sem PUT; voltou para a original: [-]; só a descrição alterada: PUT 200 mantendo 2020-03-10
+- consulta 6 (2025-03-12): só a descrição alterada: PUT 200
+- consulta 11 (15/01/2027): [F] ao abrir; Salvar após alterar a descrição: [F], sem PUT
+- consulta 13 (15/01/2027): [F] ao abrir; corrigida para 10/12/2026: [-]; PUT 200
+- recarregar a edição da consulta 11: dados e [F] de volta; voltar do navegador: /consultas
+
+DATA SIMULADA NO NAVEGADOR (page.clock), só mensagens e ajuda no cadastro, nenhum envio
+- 29/02/2028: ajuda "entre 28/02/2023 e hoje"; 28/02/2023 [-]; 27/02/2023 [L: 28/02/2023]; 29/02/2028 [-]; 01/03/2028 [F]
+- 2026-12-11T02:30Z (10/12 23h30 em Brasília): ajuda "entre 10/12/2021 e hoje"; 10/12/2026 [-]; 11/12/2026 [F]; 10/12/2021 [-]; 09/12/2021 [L]
+- 04/01/2027: ajuda "entre 04/01/2022 e hoje"; 10/12/2026 [-]; 04/01/2022 [-]; 03/01/2022 [L: 04/01/2022]; 05/01/2027 [F]
+
+BANCO AO FINAL (id | data | tamanho da descrição)
+1|2026-12-01|34  2|2026-12-02|1000  3|2026-12-08|1018  4|2026-12-09|23  5|2021-12-09|25  6|2025-03-12|28
+7|2020-03-10|33  8|2026-12-09|35  9|2026-12-09|1125  10|2026-12-09|15  11|2027-01-15|22  12|2020-03-10|32
+13|2026-12-10|36  14|2026-12-10|20  15|2021-12-10|22  16|2026-12-10|1022
+A consulta 11 manteve data e descrição (tentativa recusada não gravou).
+
+CONSOLE
+- 9 avisos "Each child in a list should have a unique key" e 2 "Expected listener to be a function... onClick string". Nenhum erro de rede ou de gravação.
+
+LIMITES
+- Um navegador (Chromium), um tamanho de janela. Celular não verificado.
+- A rodada de edição foi repetida: a primeira execução do roteiro parou após a primeira gravação (a tela redireciona e o roteiro tentou ler o campo). Por isso há dois PUT na consulta 12.
+- CA-06 a 08: simulação só na tela; a API não teve o relógio simulado por HTTP.
+
+COMPLEMENTO (mesma data, servidores reiniciados)
+- Massa criada pela API: consulta 17 (2025-03-10) e consulta 18 (2026-12-01).
+- CA-09 completo na tela: consulta 17 aberta com 10/03/2025, sem mensagem; data para 12/03/2025 e descrição alterada: PUT 200; a lista passou a mostrar 12/03/2025 (capturas 19 e 20).
+- CA-08, equivalente: com o relógio do navegador em 04/01/2027, edição da consulta 18 (2026-12-01, e não 28/12/2026, que a API real recusaria como futura): ajuda "entre 04/01/2022 e hoje", sem mensagem, só a descrição alterada: PUT 200 (captura 21). A API não estava com o relógio simulado.
+- Sobre o console: a contagem de 9 e 2 avisos é do listener, acumulada em todas as telas; o console.log salvo pela ferramenta traz 5 e 2.

@@ -1,0 +1,10 @@
+Comando (em Cristy.API): dotnet run --no-build --launch-profile http   (ASPNETCORE_ENVIRONMENT=Development, banco de teste)
+Codigo de saida: 3762504530
+Porta 5219 depois: livre
+
+Trechos da saida (filtrados):
+Using launch settings from <raiz>\- Cristy Back\Cristy.API\Properties\launchSettings.json...
+Unhandled exception. System.AggregateException: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory Lifetime: Singleton ImplementationType: Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory': Cannot consume scoped service 'System.TimeProvider' from singleton 'Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory'.)
+ ---> System.InvalidOperationException: Error while validating the service descriptor 'ServiceType: Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory Lifetime: Singleton ImplementationType: Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory': Cannot consume scoped service 'System.TimeProvider' from singleton 'Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory'.
+ ---> System.InvalidOperationException: Cannot consume scoped service 'System.TimeProvider' from singleton 'Microsoft.AspNetCore.Server.Kestrel.Core.Internal.PinnedBlockMemoryPoolFactory'.
+   at Program.<Main>$(String[] args) in <raiz>\- Cristy Back\Cristy.API\Program.cs:line 41

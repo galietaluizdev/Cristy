@@ -1,0 +1,92 @@
+// Programa temporario (fora do repositorio): chama ConsultaAplicacao com relogio e repositorios falsos.
+using System.Globalization;
+using Cristy.Aplicacao;
+using Cristy.Aplicacao.Models.Consulta.Requisicao;
+using Cristy.Dominio.Entidades;
+using Cristy.Dominio.Interfaces;
+
+var falhas = 0; var total = 0;
+const string Desc = "Teste CT001 relogio";
+static DateOnly D(string s) => DateOnly.ParseExact(s, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+// utc: instante do relogio falso; gravada: null = cadastro, senao edicao de consulta com essa data
+async Task Caso(string ca, string utc, string gravada, string informada, bool aceita, string limite, string descricao = Desc)
+{
+    total++;
+    var instante = DateTimeOffset.Parse(utc, CultureInfo.InvariantCulture);
+    var consultas = new Consultas();
+    if (gravada != null) consultas.Dados = new Consulta { Id = 1, DataConsulta = D(gravada), PacienteId = 1, DentistaId = 1, Descricao = "Teste CT001 original" };
+    var app = new ConsultaAplicacao(consultas, new Dentistas(), new Pacientes(), new Relogio(instante));
+    var msg = "(sem erro)";
+    try
+    {
+        if (gravada == null) await app.CadastrarAsync(new ConsultaCadastrarDTO { DataConsulta = D(informada), PacienteId = 1, DentistaId = 1, Descricao = descricao });
+        else await app.AtualizarAsync(new ConsultaAtualizarDTO { Id = 1, DataConsulta = D(informada), Descricao = descricao });
+    }
+    catch (Exception ex) { msg = ex.Message; }
+    var ok = aceita
+        ? msg == "(sem erro)" && consultas.Gravacoes == 1 && consultas.Dados.DataConsulta == D(informada) && consultas.Dados.Descricao == descricao
+        : msg == $"A data da consulta deve estar entre {limite} e hoje." && consultas.Gravacoes == 0;
+    if (!ok) falhas++;
+    Console.WriteLine($"{ca} | relogio {instante.UtcDateTime:yyyy-MM-dd HH:mm}Z | {(gravada == null ? "cadastro" : "edicao de " + gravada)} | data {informada} | esperado {(aceita ? "aceita" : "recusa")} | obtido {msg} | gravacoes {consultas.Gravacoes} | {(ok ? "APROVADO" : "FALHOU")}");
+}
+
+var fuso = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+Console.WriteLine($"Fuso resolvido: {fuso.Id}; deslocamento em 08/12/2026: {fuso.GetUtcOffset(new DateTime(2026, 12, 8, 22, 0, 0))}");
+
+const string Hoje0812 = "2026-12-08T15:00:00Z"; // 12h de Brasilia
+const string Lim0812 = "08/12/2021";
+await Caso("CA-01", Hoje0812, null, "08/12/2026", true, Lim0812);
+await Caso("CA-01", Hoje0812, null, "08/12/2021", true, Lim0812);
+await Caso("CA-05", Hoje0812, null, "09/12/2026", false, Lim0812);
+await Caso("CA-05", Hoje0812, null, "07/12/2021", false, Lim0812);
+await Caso("CA-05", Hoje0812, "01/12/2026", "09/12/2026", false, Lim0812);
+await Caso("CA-05", Hoje0812, "01/12/2026", "07/12/2021", false, Lim0812);
+await Caso("CA-09", Hoje0812, "10/03/2025", "12/03/2025", true, Lim0812);
+await Caso("CA-10", Hoje0812, "10/03/2020", "10/03/2020", true, Lim0812);
+await Caso("CA-11", Hoje0812, "10/03/2020", "11/03/2020", false, Lim0812);
+await Caso("CA-14", Hoje0812, "15/01/2027", "15/01/2027", false, Lim0812);
+await Caso("CA-15", Hoje0812, "15/01/2027", "08/12/2026", true, Lim0812);
+
+const string Bissexto = "2028-02-29T15:00:00Z";
+await Caso("CA-06", Bissexto, null, "28/02/2023", true, "28/02/2023");
+await Caso("CA-06", Bissexto, null, "27/02/2023", false, "28/02/2023");
+await Caso("CA-06", Bissexto, "01/02/2028", "28/02/2023", true, "28/02/2023");
+await Caso("CA-06", Bissexto, "01/02/2028", "27/02/2023", false, "28/02/2023");
+
+const string Noite = "2026-12-09T01:00:00Z"; // 22h de 08/12 em Brasilia
+await Caso("CA-07", Noite, null, "08/12/2026", true, Lim0812);
+await Caso("CA-07", Noite, null, "09/12/2026", false, Lim0812);
+await Caso("CA-07", Noite, "01/12/2026", "08/12/2026", true, Lim0812);
+await Caso("CA-07", Noite, "01/12/2026", "09/12/2026", false, Lim0812);
+
+const string Jan2027 = "2027-01-04T15:00:00Z";
+await Caso("CA-08", Jan2027, "28/12/2026", "28/12/2026", true, "04/01/2022", "Teste CT001 descricao alterada");
+
+Console.WriteLine($"Total {total}; falhas {falhas}");
+return falhas == 0 ? 0 : 1;
+
+class Relogio(DateTimeOffset agora) : TimeProvider { public override DateTimeOffset GetUtcNow() => agora; }
+
+class Falso<T> : IBaseRepositorio<T> where T : EntidadeBase
+{
+    public Task<int> CadastrarAsync(T e) => throw new NotSupportedException();
+    public Task<T> ObterAsync(int id) => throw new NotSupportedException();
+    public Task<IEnumerable<T>> ListarAsync(bool a) => throw new NotSupportedException();
+    public Task AtualizarAsync(T e) => throw new NotSupportedException();
+    public Task<bool> ExisteAsync(int id) => Task.FromResult(true);
+}
+class Dentistas : Falso<Dentista>, IDentistaRepositorio { public Task<bool> CroJaCadastradoAsync(string cro, int id) => Task.FromResult(false); }
+class Pacientes : Falso<Paciente>, IPacienteRepositorio { }
+
+class Consultas : IConsultaRepositorio
+{
+    public Consulta Dados; public int Gravacoes;
+
+    public Task<int> CadastrarAsync(Consulta e) { Gravacoes++; Dados = e; return Task.FromResult(1); }
+    public Task<Consulta> ObterAsync(int id) => Task.FromResult(Dados);
+    public Task<IEnumerable<Consulta>> ListarAsync(bool a) => throw new NotSupportedException();
+    public Task<IEnumerable<Consulta>> ListarResumoAsync(bool a) => throw new NotSupportedException();
+    public Task AtualizarAsync(Consulta e) { Gravacoes++; Dados = e; return Task.CompletedTask; }
+    public Task<bool> ExisteAsync(int id) => Task.FromResult(true);
+}

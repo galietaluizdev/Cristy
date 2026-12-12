@@ -1,0 +1,3 @@
+Arquivos: README.md, docs/backlog.md, docs/regras.md, docs/product.md, docs/architecture.md, docs/ui.md, docs/index.md
+Links locais conferidos: 236
+Quebrados: 0

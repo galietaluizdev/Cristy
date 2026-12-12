@@ -1,0 +1,6 @@
+Padrão: ano atual|ano vigente|um ano atrás|1 ano atrás|ValidarAtualizar|data de nascimento do dentista|24 dias|08/12/2026|não reproduzida|\(ano, descrição\)
+Arquivos: README.md, docs/backlog.md, docs/regras.md, docs/product.md, docs/architecture.md, docs/ui.md, docs/index.md
+
+docs/backlog.md:50: | [BK-02](backlog.md#BK-02) | 🟠 ⏰ | Data da consulta presa ao ano vigente | Em validação |
+docs/backlog.md:71: **Defeito original:** a API exigia data do ano vigente no cadastro e na edição, o que a partir de 01/01/2027 impediria registrar consulta de 2026 ou editá-la mantendo a data. A tela de edição usava outra regra, de um ano atrás até hoje.
+docs/regras.md:6: > Nada aqui é requisito. O sistema foi montado sem regras fechadas e **toda regra está aberta a correção**. "Hoje" significa apenas o que o código aplica, lido em 08/12/2026, sem build nem execução. RN-11, RN-27 e RN-30 foram relidas em 09/12/2026, após a implementação da [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md), **ainda não validada**.

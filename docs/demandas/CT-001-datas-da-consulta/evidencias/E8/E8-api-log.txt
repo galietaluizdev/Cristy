@@ -1,0 +1,6 @@
+Log da API filtrado (somente escuta, ambiente, avisos e erros):
+      Now listening on: http://localhost:5219
+      Hosting environment: Production
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+(linhas totais no console: 659; linhas com 'fail:' ou 'Unhandled': 0)

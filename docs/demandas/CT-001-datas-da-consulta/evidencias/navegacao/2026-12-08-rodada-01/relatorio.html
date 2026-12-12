@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rodada 01 · CT-001 · E1</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a1a;line-height:1.5}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:.5rem;text-align:left;vertical-align:top}th{background:#3d49a5;color:#fff}.nota{background:#eef0fb;padding:.75rem;border-left:4px solid #3d49a5}code{background:#f2f2f2;padding:0 .2rem}</style></head><body><h1>Rodada 01 · CT-001 · E1 · 08/12/2026</h1>
+<p class="nota">Comportamento atual, antes de qualquer alteração de código. Navegador conduzido pela sessão principal (Playwright MCP), fuso <code>America/Sao_Paulo</code>, <code>pt-BR</code>, 1366×800. API em <code>http://localhost:5219</code> apontada para o banco de teste <code>Cristy_CT001</code>; web em <code>http://localhost:5173</code>.</p>
+<h2>Resultado</h2>
+<table><tr><th>Cenário</th><th>Esperado pela leitura do código</th><th>Observado</th><th>Situação</th></tr>
+<tr><td><b>T1</b> Data da consulta de 01/12/2026 na lista e no detalhe</td><td>Lista 01/12/2026; detalhe 30/11/2026</td><td>Lista <b>01/12/2026</b>; detalhe <b>30/11/2026</b></td><td>Defeito BK-10 reproduzido</td></tr>
+<tr><td><b>T2</b> Cadastro pela tela, data de hoje, descrição com 1018 caracteres</td><td>Envio e gravação, sem bloqueio</td><td>1 <code>POST /Consulta/Cadastrar</code> → 200; volta à lista; banco com 1018 caracteres</td><td>Linha de base do CA-18 registrada</td></tr>
+</table>
+<p>Planejados 2 · executados 2 · reproduziram o comportamento previsto 2 · bloqueados 0 · não executados 0.</p>
+<h2>Evidências</h2>
+<ul>
+<li>T1: <a href="T1-lista.png">lista</a> e <a href="T1-detalhe.png">detalhe</a></li>
+<li>T2: <a href="T2-formulario.png">formulário</a> e <a href="T2-depois-de-salvar.png">depois de salvar</a></li>
+<li><a href="rede.txt">Rede e conferência no banco</a> · <a href="console.log">Console</a></li>
+</ul>
+<h2>Observações</h2>
+<ul>
+<li>O BK-10 deixa de ser hipótese: a diferença de um dia aparece no detalhe com o navegador no horário de Brasília. A lista, que usa <code>timeZone: &quot;UTC&quot;</code>, mostra a data certa.</li>
+<li>A tela de cadastro aceita descrição com mais de 1000 caracteres e a API grava inteira. Este é o comportamento que o CA-18 manda preservar.</li>
+<li>O cabeçalho <code>Content-Type</code> malformado enviado pela tela (<code>application/json:charset=UTF-8</code>) foi aceito pela API.</li>
+<li>A tela escreve os dados da consulta no console (BK-06, fora do escopo).</li>
+<li>O banco principal <code>Cristy</code> continua com zero registros.</li>
+</ul>
+<h2>O que não foi validado</h2>
+<p>Outros navegadores, outros fusos e a tela de edição (fora do E1).</p></body></html>

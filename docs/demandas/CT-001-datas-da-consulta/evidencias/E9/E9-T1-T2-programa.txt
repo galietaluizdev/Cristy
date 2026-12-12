@@ -1,0 +1,105 @@
+// E9, T1 e T2. Programa temporario (fora do repositorio): chama ConsultaAplicacao com relogio e repositorios falsos.
+// Sem HTTP, conversor JSON, EF nem banco.
+using System.Globalization;
+using Cristy.Aplicacao;
+using Cristy.Aplicacao.Models.Consulta.Requisicao;
+using Cristy.Dominio.Entidades;
+using Cristy.Dominio.Interfaces;
+
+var total = new Dictionary<string, int>(); var falhas = new Dictionary<string, int>();
+const string Original = "Teste CT001 original";
+const string Nova = "Teste CT001 E9 alterada";
+static DateOnly D(string s) => DateOnly.ParseExact(s, "dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+// gravada: null = cadastro, senao edicao de consulta ja gravada com essa data
+async Task Caso(string teste, string ca, string utc, string gravada, string informada, bool aceita, string limite)
+{
+    var instante = DateTimeOffset.Parse(utc, CultureInfo.InvariantCulture);
+    var consultas = new Consultas();
+    if (gravada != null) consultas.Dados = new Consulta { Id = 1, DataConsulta = D(gravada), PacienteId = 1, DentistaId = 1, Descricao = Original };
+    var app = new ConsultaAplicacao(consultas, new Dentistas(), new Pacientes(), new Relogio(instante));
+    var msg = "(sem erro)";
+    try
+    {
+        if (gravada == null) await app.CadastrarAsync(new ConsultaCadastrarDTO { DataConsulta = D(informada), PacienteId = 1, DentistaId = 1, Descricao = Nova });
+        else await app.AtualizarAsync(new ConsultaAtualizarDTO { Id = 1, DataConsulta = D(informada), Descricao = Nova });
+    }
+    catch (Exception ex) { msg = ex.Message; }
+
+    var d = consultas.Dados;
+    bool ok;
+    if (aceita)
+        ok = msg == "(sem erro)" && consultas.Gravacoes == 1 && d.DataConsulta == D(informada) && d.Descricao == Nova;
+    else
+        ok = msg == $"A data da consulta deve estar entre {limite} e hoje." && consultas.Gravacoes == 0
+             && (gravada == null ? d == null : d.DataConsulta == D(gravada) && d.Descricao == Original); // registro intocado
+
+    total[teste] = total.GetValueOrDefault(teste) + 1;
+    if (!ok) falhas[teste] = falhas.GetValueOrDefault(teste) + 1;
+    var estado = d == null ? "nenhum registro" : $"{d.DataConsulta.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)} '{d.Descricao}'";
+    Console.WriteLine($"{teste} {ca} | relogio {instante.UtcDateTime:yyyy-MM-dd HH:mm}Z | {(gravada == null ? "cadastro" : "edicao de " + gravada)} | data {informada} | esperado {(aceita ? "aceita" : "recusa")} | obtido {msg} | gravacoes {consultas.Gravacoes} | registro depois: {estado} | {(ok ? "APROVADO" : "FALHOU")}");
+}
+
+var fuso = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+Console.WriteLine($"Fuso resolvido: {fuso.Id}");
+
+Console.WriteLine("--- T1: consultas antiga (10/03/2020) e futura (15/01/2027); hoje 08/12/2026, limite 08/12/2021");
+const string H = "2026-12-08T15:00:00Z";
+const string L = "08/12/2021";
+await Caso("T1", "CA-10", H, "10/03/2020", "10/03/2020", true, L);   // antiga mantida
+await Caso("T1", "CA-11", H, "10/03/2020", "11/03/2020", false, L);  // antiga trocada por outra antiga
+await Caso("T1", "CA-11", H, "10/03/2020", "09/03/2020", false, L);
+await Caso("T1", "CA-11", H, "10/03/2020", "07/12/2021", false, L);  // vespera do limite
+await Caso("T1", "CA-09", H, "10/03/2020", "08/12/2021", true, L);   // antiga trocada para o limite
+await Caso("T1", "CA-09", H, "10/03/2020", "08/12/2026", true, L);   // antiga trocada para hoje
+await Caso("T1", "CA-11", H, "10/03/2020", "09/12/2026", false, L);  // antiga trocada para amanha
+await Caso("T1", "CA-14", H, "15/01/2027", "15/01/2027", false, L);  // futura mantida
+await Caso("T1", "CA-14", H, "15/01/2027", "16/01/2027", false, L);  // futura trocada por outra futura
+await Caso("T1", "CA-15", H, "15/01/2027", "08/12/2026", true, L);   // futura trocada para hoje
+
+Console.WriteLine("--- T2: limite, vespera do limite, hoje e amanha, no cadastro e na edicao");
+var relogios = new (string ca, string utc, string vespera, string limite, string hoje, string amanha, string gravada)[]
+{
+    ("CA-01/05", "2026-12-08T15:00:00Z", "07/12/2021", "08/12/2021", "08/12/2026", "09/12/2026", "01/12/2026"),
+    ("CA-06",    "2028-02-29T15:00:00Z", "27/02/2023", "28/02/2023", "29/02/2028", "01/03/2028", "01/02/2028"),
+    ("CA-07",    "2026-12-09T01:00:00Z", "07/12/2021", "08/12/2021", "08/12/2026", "09/12/2026", "01/12/2026"),
+    ("CA-08",    "2027-01-04T15:00:00Z", "03/01/2022", "04/01/2022", "04/01/2027", "05/01/2027", "28/12/2026"),
+};
+foreach (var r in relogios)
+    foreach (var gravada in new[] { null, r.gravada })
+    {
+        await Caso("T2", r.ca, r.utc, gravada, r.limite, true, r.limite);
+        await Caso("T2", r.ca, r.utc, gravada, r.vespera, false, r.limite);
+        await Caso("T2", r.ca, r.utc, gravada, r.hoje, true, r.limite);
+        await Caso("T2", r.ca, r.utc, gravada, r.amanha, false, r.limite);
+    }
+// CA-08 literal: so a descricao de consulta de 28/12/2026, em 04/01/2027
+await Caso("T2", "CA-08", "2027-01-04T15:00:00Z", "28/12/2026", "28/12/2026", true, "04/01/2022");
+
+foreach (var t in total.Keys) Console.WriteLine($"{t}: casos {total[t]}; aprovados {total[t] - falhas.GetValueOrDefault(t)}; falhas {falhas.GetValueOrDefault(t)}");
+return falhas.Count == 0 ? 0 : 1;
+
+class Relogio(DateTimeOffset agora) : TimeProvider { public override DateTimeOffset GetUtcNow() => agora; }
+
+class Falso<T> : IBaseRepositorio<T> where T : EntidadeBase
+{
+    public Task<int> CadastrarAsync(T e) => throw new NotSupportedException();
+    public Task<T> ObterAsync(int id) => throw new NotSupportedException();
+    public Task<IEnumerable<T>> ListarAsync(bool a) => throw new NotSupportedException();
+    public Task AtualizarAsync(T e) => throw new NotSupportedException();
+    public Task<bool> ExisteAsync(int id) => Task.FromResult(true);
+}
+class Dentistas : Falso<Dentista>, IDentistaRepositorio { public Task<bool> CroJaCadastradoAsync(string cro, int id) => Task.FromResult(false); }
+class Pacientes : Falso<Paciente>, IPacienteRepositorio { }
+
+class Consultas : IConsultaRepositorio
+{
+    public Consulta Dados; public int Gravacoes;
+
+    public Task<int> CadastrarAsync(Consulta e) { Gravacoes++; Dados = e; return Task.FromResult(1); }
+    public Task<Consulta> ObterAsync(int id) => Task.FromResult(Dados);
+    public Task<IEnumerable<Consulta>> ListarAsync(bool a) => throw new NotSupportedException();
+    public Task<IEnumerable<Consulta>> ListarResumoAsync(bool a) => throw new NotSupportedException();
+    public Task AtualizarAsync(Consulta e) { Gravacoes++; Dados = e; return Task.CompletedTask; }
+    public Task<bool> ExisteAsync(int id) => Task.FromResult(true);
+}

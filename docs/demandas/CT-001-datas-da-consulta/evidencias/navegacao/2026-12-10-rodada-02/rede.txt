@@ -1,0 +1,16 @@
+Requisições de gravação da tela para a API (banco Cristy_CT001, dados fictícios). Horários em UTC.
+Registro por listener do Playwright; descrições longas abreviadas.
+
+2026-12-10T03:30:46Z POST /Consulta/Cadastrar 200 {"dataConsulta":"2026-12-10","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 nav hoje"} -> Id cadastrado: 14
+2026-12-10T03:30:48Z POST /Consulta/Cadastrar 200 {"dataConsulta":"2021-12-10","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 nav limite"} -> Id cadastrado: 15
+2026-12-10T03:30:51Z POST /Consulta/Cadastrar 200 {"dataConsulta":"2026-12-10","pacienteId":1,"dentistaId":1,"descricao":"Teste CT001 nav longa x*1000"} -> Id cadastrado: 16
+2026-12-10T03:31:59Z PUT /Consulta/Atualizar 200 {"id":12,"dataConsulta":"2020-03-10","descricao":"Teste CT001 nav antiga editada"}
+2026-12-10T03:32:56Z PUT /Consulta/Atualizar 200 {"id":12,"dataConsulta":"2020-03-10","descricao":"Teste CT001 nav antiga editada 2"}
+2026-12-10T03:32:58Z PUT /Consulta/Atualizar 200 {"id":6,"dataConsulta":"2025-03-12","descricao":"Teste CT001 nav 2025 editada"}
+2026-12-10T03:33:02Z PUT /Consulta/Atualizar 200 {"id":13,"dataConsulta":"2026-12-10","descricao":"Teste CT001 nav futura para corrigir"}
+
+Nenhuma outra requisição de gravação: as tentativas com data futura, anterior ao limite, vazia ou incompleta não enviaram nada, e a simulação de datas não enviou nada.
+
+Complemento:
+2026-12-10T03:37:47Z PUT /Consulta/Atualizar 200 {"id":17,"dataConsulta":"2025-03-12","descricao":"Teste CT001 nav ca09 editada"}
+2026-12-10T03:37:51Z PUT /Consulta/Atualizar 200 {"id":18,"dataConsulta":"2026-12-01","descricao":"Teste CT001 nav ca08 editada"} (relógio do navegador em 04/01/2027)

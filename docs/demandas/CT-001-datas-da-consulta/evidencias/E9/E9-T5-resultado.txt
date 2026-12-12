@@ -1,0 +1,27 @@
+T5 — campo, botão e envio nas telas, com serviço falso
+10/12/2026 02:19 (Brasília). Sessão principal, Playwright MCP, fuso America/Sao_Paulo, 1366x768. HEAD d8fa994.
+Servidor web: o que já estava ativo no projeto. API não usada: todas as chamadas a localhost:5219 foram respondidas pelo navegador (route), sem banco.
+Serviço falso: uma consulta (id 1, data 2026-12-01, "Teste CT001 T5 serviço falso"); PUT respondido com 200 e contado.
+
+Verificação | esperado | obtido
+lista-data | 01/12/2026 | 01/12/2026
+detalhe-data | 01/12/2026 | 01/12/2026
+abrir-sem-mensagem | (sem mensagem) | (sem mensagem)
+futura-ao-sair (2026-12-11) | A data da consulta não pode ser futura. | igual
+futura-ao-salvar | idem | igual
+futura-sem-envio (PUTs) | 0 | 0
+vespera-ao-sair (2021-12-09) | A data da consulta não pode ser anterior a 10/12/2021. | igual
+vespera-ao-salvar | idem | igual
+vespera-sem-envio | 0 | 0
+vazia-ao-sair | Informe a data da consulta. | igual
+vazia-ao-salvar | idem | igual
+vazia-sem-envio | 0 | 0
+corrigir-some (2026-12-10) | (sem mensagem) | (sem mensagem)
+valida-envia (PUTs) | 1 | 1
+
+PUT enviado: {"id":1,"dataConsulta":"2026-12-10","descricao":"Teste CT001 T5 serviço falso"}
+Outras chamadas à API: nenhuma.
+Total: 14 verificações, 14 aprovadas.
+Capturas: E9-T5-detalhe.png e E9-T5-edicao-recusada.png.
+
+Limite: roteiro de navegador executado uma vez, não é teste automatizado repetível no repositório.

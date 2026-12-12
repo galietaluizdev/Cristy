@@ -1,0 +1,71 @@
+node t4.mjs <caminho de dataConsulta.js>; relogio simulado pelo Date global.
+Saida 0
+
+--- relogio 2026-12-08T15:00:00Z
+CA-17 CA-02/03/04 | obterAjudaData() | esperado "Informe uma data entre 08/12/2021 e hoje." | obtido "Informe uma data entre 08/12/2021 e hoje." | APROVADO
+CA-02/03/04 | obterErroData("2021-12-08") | esperado "" | obtido "" | APROVADO
+CA-02/03/04 | obterErroData("2021-12-07") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+CA-02/03/04 | obterErroData("2026-12-08") | esperado "" | obtido "" | APROVADO
+CA-02/03/04 | obterErroData("2026-12-09") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-02/03/04 | obterErroData("") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-02/03/04 | obterErroData("2021-12-08", original "2026-12-01") | esperado "" | obtido "" | APROVADO
+CA-02/03/04 | obterErroData("2021-12-07", original "2026-12-01") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+CA-02/03/04 | obterErroData("2026-12-08", original "2026-12-01") | esperado "" | obtido "" | APROVADO
+CA-02/03/04 | obterErroData("2026-12-09", original "2026-12-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-02/03/04 | obterErroData("", original "2026-12-01") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-10 | obterErroData("2020-03-10", original "2020-03-10") | esperado "" | obtido "" | APROVADO
+CA-10 | obterErroData("2021-12-07", original "2021-12-07") | esperado "" | obtido "" | APROVADO
+CA-03 (original antiga trocada) | obterErroData("2020-03-11", original "2020-03-10") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+CA-13 | obterErroData("2027-01-15", original "2027-01-15") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-02 (original futura, outra futura) | obterErroData("2027-01-16", original "2027-01-15") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-13 (futura trocada para hoje) | obterErroData("2026-12-08", original "2027-01-15") | esperado "" | obtido "" | APROVADO
+CA-02 (amanha mantida) | obterErroData("2026-12-09", original "2026-12-09") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano de 5 digitos | obterErroData("12026-12-08") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano de 5 digitos | obterErroData("20261-01-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano de 6 digitos | obterErroData("275760-09-13") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano parcial 0002 | obterErroData("0002-12-08") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+ano parcial 0202 | obterErroData("0202-12-08") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+ano de 5 digitos | obterErroData("12026-12-08", original "2026-12-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano de 5 digitos | obterErroData("20261-01-01", original "2026-12-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano de 6 digitos | obterErroData("275760-09-13", original "2026-12-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+ano parcial 0002 | obterErroData("0002-12-08", original "2026-12-01") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+ano parcial 0202 | obterErroData("0202-12-08", original "2026-12-01") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+ano de 5 digitos mantido como original | obterErroData("12026-12-08", original "12026-12-08") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+--- relogio 2028-02-29T15:00:00Z
+CA-17 CA-06 | obterAjudaData() | esperado "Informe uma data entre 28/02/2023 e hoje." | obtido "Informe uma data entre 28/02/2023 e hoje." | APROVADO
+CA-06 | obterErroData("2023-02-28") | esperado "" | obtido "" | APROVADO
+CA-06 | obterErroData("2023-02-27") | esperado "A data da consulta não pode ser anterior a 28/02/2023." | obtido "A data da consulta não pode ser anterior a 28/02/2023." | APROVADO
+CA-06 | obterErroData("2028-02-29") | esperado "" | obtido "" | APROVADO
+CA-06 | obterErroData("2028-03-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-06 | obterErroData("") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-06 | obterErroData("2023-02-28", original "2028-02-01") | esperado "" | obtido "" | APROVADO
+CA-06 | obterErroData("2023-02-27", original "2028-02-01") | esperado "A data da consulta não pode ser anterior a 28/02/2023." | obtido "A data da consulta não pode ser anterior a 28/02/2023." | APROVADO
+CA-06 | obterErroData("2028-02-29", original "2028-02-01") | esperado "" | obtido "" | APROVADO
+CA-06 | obterErroData("2028-03-01", original "2028-02-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-06 | obterErroData("", original "2028-02-01") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+--- relogio 2026-12-09T01:00:00Z
+CA-17 CA-07 | obterAjudaData() | esperado "Informe uma data entre 08/12/2021 e hoje." | obtido "Informe uma data entre 08/12/2021 e hoje." | APROVADO
+CA-07 | obterErroData("2021-12-08") | esperado "" | obtido "" | APROVADO
+CA-07 | obterErroData("2021-12-07") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+CA-07 | obterErroData("2026-12-08") | esperado "" | obtido "" | APROVADO
+CA-07 | obterErroData("2026-12-09") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-07 | obterErroData("") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-07 | obterErroData("2021-12-08", original "2026-12-01") | esperado "" | obtido "" | APROVADO
+CA-07 | obterErroData("2021-12-07", original "2026-12-01") | esperado "A data da consulta não pode ser anterior a 08/12/2021." | obtido "A data da consulta não pode ser anterior a 08/12/2021." | APROVADO
+CA-07 | obterErroData("2026-12-08", original "2026-12-01") | esperado "" | obtido "" | APROVADO
+CA-07 | obterErroData("2026-12-09", original "2026-12-01") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-07 | obterErroData("", original "2026-12-01") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+--- relogio 2027-01-04T15:00:00Z
+CA-17 CA-08 | obterAjudaData() | esperado "Informe uma data entre 04/01/2022 e hoje." | obtido "Informe uma data entre 04/01/2022 e hoje." | APROVADO
+CA-08 | obterErroData("2022-01-04") | esperado "" | obtido "" | APROVADO
+CA-08 | obterErroData("2022-01-03") | esperado "A data da consulta não pode ser anterior a 04/01/2022." | obtido "A data da consulta não pode ser anterior a 04/01/2022." | APROVADO
+CA-08 | obterErroData("2027-01-04") | esperado "" | obtido "" | APROVADO
+CA-08 | obterErroData("2027-01-05") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-08 | obterErroData("") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-08 | obterErroData("2022-01-04", original "2026-12-28") | esperado "" | obtido "" | APROVADO
+CA-08 | obterErroData("2022-01-03", original "2026-12-28") | esperado "A data da consulta não pode ser anterior a 04/01/2022." | obtido "A data da consulta não pode ser anterior a 04/01/2022." | APROVADO
+CA-08 | obterErroData("2027-01-04", original "2026-12-28") | esperado "" | obtido "" | APROVADO
+CA-08 | obterErroData("2027-01-05", original "2026-12-28") | esperado "A data da consulta não pode ser futura." | obtido "A data da consulta não pode ser futura." | APROVADO
+CA-08 | obterErroData("", original "2026-12-28") | esperado "Informe a data da consulta." | obtido "Informe a data da consulta." | APROVADO
+CA-08 (original mantida) | obterErroData("2026-12-28", original "2026-12-28") | esperado "" | obtido "" | APROVADO
+T4: casos 63; aprovados 63; falhas 0

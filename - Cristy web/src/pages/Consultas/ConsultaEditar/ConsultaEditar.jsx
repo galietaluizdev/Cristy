@@ -7,6 +7,7 @@ import { Button, Form } from "react-bootstrap";
 import { TopBar } from "../../../components/TopBar/TopBar";
 import { BottomBar } from "../../../components/BottomBar/BottomBar";
 import ConsultaAPI from "../../../services/ConsultaAPI";
+import { obterAjudaData, obterErroData } from "../dataConsulta";
 
 export function ConsultaEditar() {
   const location = useLocation();
@@ -16,24 +17,20 @@ export function ConsultaEditar() {
   const [salvando, setSalvando] = useState(false);
 
   const [id] = useState(location.state?.id);
-  const [dataConsulta, setDataConsulta] = useState(new Date());
+  const [dataConsulta, setDataConsulta] = useState("");
+  const [dataOriginal, setDataOriginal] = useState("");
+  const [erroData, setErroData] = useState("");
   const [descricao, setDescricao] = useState("");
 
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
-
-  const dataLimite = new Date();
-  dataLimite.setFullYear(hoje.getFullYear() - 1);
-  dataLimite.setHours(0, 0, 0, 0);
-
-  const dataZerada = dataConsulta ? new Date(dataConsulta + "T00:00:00") : null; // define o horario zerado pra comparacao
-
+  // A data não entra aqui: "Salvar" fica disponível para mostrar o erro dela.
   const isFormValid = () => {
-    return (
-      dataZerada >= dataLimite &&
-      dataZerada <= hoje &&
-      descricao.trim().length > 0
-    );
+    return descricao.trim().length > 0;
+  };
+
+  const validarData = () => {
+    const erro = obterErroData(dataConsulta, dataOriginal);
+    setErroData(erro);
+    return !erro;
   };
 
   const handleCancelar = () => {
@@ -42,6 +39,8 @@ export function ConsultaEditar() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!validarData()) return;
+
     try {
       if (isFormValid()) {
         setSalvando(true);
@@ -68,6 +67,11 @@ export function ConsultaEditar() {
         const consulta = await ConsultaAPI.BuscarPorIdAsync(id);
         if (consulta != null) {
           setDataConsulta(consulta.dataConsulta);
+          setDataOriginal(consulta.dataConsulta);
+          // Ao abrir, só a data futura gera mensagem: a antiga pode ser mantida.
+          setErroData(
+            obterErroData(consulta.dataConsulta, consulta.dataConsulta),
+          );
           setDescricao(consulta.descricao);
         }
       } catch (error) {
@@ -103,12 +107,21 @@ export function ConsultaEditar() {
                     value={dataConsulta}
                     disabled={salvando}
                     onChange={(e) => setDataConsulta(e.target.value)}
+                    onBlur={validarData}
+                    isInvalid={!!erroData}
+                    aria-invalid={!!erroData}
+                    aria-describedby={erroData ? "erroDataConsulta" : undefined}
                     autoFocus
-                    required
                   />
+                  <Form.Control.Feedback
+                    type="invalid"
+                    id="erroDataConsulta"
+                    role="alert"
+                  >
+                    {erroData}
+                  </Form.Control.Feedback>
                   <Form.Text className={style.orientacao}>
-                    Data limite -&gt; {dataLimite.toLocaleDateString("pt-BR")} -
-                    Pode ser de até 1 ano atrás
+                    {obterAjudaData()}
                   </Form.Text>
                 </Form.Group>
                 <Form.Group controlId="formDescricao" className="mb-3">
@@ -142,6 +155,8 @@ export function ConsultaEditar() {
                   <Button
                     type="submit"
                     className={style.botao_salvar}
+                    // No clique: com a data incompleta, o navegador pode barrar o envio.
+                    onClick={validarData}
                     disabled={salvando || !isFormValid()}
                   >
                     {salvando ? "Salvando..." : "Salvar"}

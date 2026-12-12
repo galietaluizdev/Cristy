@@ -1,0 +1,14 @@
+
+> cristy@0.0.0 lint
+> oxlint
+
+src/pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:2:10: warning eslint(no-unused-vars): Identifier 'data' is imported but never used. help: Consider removing this import.
+src/pages/Consultas/ConsultaNovo/ConsultaNovo.jsx:55:17: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'dentista' help: Either include it or remove the dependency array.
+src/pages/Consultas/ConsultaEditar/ConsultaEditar.jsx:4:10: warning eslint(no-unused-vars): Identifier 'data' is imported but never used. help: Consider removing this import.
+src/pages/Consultas/ConsultaEditar/ConsultaEditar.jsx:48:13: warning eslint(no-unused-vars): Variable 'consulta' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+src/pages/Dentistas/DentistaEditar/DentistaEditar.jsx:4:10: warning eslint(no-unused-vars): Identifier 'data' is imported but never used. help: Consider removing this import.
+src/pages/Dentistas/DentistaEditar/DentistaEditar.jsx:58:21: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'location.state' help: Either include it or remove the dependency array.
+src/pages/Pacientes/PacienteEditar/PacienteEditar.jsx:4:10: warning eslint(no-unused-vars): Identifier 'data' is imported but never used. help: Consider removing this import.
+src/pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:13:9: warning eslint(no-unused-vars): Variable 'navigate' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+src/pages/Consultas/ConsultaDetalhada/ConsultaDetalhada.jsx:33:20: warning react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'id' help: Either include it or remove the dependency array.
+exit=0
