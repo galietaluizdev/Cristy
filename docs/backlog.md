@@ -5,7 +5,7 @@ Itens levantados no código e na visão do produto, organizados pelas fases do [
 **Sumário:** [Como ler](backlog.md#Como%20ler) · [Fase A](backlog.md#Fase%20A,%20documentação%20base) · [Fase B](backlog.md#Fase%20B,%20defeitos) · [Fase C](backlog.md#Fase%20C,%20segurança) · [Fase D](backlog.md#Fase%20D,%20IA) · [Depois](backlog.md#Depois,%20outros%20aprimoramentos)
 
 > [!CAUTION]
-> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 10/12/2026: faltam **22 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação** até a entrega (etapa 10): já foi validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
+> **[BK-02](backlog.md#BK-02) vence em 01/01/2027.** Hoje é 12/12/2026: faltam **20 dias**. A correção foi implementada na [CT-001](demandas/CT-001-datas-da-consulta/07-execucao.md) e está **em validação** até a entrega (etapa 10): já foi validada na etapa [08](demandas/CT-001-datas-da-consulta/08-validacao.md) (17 critérios atendidos e 3 parciais, aceitos por enquanto pelo dono) e revisada na 9.1 sem achado que bloqueie.
 
 ## Como ler
 

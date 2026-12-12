@@ -1,6 +1,6 @@
 # 08 — Validação · CT-001 Datas da consulta
 
-> 10/12/2026 · Persona: QA · Branch `demanda/CT-001-datas-da-consulta` · `HEAD` `2a8aabc`
+> 10/12/2026 · Persona: QA · Branch `demanda/CT-001-datas-da-consulta` · `HEAD` `2a8aabc` (o código não mudou desde `5e8eccf`; depois dele só entraram documentos)
 > O QA não executou nada: leu os registros e o Git e abriu as capturas. A [rodada 02 de telas](evidencias/navegacao/2026-12-10-rodada-02/relatorio.md) foi executada pela sessão principal (Playwright MCP).
 
 **Resultado:** 17 critérios atendidos, 3 parciais (CA-06 a 08), nenhum não verificado e nenhum não atendido. Falta pouco, mas **a demanda ainda não está validada por completo**. Os parciais foram aceitos por enquanto pelo dono ([decisões](08-validacao.md#Decisões%20do%20dono)).

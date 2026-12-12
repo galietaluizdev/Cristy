@@ -39,7 +39,7 @@ Ordem definida pelo dono. Os itens de cada fase estão no [backlog](backlog.md).
 | Depois | Outros aprimoramentos | Itens que não entram nas fases acima |
 
 > [!CAUTION]
-> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 10/12/2026 e faltam 22 dias. A correção está implementada e segue **em validação** até a entrega (etapa 10); precisa ser concluída antes dessa data, mesmo que a fase A ainda esteja aberta.
+> **Prazo que atravessa o roteiro:** [BK-02](backlog.md#BK-02) vence em **01/01/2027**. Hoje é 12/12/2026 e faltam 20 dias. A correção está implementada e segue **em validação** até a entrega (etapa 10); precisa ser concluída antes dessa data, mesmo que a fase A ainda esteja aberta.
 
 ## Glossário
 

@@ -1,6 +1,6 @@
 # 09 — Review e testes · CT-001 Datas da consulta
 
-> 10/12/2026 · Passagens 9.1 e 9.2 · Persona: QA · `git diff cccffff~1 HEAD` no back e no web (`HEAD` `6ecee90`) · O review não executou nada; os roteiros T1 a T5 foram executados depois, por outro agente e pela sessão principal (`HEAD` `d8fa994`, mesmo código)
+> 10/12/2026 · Passagens 9.1 e 9.2 · Persona: QA · `git diff cccffff~1 HEAD` no back e no web (`HEAD` `6ecee90`) · O review não executou nada; os roteiros T1 a T5 foram executados depois, por outro agente e pela sessão principal (`HEAD` `d8fa994`, mesmo código; o código não mudou desde `5e8eccf`, depois dele só entraram documentos)
 
 ## Conclusão
 
@@ -102,7 +102,7 @@ Registradas em 10/12/2026, depois da 9.1 e da 9.2.
 
 ## Pendências e situação
 
-Consolida a [08](08-validacao.md#Pendências), este documento e o [backlog](../../backlog.md). A etapa 08, a 9.1, a 9.2 proposta e os documentos ajustados estão commitados (`d8fa994`); as evidências E9 e esta atualização ainda não.
+Consolida a [08](08-validacao.md#Pendências), este documento e o [backlog](../../backlog.md). A etapa 08, a 9.1, a 9.2 proposta e os documentos ajustados estão commitados (`d8fa994`); as evidências E9 e esta atualização estão commitadas em `842274d`.
 
 | Item | Origem | Situação | Onde será tratado |
 |---|---|---|---|
@@ -123,4 +123,4 @@ Consolida a [08](08-validacao.md#Pendências), este documento e o [backlog](../.
 | Rodada 02 sem commit | 08 L3 | Resolvida no commit `6ecee90` | Nada |
 | Referências de linha e persona `aspnet-core` | 08 L10 | Resolvida no commit `d8fa994` | Nada |
 | Documentos do E7 e pendência obsoleta da 08 | 09 L5 | Resolvida no commit `d8fa994` | Nada |
-| Evidências E9 e atualização do 09 | Etapa 09 | Sem commit | Commit pendente do OK do dono |
+| Evidências E9 e atualização do 09 | Etapa 09 | Commitadas em `842274d` | Nada |
